@@ -1,11 +1,17 @@
 # STATE — tmvlabs.ru
-Обновлено: 25.11.2026 (вечер)
+Обновлено: 01.12.2026 (день)
 
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs на `tmvlabs.ru`.
 - Рабочая ветка: `polish/site-v` (запушена на GitHub; `main` не трогали).
 - Живой сайт на GitHub Pages отдаётся из `main`. Не пушить в `main` без отдельной команды владельца.
 - Новый актуальный прототип: `site-react/` (Vite + React + Tailwind v4 + Framer Motion + Lenis + Three.js), статический билд лежит в `site-react/dist/`.
+
+## Сделано 01.12 (ветка `polish/site-v`)
+- Добавлен интерактивный «Демо-аудит за 30 секунд» под воронку объявлений Авито (3 вопроса кнопками -> персональный формат бота, формула экономии часов/мес, вилка бюджета и срока, 3 шага запуска, предзаполненная кнопка в Telegram `@tmv1301` и копирование брифа для чата Авито):
+  - Компонент `site-react/src/components/DemoAudit.jsx` встроен в `site-react/src/App.jsx` (`npm run build` зелёный).
+  - Автономная страница `demo/index.html` (для прямой ссылки `tmvlabs.ru/demo/` после выката).
+  - Готовый Telegram-бот `demo-bot/` (`audit_engine.py`, `bot.py`, `test_demo_audit.py` — 3/3 pytest на всех 75 комбинациях; для запуска на `de` нужен только `TMVLABS_DEMO_BOT_TOKEN` в env).
 
 ## Сделано 25.11 (ветка `polish/site-v`)
 - Установлены и подключены дизайн-скиллы `Taste Skill` и `Impeccable` (`Brain OS/skills/` + симлинки `~/.claude/skills/`).

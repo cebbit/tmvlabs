@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { TG, CASES, ALL_BOTS, PRICES, STEPS, TOOLS, TRUST_STATS } from './data/content';
 import { LusionHero3D } from './components/LusionHero3D';
+import { DemoAudit } from './components/DemoAudit';
 
 const BOT_TABS = [
   { id: 'all', label: 'Все (11)' },
@@ -118,6 +119,7 @@ export default function App() {
                 {[
                   ['#work', 'Кейсы'],
                   ['#bots', '11 ИИ-ботов'],
+                  ['#demo-audit', 'Демо-аудит (30 сек)'],
                   ['#prices', 'Цены'],
                   ['#about', 'О подходе'],
                   ['#contact', 'Связаться'],
@@ -350,6 +352,9 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* 4.5 DEMO AUDIT (30 SEC FUNNEL) */}
+      <DemoAudit />
 
       {/* 5. ECONOMICS + PRICES + STEPS */}
       <section id="prices" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-20">

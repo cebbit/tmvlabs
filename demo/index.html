@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Демо-аудит за 30 секунд | TMV Labs</title>
+  <style>
+    @font-face {
+      font-family: 'Manrope';
+      src: url('../assets/fonts/manrope-cyrillic.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #f0f1fa;
+      --ink: #0b0c10;
+      --muted: rgba(11, 12, 16, 0.62);
+      --accent: #1b3bff;
+      --dark: #131418;
+      --line: rgba(11, 12, 16, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 800; font-size: 17px; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink);
+    }
+    .tg-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--dark); color: #fff; text-decoration: none;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .tg-top:hover { background: var(--accent); }
+    .eyebrow {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 48px); font-weight: 700;
+      line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 16px; max-width: 560px; margin-bottom: 28px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      padding: 26px; box-shadow: 0 20px 60px rgba(11, 12, 16, 0.06);
+    }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+    }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--bg); color: rgba(11, 12, 16, 0.45);
+    }
+    .pill.active { background: var(--accent); color: #fff; }
+    .pill.done { background: var(--ink); color: #fff; }
+    .reset {
+      border: 0; background: none; color: var(--muted); cursor: pointer;
+      font: 700 12px/1 inherit; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .reset:hover { color: var(--ink); }
+    h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .choice {
+      text-align: left; border: 1px solid var(--line); background: #f8f9fd;
+      border-radius: 16px; padding: 16px 18px; font: 600 16px/1.3 inherit;
+      color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .choice:hover { border-color: var(--accent); background: rgba(27, 59, 255, 0.06); }
+    .res-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .metric { background: var(--bg); border-radius: 16px; padding: 16px; }
+    .metric small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .metric b { display: block; font-size: 24px; margin-top: 4px; }
+    .metric b.blue { color: var(--accent); font-size: 20px; }
+    .metric span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .plan { background: var(--dark); color: #fff; border-radius: 20px; padding: 22px; }
+    .plan small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.52); margin-bottom: 14px; }
+    .plan ol { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.88); }
+    .plan li { display: flex; gap: 10px; }
+    .plan li i { font-style: normal; font-weight: 800; color: #60a5fa; }
+    .cta-col { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .btn-tg {
+      display: inline-flex; justify-content: center; align-items: center;
+      background: var(--accent); color: #fff; text-decoration: none;
+      padding: 14px 18px; border-radius: 999px; font-weight: 700; font-size: 13px;
+      letter-spacing: 0.05em; text-transform: uppercase; text-align: center;
+    }
+    .btn-tg:hover { background: #1430d8; }
+    .btn-copy {
+      border: 0; background: rgba(255,255,255,0.12); color: #fff; cursor: pointer;
+      padding: 12px 18px; border-radius: 999px; font: 700 12px/1 inherit;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .btn-copy:hover { background: rgba(255,255,255,0.2); }
+    .proof { margin-top: 12px; font-size: 15px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .res-grid, .metrics { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://tmvlabs.ru">TMV LABS</a>
+      <a class="tg-top" href="https://t.me/tmv1301" target="_blank" rel="noopener">Написать @tmv1301</a>
+    </header>
+    <p class="eyebrow">Демо-аудит за 30 секунд</p>
+    <h1>Какой бот окупится у тебя быстрее</h1>
+    <p class="lead">Ответь на 3 вопроса кнопками: сразу получишь формат системы, понятный расчёт экономии часов, вилку бюджета и готовый бриф.</p>
+    <main class="card" id="app"></main>
+  </div>
+  <script>
+    const NICHES = [
+      ['shop', 'Магазин / розница'],
+      ['service', 'Сервис / автосервис'],
+      ['salon', 'Услуги / салон / студия'],
+      ['mp', 'Селлер WB / Ozon'],
+      ['other', 'Другой малый бизнес'],
+    ];
+    const PAINS = [
+      ['night', 'Ночные заявки и медленный ответ'],
+      ['prices', 'Ручное обновление прайсов и Авито'],
+      ['booking', 'Запись, статусы заказов и отзывы'],
+      ['crm', 'Хаос в заявках и нет мини-CRM'],
+      ['max_tg', 'Нужен бот в MAX + Telegram'],
+    ];
+    const VOLUMES = [
+      ['low', 'До 10 обращений в день', 7],
+      ['mid', '10-50 обращений в день', 25],
+      ['high', '50+ обращений в день', 65],
+    ];
+    const state = { niche: null, pain: null, volume: null, copied: false };
+
+    function compute() {
+      const n = NICHES.find(x => x[0] === state.niche);
+      const p = PAINS.find(x => x[0] === state.pain);
+      const v = VOLUMES.find(x => x[0] === state.volume);
+      if (!n || !p || !v) return null;
+      let offer = 'ИИ-бот для Авито, Telegram и MAX: ответы клиентам 24/7';
+      let proof = 'Каждый день работает в магазине и сервисе ПроГаджет: ночные заявки не уходят конкурентам.';
+      let budget = 'от 4 880 ₽ за прототип, запуск от 19 880 ₽';
+      let term = 'прототип 1-2 дня, запуск 3-5 дней';
+      let hours = Math.max(8, Math.round(v[2] * 4 * 26 / 60));
+      let formula = `${v[2]} обращений/день x 4 мин на первичный ответ x 26 дней`;
+      let steps = [
+        'Загружаем твой прайс, условия, адрес и частые вопросы клиентов.',
+        'Настраиваем мгновенный черновик ответа и уведомление тебе в Telegram.',
+        'Сложные и спорные вопросы бот не выдумывает, а переводит на человека.',
+      ];
+      if (state.pain === 'prices') {
+        const mins = state.volume === 'low' ? 45 : state.volume === 'mid' ? 90 : 150;
+        offer = 'Автообновление цен на Авито и сайте из прайса поставщика';
+        proof = 'Работает каждый час в магазине ПроГаджет по API Авито с защитой от ошибок в прайсе.';
+        budget = 'от 24 880 ₽';
+        term = 'от 5 дней';
+        hours = Math.round(mins * 26 / 60);
+        formula = `~${mins} мин/день ручной сверки цен x 26 рабочих дней`;
+        steps = [
+          'Подключаем прайс поставщика (Excel, Google Таблицы, Telegram или API).',
+          'Настраиваем формулу наценки, округление и защиту от аномалий.',
+          'Включаем автообновление цен и утреннюю сводку в Telegram.',
+        ];
+      } else if (state.pain === 'max_tg') {
+        offer = 'Связка чат-ботов для MAX и Telegram в одном окне';
+        proof = 'Работает вживую в ПроГаджет: заявки из MAX и Telegram падают в единый чат без потерь.';
+        budget = 'от 19 880 ₽ (с ИИ от 44 880 ₽)';
+        term = '3-5 дней';
+        steps = [
+          'Собираем каталог, ответы по прайсу и приём заявок для MAX и Telegram.',
+          'Настраиваем единый чат сотрудников со статусами заявок.',
+          'Передаём сервер, код и все доступы на тебя.',
+        ];
+      } else if (state.pain === 'booking' || (state.pain === 'night' && (state.niche === 'service' || state.niche === 'salon') && state.volume !== 'high')) {
+        offer = 'Бот для сервиса и записи: прайс, статусы и умные отзывы';
+        proof = 'Опыт собственного сервисного центра и CRM (TMV Hub): клиенты сами видят цену и статус.';
+        budget = 'от 19 880 ₽ (с ИИ и базой от 44 880 ₽)';
+        term = '3-5 дней';
+        hours = Math.max(10, Math.round(v[2] * 5 * 26 / 60));
+        formula = `${v[2]} обращений/день x 5 мин на расчёт и запись x 26 дней`;
+        steps = [
+          'Загружаем прайс-калькулятор по услугам и слоты онлайн-записи.',
+          'Подключаем напоминания о визите и проверку статуса заказа.',
+          'Включаем сбор отзывов: 5* на Яндекс и 2ГИС, негатив лично владельцу.',
+        ];
+      } else if (state.pain === 'crm' || state.volume === 'high') {
+        offer = 'Комплексная система: ИИ-бот + прайсы + мини-CRM + сводка владельцу';
+        proof = 'Аналогичная система работает в ПроГаджет: приём заявок, учёт и утренняя сводка в Telegram.';
+        budget = 'от 44 880 ₽ (прототип от 4 880 ₽)';
+        term = 'от 7 дней';
+        hours = Math.max(18, Math.round(v[2] * 5 * 26 / 60));
+        formula = `${v[2]} обращений/день x 5 мин на обработку и учёт x 26 дней`;
+        steps = [
+          'Объединяем заявки с сайта, Авито, Telegram и MAX в единый поток.',
+          'Настраиваем ИИ-помощника по прайсу и лёгкую мини-CRM по заказам.',
+          'Запускаем утреннюю сводку владельцу с кнопками согласования в Telegram.',
+        ];
+      }
+      const brief = [
+        'Привет! Прошёл демо-аудит TMV Labs:',
+        `- Ниша: ${n[1]}`,
+        `- Главная боль: ${p[1]}`,
+        `- Объём: ${v[1]}`,
+        `- Подходящий формат: ${offer} (${budget}, ${term})`,
+        'Хочу разобрать схему под мой бизнес.',
+      ].join('\n');
+      return { offer, proof, budget, term, hours, formula, steps, brief, tgUrl: `https://t.me/tmv1301?text=${encodeURIComponent(brief)}` };
+    }
+
+    function render() {
+      const step = !state.niche ? 1 : !state.pain ? 2 : !state.volume ? 3 : 4;
+      const app = document.getElementById('app');
+      const pills = [1, 2, 3].map(n => `<span class="pill ${step === n ? 'active' : step > n ? 'done' : ''}">Шаг ${n}/3</span>`).join('');
+      const bar = `<div class="bar"><div class="pills">${pills}</div>${step > 1 ? '<button class="reset" id="resetBtn">Начать заново</button>' : ''}</div>`;
+      if (step === 1) {
+        app.innerHTML = `${bar}<h2>1. Какая у тебя ниша?</h2><div class="choices">${NICHES.map(([id, l]) => `<button class="choice" data-n="${id}">${l}</button>`).join('')}</div>`;
+      } else if (step === 2) {
+        app.innerHTML = `${bar}<h2>2. Где сейчас больше всего рутины или потерь?</h2><div class="choices">${PAINS.map(([id, l]) => `<button class="choice" data-p="${id}">${l}</button>`).join('')}</div>`;
+      } else if (step === 3) {
+        app.innerHTML = `${bar}<h2>3. Сколько примерно обращений в день?</h2><div class="choices">${VOLUMES.map(([id, l]) => `<button class="choice" data-v="${id}">${l}</button>`).join('')}</div>`;
+      } else {
+        const r = compute();
+        app.innerHTML = `${bar}<div class="res-grid">
+          <div>
+            <p class="eyebrow">Рекомендация под твои вводные</p>
+            <h2>${r.offer}</h2>
+            <p class="proof">${r.proof}</p>
+            <div class="metrics">
+              <div class="metric"><small>Ориентир экономии</small><b>~${r.hours} ч/мес</b><span>${r.formula}</span></div>
+              <div class="metric"><small>Бюджет и срок</small><b class="blue">${r.budget}</b><span>Срок: ${r.term}</span></div>
+            </div>
+          </div>
+          <div class="plan">
+            <small>План запуска (3 шага)</small>
+            <ol>${r.steps.map((s, i) => `<li><i>0${i + 1}</i><span>${s}</span></li>`).join('')}</ol>
+            <div class="cta-col">
+              <a class="btn-tg" href="${r.tgUrl}" target="_blank" rel="noopener">Обсудить с Максимом в Telegram</a>
+              <button class="btn-copy" id="copyBtn">${state.copied ? 'Бриф скопирован' : 'Скопировать бриф для чата Авито'}</button>
+            </div>
+          </div>
+        </div>`;
+      }
+      document.getElementById('resetBtn')?.addEventListener('click', () => { state.niche = state.pain = state.volume = null; state.copied = false; render(); });
+      document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { state.niche = b.dataset.n; render(); });
+      document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { state.pain = b.dataset.p; render(); });
+      document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { state.volume = b.dataset.v; render(); });
+      document.getElementById('copyBtn')?.addEventListener('click', async () => {
+        const r = compute();
+        try { await navigator.clipboard.writeText(r.brief); state.copied = true; render(); } catch {}
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
