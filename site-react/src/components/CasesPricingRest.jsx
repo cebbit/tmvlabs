@@ -16,7 +16,7 @@ export function CasesPricingRest() {
       form.reportValidity();
       return;
     }
-    setFormMsg('Форма готова к подключению к Пульсу. Пока можно написать напрямую в @tmv1301.');
+    setFormMsg('Форма готова к подключению к Пульсу. Пока можно написать напрямую в @cebbit.');
     form.reset();
   };
 

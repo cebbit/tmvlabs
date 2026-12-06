@@ -213,7 +213,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-5">
               <span className="inline-flex items-center gap-1.5 text-[var(--telemetry-muted)] tabular-nums">
-                <span>BENCH</span>
+                <span>{lang === 'en' ? 'BENCH' : 'СТЕНД'}</span>
                 <span ref={coordReadoutRef} className="text-[var(--telemetry-ink)]">0000 × 0000</span>
               </span>
               <span className="inline-flex items-center gap-2">

@@ -1,4 +1,4 @@
-export const TG = 'https://t.me/tmv1301';
+export const TG = 'https://t.me/cebbit';
 
 export const LIVE_FEED = [
   { id: 1, tag: 'Авито · 03:12', title: 'ИИ-бот ответил клиенту за 4 сек', sub: 'iPhone 15 128 ГБ · рассрочка · заявка в Telegram' },
@@ -182,7 +182,7 @@ export const TRUST_STATS = [
 ];
 
 export const CONTACTS = {
-  tg: 'https://t.me/tmv1301', tgHandle: '@tmv1301', email: 'cebbittmv@gmail.com',
+  tg: 'https://t.me/cebbit', tgHandle: '@cebbit', email: 'cebbittmv@gmail.com',
   socials: { linkedin: '', upwork: '', x: '' },
 };
 

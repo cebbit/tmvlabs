@@ -74,7 +74,7 @@ function computeEnAudit(nicheId, painId, volumeId) {
     `- Suggested solution: ${offerTitle}`, `- Starting budget: ${budget}`, `- Timeline: ${timeline}`,
     'Could we discuss the scope and a fixed estimate?',
   ].join('\n');
-  return { niche: niche.label, pain: pain.label, volume: volume.label, offerTitle, budget, timeline, savedHours, formula, proof, steps, brief, tgUrl: `https://t.me/tmv1301?text=${encodeURIComponent(brief)}` };
+  return { niche: niche.label, pain: pain.label, volume: volume.label, offerTitle, budget, timeline, savedHours, formula, proof, steps, brief, tgUrl: `https://t.me/cebbit?text=${encodeURIComponent(brief)}` };
 }
 
 function computeAudit(nicheId, painId, volumeId) {
@@ -167,7 +167,7 @@ function computeAudit(nicheId, painId, volumeId) {
     formula,
     steps,
     brief,
-    tgUrl: `https://t.me/tmv1301?text=${encodeURIComponent(brief)}`,
+    tgUrl: `https://t.me/cebbit?text=${encodeURIComponent(brief)}`,
   };
 }
 
