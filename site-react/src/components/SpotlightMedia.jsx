@@ -86,19 +86,19 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
         onPointerEnter={handleEnter}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#0c0e10] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+        className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--dark-bg)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
-        <div className="h-full w-full p-7 sm:p-9 text-[#f7f7f5] flex flex-col justify-between relative z-10">
-          <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.12em] text-[#7fd3b0]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7fd3b0]" />
+        <div className="h-full w-full p-7 sm:p-9 text-[var(--dark-ink)] flex flex-col justify-between relative z-10">
+          <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.12em] text-[var(--accent-on-dark)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)]" />
             <span>{fallback.tag}</span>
           </div>
           <div className="font-editorial text-[25px] sm:text-[32px] font-normal leading-[1.14] tracking-[-0.02em]">
             {fallback.title}
           </div>
-          <div className="flex items-center justify-between text-[13px] text-[#f7f7f5]/65 border-t border-[#f7f7f5]/14 pt-4">
+          <div className="flex items-center justify-between text-[13px] opacity-75 border-t border-[var(--dark-border)] pt-4">
             <span>{fallback.sub}</span>
-            <span className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#7fd3b0]">Telegram</span>
+            <span className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--accent-on-dark)]">24/7</span>
           </div>
         </div>
         <span className="vf-tick vf-tl" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
         onPointerEnter={handleEnter}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#0c0e10] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+        className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--dark-bg)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <video
           src={videoSrc}
@@ -151,7 +151,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
       onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#ecece9] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+      className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
     >
       <img src={imgSrc} alt={alt} loading="lazy" className="spotlight-bw" />
       <img src={imgSrc} alt="" aria-hidden="true" loading="lazy" className="spotlight-color" />

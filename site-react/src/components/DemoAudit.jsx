@@ -52,8 +52,8 @@ const AUDIT_UI = {
 };
 function computeEnAudit(nicheId, painId, volumeId) {
   const niche = EN_NICHES.find((n) => n.id === nicheId);
-  const pain = EN_PAINS.find((n) => n.id === painId);
-  const volume = EN_VOLUMES.find((n) => n.id === volumeId);
+  const pain = EN_PAINS.find((p) => p.id === painId);
+  const volume = EN_VOLUMES.find((v) => v.id === volumeId);
   if (!niche || !pain || !volume) return null;
   const solutions = {
     night: ['24/7 AI support and lead bot', 'from $1,000', '3-5 days', 'Give the bot your FAQs, prices, and lead criteria.', 'Connect the chat to Telegram or email alerts.', 'Escalate complex requests to a person.'],
@@ -205,31 +205,31 @@ export function DemoAudit({ lang = 'ru' }) {
       <div className="mx-auto w-full max-w-[1360px]">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
-            <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[#14533c] mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#14533c]" />
+            <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)] mb-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               <span>{ui.eyebrow}</span>
             </p>
-            <h2 className="font-editorial text-[34px] sm:text-[50px] font-normal leading-[1.06] tracking-[-0.025em] text-[#0c0e10]">
+            <h2 className="font-editorial text-[34px] sm:text-[50px] font-normal leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
               {ui.title}
             </h2>
           </div>
-          <p className="max-w-[400px] text-[15px] text-[#474b52]">
+          <p className="max-w-[400px] text-[15px] text-[var(--ink-soft)]">
             {ui.intro}
           </p>
         </div>
 
-        <div className="rounded-[20px] bg-white border border-[#0c0e10]/10 p-6 sm:p-10 shadow-[0_20px_54px_rgba(12,14,16,0.05)]">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#0c0e10]/10">
+        <div className="rounded-[20px] bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-10 shadow-[0_20px_54px_rgba(var(--shadow-color),0.06)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[var(--border)]">
             <div className="flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.08em]">
               {[1, 2, 3].map((n) => (
                 <span
                   key={n}
                   className={`px-3 py-1.5 rounded-full transition-colors ${
                     step === n
-                      ? 'bg-[#14533c] text-[#f7f7f5]'
+                      ? 'bg-[var(--accent)] text-white'
                       : step > n
-                      ? 'bg-[#0c0e10] text-[#f7f7f5]'
-                      : 'bg-[#ecece9] text-[#767b84]'
+                      ? 'bg-[var(--btn-bg)] text-[var(--btn-ink)]'
+                      : 'bg-[var(--surface-2)] text-[var(--ink-muted)]'
                   }`}
                 >
                   {ui.step} {n}/3
@@ -240,7 +240,7 @@ export function DemoAudit({ lang = 'ru' }) {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 font-telemetry text-[11px] font-medium uppercase tracking-[0.08em] text-[#767b84] hover:text-[#0c0e10] cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-telemetry text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {ui.reset}
@@ -250,7 +250,7 @@ export function DemoAudit({ lang = 'ru' }) {
 
           {step === 1 && (
             <div>
-              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[#0c0e10] mb-5">
+              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[var(--ink)] mb-5">
                 {ui.questions[0]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -259,7 +259,7 @@ export function DemoAudit({ lang = 'ru' }) {
                     key={item.id}
                     type="button"
                     onClick={() => setNiche(item.id)}
-                    className="text-left rounded-xl border border-[#0c0e10]/10 bg-[#f7f7f5] hover:border-[#14533c] hover:bg-[#e5efea]/55 px-5 py-4 text-[16px] font-medium text-[#0c0e10] transition-colors cursor-pointer"
+                    className="text-left rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] px-5 py-4 text-[16px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -270,7 +270,7 @@ export function DemoAudit({ lang = 'ru' }) {
 
           {step === 2 && (
             <div>
-              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[#0c0e10] mb-5">
+              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[var(--ink)] mb-5">
                 {ui.questions[1]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -279,7 +279,7 @@ export function DemoAudit({ lang = 'ru' }) {
                     key={item.id}
                     type="button"
                     onClick={() => setPain(item.id)}
-                    className="text-left rounded-xl border border-[#0c0e10]/10 bg-[#f7f7f5] hover:border-[#14533c] hover:bg-[#e5efea]/55 px-5 py-4 text-[16px] font-medium text-[#0c0e10] transition-colors cursor-pointer"
+                    className="text-left rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] px-5 py-4 text-[16px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -290,7 +290,7 @@ export function DemoAudit({ lang = 'ru' }) {
 
           {step === 3 && (
             <div>
-              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[#0c0e10] mb-5">
+              <h3 className="font-editorial text-[24px] sm:text-[30px] font-normal text-[var(--ink)] mb-5">
                 {ui.questions[2]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -299,7 +299,7 @@ export function DemoAudit({ lang = 'ru' }) {
                     key={item.id}
                     type="button"
                     onClick={() => setVolume(item.id)}
-                    className="text-left rounded-xl border border-[#0c0e10]/10 bg-[#f7f7f5] hover:border-[#14533c] hover:bg-[#e5efea]/55 px-5 py-4 text-[16px] font-medium text-[#0c0e10] transition-colors cursor-pointer"
+                    className="text-left rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] px-5 py-4 text-[16px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -311,44 +311,44 @@ export function DemoAudit({ lang = 'ru' }) {
           {result && (
             <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 items-start">
               <div>
-                <div className="font-telemetry text-[11px] font-medium uppercase tracking-[0.1em] text-[#14533c] mb-2">
+                <div className="font-telemetry text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--accent)] mb-2">
                   {ui.recommendation}
                 </div>
-                <h3 className="font-editorial text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.02em] text-[#0c0e10]">
+                <h3 className="font-editorial text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
                   {result.offerTitle}
                 </h3>
-                <p className="mt-3 text-[15px] text-[#474b52]">{result.proof}</p>
+                <p className="mt-3 text-[15px] text-[var(--ink-soft)]">{result.proof}</p>
 
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#f7f7f5] border border-[#0c0e10]/10 p-4">
-                    <div className="font-telemetry text-[10px] uppercase tracking-[0.08em] text-[#767b84]">
+                  <div className="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-4">
+                    <div className="font-telemetry text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       {ui.savings}
                     </div>
-                    <div className="mt-1 font-editorial text-[28px] font-normal text-[#0c0e10]">
+                    <div className="mt-1 font-editorial text-[28px] font-normal text-[var(--ink)]">
                       ~{result.savedHours} {ui.hours}
                     </div>
-                    <div className="mt-1 text-[12px] text-[#474b52]">{result.formula}</div>
+                    <div className="mt-1 text-[12px] text-[var(--ink-soft)]">{result.formula}</div>
                   </div>
-                  <div className="rounded-xl bg-[#f7f7f5] border border-[#0c0e10]/10 p-4">
-                    <div className="font-telemetry text-[10px] uppercase tracking-[0.08em] text-[#767b84]">
+                  <div className="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-4">
+                    <div className="font-telemetry text-[10px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       {ui.budget}
                     </div>
-                    <div className="mt-1 font-editorial text-[22px] font-medium text-[#14533c]">
+                    <div className="mt-1 font-editorial text-[22px] font-medium text-[var(--accent)]">
                       {result.budget}
                     </div>
-                    <div className="mt-1 text-[12px] text-[#474b52]">{ui.time}: {result.timeline}</div>
+                    <div className="mt-1 text-[12px] text-[var(--ink-soft)]">{ui.time}: {result.timeline}</div>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#0c0e10] text-[#f7f7f5] p-6">
-                <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[#f7f7f5]/55 mb-4">
+              <div className="rounded-2xl bg-[var(--dark-bg)] border border-[var(--dark-border)] text-[var(--dark-ink)] p-6">
+                <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] opacity-60 mb-4">
                   {ui.plan}
                 </div>
-                <ul className="space-y-3 text-[14px] text-[#f7f7f5]/88">
+                <ul className="space-y-3 text-[14px] opacity-90">
                   {result.steps.map((s) => (
                     <li key={s} className="flex items-start gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#7fd3b0] shrink-0" />
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)] shrink-0" />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -358,7 +358,7 @@ export function DemoAudit({ lang = 'ru' }) {
                     href={result.tgUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f7f7f5] hover:bg-white px-5 py-3.5 text-[13px] font-semibold text-[#0c0e10]"
+                    className="editorial-btn inline-flex items-center justify-center gap-2 rounded-full bg-[var(--dark-ink)] hover:opacity-90 px-5 py-3.5 text-[13px] font-semibold text-[var(--dark-bg)]"
                   >
                     {ui.cta}
                     <ArrowUpRight className="h-4 w-4" />
@@ -366,9 +366,9 @@ export function DemoAudit({ lang = 'ru' }) {
                   <button
                     type="button"
                     onClick={copyBrief}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#f7f7f5]/20 hover:bg-[#f7f7f5]/10 px-5 py-3 text-[12px] font-medium text-[#f7f7f5]/85 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--dark-border)] hover:bg-white/10 px-5 py-3 text-[12px] font-medium opacity-85 transition-colors cursor-pointer"
                   >
-                    {copied ? <Check className="h-4 w-4 text-[#7fd3b0]" /> : <Copy className="h-4 w-4" />}
+                    {copied ? <Check className="h-4 w-4 text-[var(--accent-on-dark)]" /> : <Copy className="h-4 w-4" />}
                     {copied ? ui.copied : ui.copy}
                   </button>
                 </div>
