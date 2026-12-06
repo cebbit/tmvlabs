@@ -1,6 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+const STEP = 1.06;
+const SAPPHIRE_BLOCKS = new Set(['0,0,0', '-1,1,1', '1,-1,1', '1,1,-1']);
+const TITANIUM_BLOCKS = new Set(['-1,-1,1', '0,1,1', '1,0,1', '-1,0,0', '1,1,0', '0,-1,-1', '-1,1,-1']);
 
 export function LusionHero3D() {
   const mountRef = useRef(null);
@@ -12,214 +17,149 @@ export function LusionHero3D() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const width = container.clientWidth || 1200;
     const height = container.clientHeight || 580;
-
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#0d0f14');
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(0, 0, 10.6);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
-    // Studio metallic reflections (zero external HDRI load time)
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const room = new RoomEnvironment();
+    const envTex = pmrem.fromScene(room, 0.04).texture;
+    room.dispose();
     scene.environment = envTex;
 
-    // Dramatic studio lighting (pure cobalt blue + crisp white, zero violet)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
     keyLight.position.set(6, 8, 9);
     scene.add(keyLight);
 
-    const cobaltLight = new THREE.PointLight(0x0d6efd, 22, 24);
-    cobaltLight.position.set(-4.5, -2.5, 4.5);
-    scene.add(cobaltLight);
+    const sapphireLight = new THREE.PointLight(0x0d6efd, 20, 22);
+    sapphireLight.position.set(-4.5, -2.5, 4.5);
+    scene.add(sapphireLight);
 
-    const cyanRim = new THREE.PointLight(0x38bdf8, 14, 22);
+    const cyanRim = new THREE.PointLight(0x38bdf8, 14, 20);
     cyanRim.position.set(5.2, 3.2, 3.5);
     scene.add(cyanRim);
 
     const sculptureGroup = new THREE.Group();
+    sculptureGroup.rotation.set(-0.38, -0.55, 0);
     scene.add(sculptureGroup);
 
-    // 1. Extravagant Liquid-Chrome Kinetic Core (smooth indexed sphere, deforms live in 3D)
-    const coreGeo = new THREE.SphereGeometry(2.15, 96, 64);
-    const posAttr = coreGeo.attributes.position;
-    const basePos = new Float32Array(posAttr.array.length);
-    basePos.set(posAttr.array);
-
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: '#e2ecff',
-      metalness: 0.96,
-      roughness: 0.08,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
-      envMapIntensity: 1.7,
+    const blockGeometry = new RoundedBoxGeometry(0.92, 0.92, 0.92, 4, 0.11);
+    const graphite = new THREE.MeshPhysicalMaterial({
+      color: '#151822', metalness: 0.78, roughness: 0.26, clearcoat: 0.25,
+      envMapIntensity: 1.35,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    sculptureGroup.add(coreMesh);
-
-    // 2. Three Precision Gyroscopic 3D Rings (Cobalt, Obsidian, Titanium)
-    const ringConfigs = [
-      { r: 3.15, tube: 0.065, color: '#0d5bff', metal: 0.35, rough: 0.14, rot: [0.6, 0.2, 0] },
-      { r: 3.65, tube: 0.045, color: '#e8edf5', metal: 0.92, rough: 0.12, rot: [-0.7, 0.5, 0.4] },
-      { r: 4.1, tube: 0.055, color: '#182030', metal: 0.85, rough: 0.18, rot: [0.25, -0.8, 0.6] },
-    ];
-    const rings = ringConfigs.map((cfg) => {
-      const geo = new THREE.TorusGeometry(cfg.r, cfg.tube, 24, 120);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: cfg.color,
-        metalness: cfg.metal,
-        roughness: cfg.rough,
-        clearcoat: 1.0,
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.rotation.set(...cfg.rot);
-      sculptureGroup.add(mesh);
-      return { mesh, geo, mat };
+    const titanium = new THREE.MeshPhysicalMaterial({
+      color: '#dde6f4', metalness: 0.94, roughness: 0.15, clearcoat: 0.7,
+      envMapIntensity: 1.5,
+    });
+    const sapphire = new THREE.MeshPhysicalMaterial({
+      color: '#0d5bff', metalness: 0.22, roughness: 0.07, clearcoat: 1.0,
+      emissive: '#082a80', emissiveIntensity: 0.28, envMapIntensity: 1.5,
     });
 
-    // 3. Orbiting Faceted Cobalt & Chrome Shards (respond physically to cursor & click)
-    const shardGeo = new THREE.OctahedronGeometry(0.32, 0);
-    const shardBlueMat = new THREE.MeshPhysicalMaterial({
-      color: '#0d5bff',
-      metalness: 0.25,
-      roughness: 0.12,
-      clearcoat: 1.0,
-    });
-    const shardChromeMat = new THREE.MeshPhysicalMaterial({
-      color: '#f1f5f9',
-      metalness: 0.96,
-      roughness: 0.08,
-    });
-
-    const shardCount = width < 720 ? 8 : 12;
-    const shards = [];
-    for (let i = 0; i < shardCount; i++) {
-      const mesh = new THREE.Mesh(shardGeo, i % 2 === 0 ? shardBlueMat : shardChromeMat);
-      const angle = (i / shardCount) * Math.PI * 2;
-      const dist = 3.1 + (i % 3) * 0.62;
-      const yOff = ((i % 5) - 2) * 0.55;
-      mesh.scale.setScalar(0.7 + (i % 4) * 0.26);
-      sculptureGroup.add(mesh);
-      shards.push({
-        mesh,
-        angle,
-        baseDist: dist,
-        dist,
-        yOff,
-        speed: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.1),
-        boost: 0,
-      });
+    const blocks = [];
+    for (let x = -1; x <= 1; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          const coordinate = x + ',' + y + ',' + z;
+          const material = SAPPHIRE_BLOCKS.has(coordinate)
+            ? sapphire : TITANIUM_BLOCKS.has(coordinate) ? titanium : graphite;
+          const mesh = new THREE.Mesh(blockGeometry, material);
+          mesh.position.set(x * STEP, y * STEP, z * STEP);
+          sculptureGroup.add(mesh);
+          blocks.push({ mesh, x, y, z, phase: x * 1.7 + y * 2.3 + z * 1.1 });
+        }
+      }
     }
 
-    // Pointer tracking
-    const targetMouse = new THREE.Vector2(0, 0);
-    const smoothMouse = new THREE.Vector2(0, 0);
-    let pulseEnergy = 0;
+    // A single, faint drafting frame gives the dark stage a measured depth.
+    const frameBox = new THREE.BoxGeometry(3.75, 3.75, 3.75);
+    const frameGeometry = new THREE.EdgesGeometry(frameBox);
+    frameBox.dispose();
+    const frameMaterial = new THREE.LineBasicMaterial({
+      color: '#94a3b8', transparent: true, opacity: 0.12, depthWrite: false,
+    });
+    const frame = new THREE.LineSegments(frameGeometry, frameMaterial);
+    sculptureGroup.add(frame);
 
-    const onPointerMove = (e) => {
-      const r = renderer.domElement.getBoundingClientRect();
-      targetMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      targetMouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    const targetMouse = new THREE.Vector2();
+    const smoothMouse = new THREE.Vector2();
+    let expansion = 0;
+    let expansionVelocity = 0;
+    let pulse = 0;
+    let releaseAt = 0;
+    let rafId = 0;
+    const clock = new THREE.Clock();
+
+    const onPointerMove = (event) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      targetMouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
     };
-    const onPointerLeave = () => {
-      targetMouse.set(0, 0);
-    };
+    const onPointerLeave = () => targetMouse.set(0, 0);
     const onClick = () => {
       if (reduce) return;
-      pulseEnergy = 1.0;
-      for (const s of shards) s.boost = 1.45;
+      releaseAt = clock.getElapsedTime() + 0.65;
+      pulse = 1;
     };
-
-    renderer.domElement.addEventListener('pointermove', onPointerMove);
-    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
-    renderer.domElement.addEventListener('click', onClick);
-
+    const onKeyDown = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onClick();
+      }
+    };
     const onResize = () => {
-      if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (reduce) renderer.render(scene, camera);
     };
+
+    renderer.domElement.addEventListener('pointermove', onPointerMove);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
+    renderer.domElement.addEventListener('click', onClick);
+    container.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', onResize);
 
-    const clock = new THREE.Clock();
-    let rafId = 0;
-
     const animate = () => {
-      const t = clock.getElapsedTime();
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      smoothMouse.lerp(targetMouse, 1 - Math.exp(-4.5 * dt));
 
-      if (!reduce) {
-        smoothMouse.lerp(targetMouse, 0.06);
-        pulseEnergy *= 0.93;
+      // Damped spring: a short exploded blueprint pose, then a precise return.
+      const target = t < releaseAt ? 1 : 0;
+      expansionVelocity += (target - expansion) * 95 * dt;
+      expansionVelocity *= Math.exp(-13 * dt);
+      expansion += expansionVelocity * dt;
+      pulse *= Math.exp(-4.5 * dt);
+      sapphire.emissiveIntensity = 0.28 + pulse * 0.7;
 
-        // Kinetic vertex wave deformation on liquid-chrome core
-        const amp = 0.24 + pulseEnergy * 0.22 + Math.hypot(smoothMouse.x, smoothMouse.y) * 0.08;
-        const arr = posAttr.array;
-        for (let i = 0; i < arr.length; i += 3) {
-          const bx = basePos[i];
-          const by = basePos[i + 1];
-          const bz = basePos[i + 2];
-          const len = Math.sqrt(bx * bx + by * by + bz * bz) || 1;
-          const nx = bx / len;
-          const ny = by / len;
-          const nz = bz / len;
-
-          const wave =
-            Math.sin(nx * 2.8 + t * 1.45 + smoothMouse.x * 2.2) *
-            Math.cos(ny * 2.6 - t * 1.2 + smoothMouse.y * 2.2) *
-            Math.sin(nz * 2.4 + t * 0.9);
-
-          const scale = 1 + wave * amp;
-          arr[i] = bx * scale;
-          arr[i + 1] = by * scale;
-          arr[i + 2] = bz * scale;
-        }
-        posAttr.needsUpdate = true;
-        coreGeo.computeVertexNormals();
-
-        // Subtle sculptural tilt toward cursor
-        sculptureGroup.rotation.y = smoothMouse.x * 0.45 + t * 0.14;
-        sculptureGroup.rotation.x = -smoothMouse.y * 0.32 + Math.sin(t * 0.4) * 0.08;
-
-        // Gyroscopic rings motion
-        rings[0].mesh.rotation.z = t * 0.32;
-        rings[0].mesh.rotation.x = 0.6 + smoothMouse.y * 0.35;
-        rings[1].mesh.rotation.y = -t * 0.26;
-        rings[2].mesh.rotation.x = 0.25 + t * 0.2;
-
-        // Shards orbit & spring back after click
-        for (const s of shards) {
-          s.boost *= 0.92;
-          const curDist = s.baseDist + s.boost;
-          const a = s.angle + t * s.speed;
-          s.mesh.position.set(
-            Math.cos(a) * curDist,
-            s.yOff + Math.sin(t * 1.3 + s.angle) * 0.35,
-            Math.sin(a) * curDist
-          );
-          s.mesh.rotation.x = t * 0.9 + s.angle;
-          s.mesh.rotation.y = t * 0.7;
-        }
+      sculptureGroup.rotation.y = -0.55 + t * 0.09 + smoothMouse.x * 0.24;
+      sculptureGroup.rotation.x = -0.38 - smoothMouse.y * 0.16 + Math.sin(t * 0.35) * 0.035;
+      for (const block of blocks) {
+        const breath = Math.sin(t * 0.75 + block.phase) * 0.014;
+        const spacing = STEP * (1 + expansion * 0.58 + breath);
+        block.mesh.position.set(block.x * spacing, block.y * spacing, block.z * spacing);
       }
 
       renderer.render(scene, camera);
-      if (!reduce) rafId = requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
 
-    animate();
+    if (reduce) renderer.render(scene, camera);
+    else animate();
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -227,21 +167,17 @@ export function LusionHero3D() {
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       renderer.domElement.removeEventListener('click', onClick);
-      coreGeo.dispose();
-      coreMat.dispose();
-      rings.forEach((r) => {
-        r.geo.dispose();
-        r.mat.dispose();
-      });
-      shardGeo.dispose();
-      shardBlueMat.dispose();
-      shardChromeMat.dispose();
+      container.removeEventListener('keydown', onKeyDown);
+      blockGeometry.dispose();
+      graphite.dispose();
+      titanium.dispose();
+      sapphire.dispose();
+      frameGeometry.dispose();
+      frameMaterial.dispose();
       envTex.dispose();
       pmrem.dispose();
       renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
+      if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
   }, []);
 
@@ -249,7 +185,9 @@ export function LusionHero3D() {
     <div
       ref={mountRef}
       className="relative h-full w-full cursor-pointer"
-      aria-label="Кинетическая 3D-скульптура TMV Labs"
+      role="button"
+      tabIndex={0}
+      aria-label="TMV Labs kinetic 3D monolith"
     />
   );
 }

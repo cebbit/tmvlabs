@@ -196,6 +196,17 @@ const EN_CASE_DETAILS = [
   ['ProGadget & ProService', 'Websites & SEO', 'Organic search leads, not just paid ads', 'Built high-converting retail and repair service websites paired with an automated SEO content pipeline.'],
   ['Content Hub', 'Automation Pipeline', '1 video -> 5 platforms on schedule', "Recording was easy, publishing consistently wasn't. Built a Telegram-approved workflow that schedules and publishes across 5 social channels."],
 ];
+
+const EN_CASE_SHOTS = [
+  'assets/shots/en/tmvhub.jpg',
+  'assets/shots/en/progadget-bot.jpg',
+  null,
+  'assets/shots/en/valyx-real.jpg',
+  'assets/shots/en/gadget-pro.jpg',
+  'assets/shots/en/aksinya.jpg',
+  'assets/shots/en/tmv-repair.jpg',
+  'assets/shots/en/content-hub.jpg',
+];
 const EN_BOTS = [
   ['Keyword DM Funnel', 'Turn a comment keyword into a guide delivered by DM and an opted-in lead.', 'sales'],
   ['24/7 Marketplace AI Agent', 'Keep listing prices aligned and answer buyer questions around the clock.', 'sales'],
@@ -246,7 +257,7 @@ export const CONTENT = {
     pricesEyebrow: 'Transparent Pricing', pricesTitle: 'Fixed scope upfront', pricesSub: 'We agree on the exact scope and price after a 15-minute call, before work begins.', stepLabel: 'Step',
     aboutEyebrow: 'Operator-led studio', aboutTitle: 'Built by an operator, not an agency middleman', aboutBody: 'I run my own electronics retail and repair business. Every project is led directly by me from architecture to launch. For larger scopes I bring in vetted engineers, while staying personally accountable for delivery.', aboutDisclaimer: 'Verified stats on the right reflect my retail and repair business. Software client reviews are being added as new international engagements launch.',
     contactEyebrow: 'Fast start', contactTitle: "Let's audit your workflow in 15 minutes", contactSub: "Send your website, catalog, or a quick voice note about what eats your team's time. I'll reply the same day with a clear architecture and fixed estimate.", contactCta: 'Message on Telegram', placeholders: ['Your name', 'Telegram, WhatsApp, or Email', 'Briefly describe your project or bottleneck'], send: 'Send inquiry', formInvalid: 'Please enter your name, contact, and project details.', formUnavailable: 'The form is not connected yet. Please contact me by Telegram or email.', footerName: 'TMV LABS · MAXIM',
-    cases: EN_CASE_DETAILS.map(([name, kind, res, did], i) => ({ name, kind, res, task: '', did, shot: CASES[i].shot, video: CASES[i].video })),
+    cases: EN_CASE_DETAILS.map(([name, kind, res, did], i) => ({ name, kind, res, task: '', did, shot: EN_CASE_SHOTS[i] })),
     bots: EN_BOTS.map(([title, text, cat], i) => ({ ...ALL_BOTS[i], title, text, cat, tag: ALL_BOTS[i].live ? 'Live' : 'On request' })),
     prices: EN_PRICES.map(([title, desc, price, term], i) => ({ title, desc, price, term, featured: i === 5 })),
     steps: [
