@@ -335,7 +335,7 @@ export const CONTENT = {
     send: 'Отправить заявку',
     formInvalid: 'Заполни имя, контакт и задачу.',
     formUnavailable: 'Форма пока не подключена к серверу. Чтобы не ждать, напиши напрямую в Telegram или на почту.',
-    footerName: 'TMV LABS · МАКСИМ',
+    footerName: 'LABS · МАКСИМ',
     cases: CASES,
     bots: ALL_BOTS,
     prices: PRICES,
@@ -444,7 +444,7 @@ export const CONTENT = {
     send: 'Send inquiry',
     formInvalid: 'Please enter your name, contact, and project details.',
     formUnavailable: 'The web form is not connected to a backend yet. Please message me directly on Telegram or by email.',
-    footerName: 'TMV LABS · MAXIM',
+    footerName: 'LABS · MAXIM',
     cases: EN_CASE_DETAILS.map(([name, kind, res, did], i) => ({
       name, kind, res, task: '', did, shot: EN_CASE_SHOTS[i],
       video: EN_CASE_VIDEOS[name],

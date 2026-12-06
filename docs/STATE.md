@@ -16,6 +16,7 @@
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
 
 ## Сделано 06.12.2026
+- Локально внедрён утверждённый финальный логотип TMV в RU/EN React-сайт и `demo/index.html`: точные SVG и веб-иконки скопированы из `exports/tmv-logo-final/`, шапка и подвал обновлены, `npm run build` прошёл. Визуальная приёмка и выкат остаются за оркестратором; commit/push не выполнялись.
 - Выполнен чистый перенос `site-react/` из одобренного прототипа `proto/pondex-editorial` (`ae054c8`) в `polish/site-v` без merge прототипной ветки.
 - Удалены 6 неиспользуемых старых компонентов (`BotsSection.jsx`, `CasesPricingRest.jsx`, `HeroSection.jsx`, `LusionHero3D.jsx`, `MagicEffects.jsx`, `ShowcaseAndMap.jsx`).
 - Удалены неиспользуемые зависимости `framer-motion` и `three` из `site-react/package.json`.

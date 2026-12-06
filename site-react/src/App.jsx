@@ -7,6 +7,7 @@ import { EngineeringFieldCanvas } from './components/EngineeringFieldCanvas';
 import { PondexHeroStage } from './components/PondexHeroStage';
 import { SpotlightMedia } from './components/SpotlightMedia';
 import { DemoAudit } from './components/DemoAudit';
+import { TmvLogo } from './components/TmvLogo';
 
 const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
 const BOT_IDS = ['all', 'sales', 'ops', 'content'];
@@ -266,9 +267,12 @@ export default function App() {
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#top"
-            className="font-[var(--font-sans)] text-[15px] sm:text-[18px] font-bold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[var(--ink)] shrink-0"
+            aria-label="TMV Labs"
+            className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
           >
-            TMV LABS
+            <TmvLogo className="h-[18px] sm:h-[21px] w-auto text-[var(--ink)]" />
+            <span className="h-[17px] sm:h-[19px] w-px bg-[var(--border)]" aria-hidden="true" />
+            <span className="font-telemetry text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--ink-soft)] leading-none translate-y-[1px]">LABS</span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-7 text-[14px] font-medium text-[var(--ink-soft)]" aria-label={copy.menu}>
@@ -860,7 +864,10 @@ export default function App() {
         </div>
 
         <footer className="mx-auto w-full max-w-[1360px] mt-8 flex flex-wrap items-center justify-between gap-4 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-          <span>{copy.footerName}</span>
+          <span className="inline-flex items-center gap-2.5">
+            <TmvLogo className="h-[13px] w-auto text-[var(--ink)]" />
+            <span>{copy.footerName}</span>
+          </span>
           <a href={CONTACTS.tg} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">
             TELEGRAM {CONTACTS.tgHandle.toUpperCase()}
           </a>
