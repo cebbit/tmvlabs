@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-@property --ink-r {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: -56%;
-}
-
 @property --wash-r {
   syntax: '<percentage>';
   inherits: false;
@@ -163,7 +157,7 @@
   background-repeat: no-repeat;
   background-position: 0 88%, 0 100%;
   background-size: 0% 34%, 0% 1.5px;
-  transition: background-size 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) 1.95s;
+  transition: background-size 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) 0.65s;
 }
 .hero-lead-active .editorial-mark {
   background-size: 100% 34%, 100% 1.5px;
@@ -301,18 +295,18 @@
   pointer-events: auto;
 }
 .pondex-slide.is-active.is-crossfade {
-  animation: slideCrossfadeIn 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both;
+  animation: slideCrossfadeIn 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 0.18s both;
 }
 .pondex-slide.is-leaving {
   z-index: 1;
-  animation: slideCrossfadeOut 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: slideCrossfadeOut 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes slideCrossfadeIn {
   0% {
     opacity: 0;
-    transform: scale(1.014);
-    filter: blur(3px);
+    transform: scale(1.018);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
@@ -324,11 +318,13 @@
 @keyframes slideCrossfadeOut {
   0% {
     opacity: 1;
+    transform: scale(1);
     filter: blur(0px);
   }
   100% {
     opacity: 0;
-    filter: blur(3px);
+    transform: scale(0.992);
+    filter: blur(4px);
   }
 }
 
@@ -366,7 +362,14 @@
     rgba(0, 0, 0, 0.3) calc(var(--wash-r) + 38%),
     transparent calc(var(--wash-r) + 56%)
   );
-  animation: pondexWashReveal 5.2s cubic-bezier(0.37, 0, 0.33, 1) 2.25s forwards;
+}
+
+.pondex-slide.is-active:not(.is-crossfade) .pondex-wash {
+  animation: pondexWashReveal 2.1s cubic-bezier(0.37, 0, 0.33, 1) 1.25s forwards;
+}
+
+.pondex-slide.is-active.is-crossfade .pondex-wash {
+  animation: pondexWashReveal 2s cubic-bezier(0.37, 0, 0.33, 1) 0.4s forwards;
 }
 
 .pondex-slide.is-leaving .pondex-wash {
@@ -382,12 +385,15 @@
 .pondex-slide.is-active .pondex-callout {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) 2.25s, transform 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) 2.25s;
+  transition: opacity 1s cubic-bezier(0.25, 0.8, 0.25, 1) 1.45s, transform 1s cubic-bezier(0.25, 0.8, 0.25, 1) 1.45s;
+}
+.pondex-slide.is-active.is-crossfade .pondex-callout {
+  transition: opacity 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.55s, transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.55s;
 }
 .pondex-slide.is-leaving .pondex-callout {
   opacity: 0;
   transform: translate3d(0, 6px, 0);
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
 @keyframes pondexWashReveal {
@@ -620,6 +626,7 @@
   .hero-shutter-tile,
   .pondex-stage,
   .pondex-slide.is-active,
+  .pondex-slide.is-leaving,
   .live-dot,
   .case-modal-panel { animation: none; }
   .hero-mosaic-piece,
@@ -630,7 +637,9 @@
   .hero-shutter-grid {
     display: none;
   }
-  .pondex-slide.is-active .pondex-wash {
+  .pondex-slide.is-active .pondex-wash,
+  .pondex-slide.is-active:not(.is-crossfade) .pondex-wash,
+  .pondex-slide.is-active.is-crossfade .pondex-wash {
     animation: none;
     opacity: 1;
     -webkit-mask-image: none;

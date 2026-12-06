@@ -151,15 +151,20 @@ export default function App() {
     };
   }, []);
 
-  // Calm automatic cycle for Hero wave
+  // Calm automatic dissolve cycle for Hero stage (first switch at 6.0s after mosaic reveal, then every 5.5s)
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
-    const id = window.setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % copy.heroSlides.length);
-    }, 16500);
-    return () => window.clearInterval(id);
-  }, [copy.heroSlides.length]);
+    if (reduce || copy.heroSlides.length < 2) return undefined;
+    let timerId = 0;
+    const scheduleNext = (delayMs) => {
+      timerId = window.setTimeout(() => {
+        setHeroIdx((prev) => (prev + 1) % copy.heroSlides.length);
+        scheduleNext(5500);
+      }, delayMs);
+    };
+    scheduleNext(6000);
+    return () => window.clearTimeout(timerId);
+  }, [copy.heroSlides.length, lang]);
 
   // Close overlays on Escape or outside click
   useEffect(() => {
@@ -398,8 +403,8 @@ export default function App() {
                     aria-hidden={!isActive}
                     className={`col-start-1 row-start-1 text-[17px] sm:text-[20px] leading-[1.52] text-[var(--ink-soft)] transition-opacity ease-in-out ${
                       isActive
-                        ? 'opacity-100 duration-[1100ms] delay-[520ms] hero-lead-active'
-                        : 'opacity-0 duration-[500ms] delay-0 pointer-events-none select-none'
+                        ? 'opacity-100 duration-[950ms] delay-[280ms] hero-lead-active'
+                        : 'opacity-0 duration-[600ms] delay-0 pointer-events-none select-none'
                     }`}
                   >
                     {slide.leadBefore}
@@ -429,7 +434,7 @@ export default function App() {
             </div>
           </div>
 
-          <PondexHeroStage slides={copy.heroSlides} activeIndex={heroIdx} />
+          <PondexHeroStage slides={copy.heroSlides} activeIndex={heroIdx % copy.heroSlides.length} />
         </div>
       </section>
 

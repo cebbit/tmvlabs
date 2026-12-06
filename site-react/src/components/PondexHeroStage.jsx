@@ -31,9 +31,14 @@ export function PondexHeroStage({ slides, activeIndex }) {
     // Remove shutter overlay after diagonal mosaic reveal fully finishes
     const doneTimer = window.setTimeout(() => {
       setShutterDone(true);
-    }, 3300);
+    }, 3000);
     return () => window.clearTimeout(doneTimer);
   }, []);
+
+  useEffect(() => {
+    setLeavingIndex(null);
+    prevIndexRef.current = activeIndex;
+  }, [slides]);
 
   useEffect(() => {
     const prev = prevIndexRef.current;
@@ -43,7 +48,7 @@ export function PondexHeroStage({ slides, activeIndex }) {
       prevIndexRef.current = activeIndex;
       const timer = window.setTimeout(() => {
         setLeavingIndex((curr) => (curr === prev ? null : curr));
-      }, 5200);
+      }, 1800);
       return () => window.clearTimeout(timer);
     }
     return undefined;
@@ -68,8 +73,8 @@ export function PondexHeroStage({ slides, activeIndex }) {
               className={`pondex-slide ${stateClass}`}
               aria-hidden={!isActive}
             >
-              <img src={src} alt={slide.alt} className="pondex-ink" />
-              <img src={src} alt="" className="pondex-wash" />
+              <img src={src} alt={slide.alt} loading="eager" decoding="async" className="pondex-ink" />
+              <img src={src} alt="" loading="eager" decoding="async" className="pondex-wash" />
 
               {/* Desktop editorial callout overlay */}
               <div className="pondex-callout hidden sm:block absolute bottom-5 left-5 max-w-[340px] rounded-[14px] border border-[var(--border)] bg-[var(--callout-bg)] backdrop-blur-md px-4 py-3.5 shadow-[0_16px_38px_rgba(var(--shadow-color),0.18)]">
@@ -114,8 +119,8 @@ export function PondexHeroStage({ slides, activeIndex }) {
               aria-hidden={!isActive}
               className={`col-start-1 row-start-1 transition-opacity ease-in-out ${
                 isActive
-                  ? 'opacity-100 duration-[1100ms] delay-[520ms]'
-                  : 'opacity-0 duration-[500ms] delay-0 pointer-events-none select-none'
+                  ? 'opacity-100 duration-[950ms] delay-[280ms]'
+                  : 'opacity-0 duration-[550ms] delay-0 pointer-events-none select-none'
               }`}
             >
               <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[var(--accent)] font-semibold">
