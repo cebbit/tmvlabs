@@ -2,9 +2,9 @@
 Обновлено: 06.12.2026
 
 ## Сейчас
-- Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU и `https://tmvlabs.ru/en/` EN).
+- Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
 - Рабочая ветка: `polish/site-v` (чистый перенос одобренного Swiss Topo сайта без мёртвых компонентов и без `framer-motion`/`three`).
-- Прод: GitHub Pages из ветки `main` (`CNAME: tmvlabs.ru`, `.nojekyll`, статика из `site-react/dist/` в корне репозитория). Прошлый прод-коммит до выката: `2a764c2`.
+- Прод: GitHub Pages (`tmvlabs.ru`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, английский корневой `index.html` и OG-теги). Прошлый прод-коммит `tmvlabs.ru` до выката: `2a764c2`.
 - Контакты везде единые: Telegram `@cebbit` (включая `site-react/` и `demo/index.html`).
 
 ## Стек и дизайн (Swiss Topo Editorial)
@@ -21,11 +21,12 @@
 - Удалены неиспользуемые зависимости `framer-motion` и `three` из `site-react/package.json`.
 - Обновлены контакты в `demo/index.html` с `@tmv1301` на `@cebbit`.
 - Проверена чистая сборка `npm run build`, отсутствие длинных тире, лишних символов и старых контактов в активном коде.
+- Три одобренных EN-демо (TMV Hub, Valyx, AI Sales Agent) добавлены в `site-react/`: silent preview на карточках, метка `▷ DEMO`, озвученный плеер 16:9 в модалке, выровненная высота карточек (`355px`).
+- Выкачен и проверен в живом Chrome международный домен `https://labs.tmvshot.app/` (DNS Beget `A 82.39.215.37`, Caddy авто-HTTPS, английский `index.html` и OG-теги, 0 ошибок консоли, видео-модалки работают). `tmvshot.app` и `tmvlabs.ru` не тронуты.
 
 ## Что осталось (следующие шаги)
-1. Добавить живые видео-вставки в карточки кейсов позже отдельным шагом без переделки сайта (`proservice.mp4` и `aksinya.mp4` уже лежат в `assets/videos/`).
-2. При желании подключить реальную отправку формы заявки в Пульс на сервере `de` (требует подтверждения владельца).
-3. Подключить Telegram-бота `demo-bot/` на `de` (нужен `TMVLABS_DEMO_BOT_TOKEN` в env).
+1. При желании подключить реальную отправку формы заявки в Пульс на сервере `de` (требует подтверждения владельца).
+2. Подключить Telegram-бота `demo-bot/` на `de` (нужен `TMVLABS_DEMO_BOT_TOKEN` в env).
 
 ## Зафиксированные решения владельца
 - Дизайн: Swiss Topo Editorial (`Source Serif 4` + `Inter` + `JetBrains Mono`), без длинных тире, без ИИ-символов и без выдуманных цифр/отзывов.
