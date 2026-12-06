@@ -684,7 +684,7 @@ export default function App() {
               {copy.prices.map((p) => (
                 <div
                   key={p.title}
-                  className={`grid grid-cols-1 md:grid-cols-[1.2fr_1.3fr_auto_auto] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[var(--border)] px-3 sm:px-5 transition-colors ${
+                  className={`grid grid-cols-1 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.25fr)_165px_150px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.35fr)_175px_156px] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[var(--border)] px-3 sm:px-5 transition-colors ${
                     p.featured
                       ? 'bg-[var(--accent-soft)]'
                       : 'hover:bg-[var(--row-hover)]'
@@ -694,10 +694,10 @@ export default function App() {
                     {p.title}
                   </div>
                   <div className="text-[15px] text-[var(--ink-soft)]">{p.desc}</div>
-                  <div className={`font-editorial text-[22px] sm:text-[26px] font-medium whitespace-nowrap ${p.featured ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>
+                  <div className={`font-editorial text-[22px] sm:text-[26px] font-medium whitespace-nowrap tabular-nums md:text-right ${p.featured ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>
                     {p.price}
                   </div>
-                  <div className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] whitespace-nowrap">
+                  <div className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] whitespace-nowrap tabular-nums md:text-right">
                     {p.term}
                   </div>
                 </div>
