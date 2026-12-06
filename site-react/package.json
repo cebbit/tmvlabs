@@ -9,12 +9,10 @@
     "preview": "vite preview --port 5175"
   },
   "dependencies": {
-    "framer-motion": "^12.0.0",
     "lenis": "^1.1.18",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "three": "^0.187.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
