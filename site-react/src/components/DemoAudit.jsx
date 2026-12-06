@@ -23,6 +23,60 @@ const VOLUMES = [
   { id: 'high', label: '50+ обращений в день', daily: 65 },
 ];
 
+const EN_NICHES = [
+  { id: 'shop', label: 'Retail store' }, { id: 'service', label: 'Repair or service business' },
+  { id: 'salon', label: 'Local services or studio' }, { id: 'mp', label: 'Marketplace seller' },
+  { id: 'other', label: 'Other small business' },
+];
+const EN_PAINS = [
+  { id: 'night', label: 'After-hours leads and slow replies' },
+  { id: 'prices', label: 'Manual catalog and price updates' },
+  { id: 'booking', label: 'Bookings, order updates, and reviews' },
+  { id: 'crm', label: 'Scattered leads and no CRM' },
+  { id: 'max_tg', label: 'Messages spread across channels' },
+];
+const EN_VOLUMES = [
+  { id: 'low', label: 'Under 10 inquiries a day', daily: 7 },
+  { id: 'mid', label: '10-50 inquiries a day', daily: 25 },
+  { id: 'high', label: '50+ inquiries a day', daily: 65 },
+];
+const AUDIT_UI = {
+  ru: {
+    eyebrow: 'Демо-аудит за 30 секунд', title: 'Какой бот окупится у тебя быстрее', intro: 'Выбери 3 пункта: сразу получишь формат бота, честный расчёт экономии часов, вилку цены и готовый бриф для разбора.',
+    step: 'Шаг', reset: 'Начать заново', questions: ['1. Какая у тебя ниша?', '2. Где сейчас больше всего рутины или потерь?', '3. Сколько примерно обращений или заявок в день?'], recommendation: 'Рекомендация под твои вводные', savings: 'Ориентир экономии', budget: 'Бюджет и срок', time: 'Срок', plan: 'План запуска (3 шага)', cta: 'Обсудить с Максимом в Telegram', copied: 'Бриф скопирован', copy: 'Скопировать бриф для чата Авито', hours: 'ч/мес',
+  },
+  en: {
+    eyebrow: '30-second workflow audit', title: 'Which automation fits your business?', intro: 'Pick three answers to get a suggested solution, an illustrative time-saving estimate, a starting budget, and a brief to share.',
+    step: 'Step', reset: 'Start over', questions: ['1. What kind of business do you run?', '2. Where do you lose the most time or leads?', '3. Roughly how many inquiries arrive each day?'], recommendation: 'Suggested approach', savings: 'Illustrative time savings', budget: 'Budget and timeline', time: 'Timeline', plan: 'Launch plan (3 steps)', cta: 'Discuss on Telegram', copied: 'Brief copied', copy: 'Copy brief for Upwork / LinkedIn', hours: 'hrs/mo',
+  },
+};
+function computeEnAudit(nicheId, painId, volumeId) {
+  const niche = EN_NICHES.find((n) => n.id === nicheId);
+  const pain = EN_PAINS.find((n) => n.id === painId);
+  const volume = EN_VOLUMES.find((n) => n.id === volumeId);
+  if (!niche || !pain || !volume) return null;
+  const solutions = {
+    night: ['24/7 AI support and lead bot', 'from $1,000', '3-5 days', 'Give the bot your FAQs, prices, and lead criteria.', 'Connect the chat to Telegram or email alerts.', 'Escalate complex requests to a person.'],
+    prices: ['AI agent with catalog and price sync', 'from $1,800', 'Scope on call', 'Connect supplier feeds or your existing catalog.', 'Set margin rules and anomaly checks.', 'Sync prices and send a daily summary.'],
+    booking: ['Online booking and order-status bot', 'from $1,000', '3-5 days', 'Set up service options and available slots.', 'Connect order status and appointment reminders.', 'Route questions that need a person to your team.'],
+    crm: ['Custom CRM and lead workflow', 'from $2,500', '2-4 weeks', 'Map your lead sources and order stages.', 'Build one workspace for the team.', 'Add alerts and a manager dashboard.'],
+    max_tg: ['Unified messaging and lead capture', 'from $1,800', 'Scope on call', 'Map the channels your customers use.', 'Bring leads into one tracked pipeline.', 'Route each inquiry to the right team member.'],
+  };
+  const key = volumeId === 'high' && painId === 'night' ? 'crm' : painId;
+  const [offerTitle, budget, timeline, ...steps] = solutions[key];
+  const mins = key === 'prices' ? (volumeId === 'low' ? 45 : volumeId === 'mid' ? 90 : 150) : key === 'booking' || key === 'crm' ? volume.daily * 5 : volume.daily * 4;
+  const savedHours = Math.round(mins * 26 / 60);
+  const formula = `${Math.round(mins)} min/day x 26 working days. Estimate only; actual results depend on your workflow.`;
+  const proof = 'Based on workflows running in my own retail and repair business. Final scope and results depend on your systems.';
+  const brief = [
+    'Hi Maxim, I completed the TMV Labs workflow audit:',
+    `- Business: ${niche.label}`, `- Main bottleneck: ${pain.label}`, `- Daily inquiries: ${volume.label}`,
+    `- Suggested solution: ${offerTitle}`, `- Starting budget: ${budget}`, `- Timeline: ${timeline}`,
+    'Could we discuss the scope and a fixed estimate?',
+  ].join('\n');
+  return { niche: niche.label, pain: pain.label, volume: volume.label, offerTitle, budget, timeline, savedHours, formula, proof, steps, brief, tgUrl: `https://t.me/tmv1301?text=${encodeURIComponent(brief)}` };
+}
+
 function computeAudit(nicheId, painId, volumeId) {
   const niche = NICHES.find((n) => n.id === nicheId);
   const pain = PAINS.find((p) => p.id === painId);
@@ -117,13 +171,17 @@ function computeAudit(nicheId, painId, volumeId) {
   };
 }
 
-export function DemoAudit() {
+export function DemoAudit({ lang = 'ru' }) {
+  const ui = AUDIT_UI[lang];
+  const niches = lang === 'en' ? EN_NICHES : NICHES;
+  const pains = lang === 'en' ? EN_PAINS : PAINS;
+  const volumes = lang === 'en' ? EN_VOLUMES : VOLUMES;
   const [niche, setNiche] = useState(null);
   const [pain, setPain] = useState(null);
   const [volume, setVolume] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const result = computeAudit(niche, pain, volume);
+  const result = lang === 'en' ? computeEnAudit(niche, pain, volume) : computeAudit(niche, pain, volume);
   const step = !niche ? 1 : !pain ? 2 : !volume ? 3 : 4;
 
   const reset = () => {
@@ -147,15 +205,15 @@ export function DemoAudit() {
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1b3bff] mb-2">
-              Демо-аудит за 30 секунд
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0d5bff] mb-2">
+              {ui.eyebrow}
             </p>
             <h2 className="font-[var(--font-display)] text-[32px] sm:text-[50px] font-medium leading-[1.04] tracking-[-0.035em] text-[#0b0c10]">
-              Какой бот окупится у тебя быстрее
+              {ui.title}
             </h2>
           </div>
           <p className="max-w-[400px] text-[15px] text-[#0b0c10]/65">
-            Выбери 3 пункта: сразу получишь формат бота, честный расчёт экономии часов, вилку цены и готовый бриф для разбора.
+            {ui.intro}
           </p>
         </div>
 
@@ -167,13 +225,13 @@ export function DemoAudit() {
                   key={n}
                   className={`px-3 py-1.5 rounded-full ${
                     step === n
-                      ? 'bg-[#1b3bff] text-white'
+                      ? 'bg-[#0d5bff] text-white'
                       : step > n
                       ? 'bg-[#0b0c10] text-white'
-                      : 'bg-[#f0f1fa] text-[#0b0c10]/45'
+                      : 'bg-[#f4f5f7] text-[#0b0c10]/45'
                   }`}
                 >
-                  Шаг {n}/3
+                  {ui.step} {n}/3
                 </span>
               ))}
             </div>
@@ -184,7 +242,7 @@ export function DemoAudit() {
                 className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10]/55 hover:text-[#0b0c10] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Начать заново
+                {ui.reset}
               </button>
             )}
           </div>
@@ -192,15 +250,15 @@ export function DemoAudit() {
           {step === 1 && (
             <div>
               <h3 className="font-[var(--font-display)] text-[22px] sm:text-[28px] font-medium text-[#0b0c10] mb-5">
-                1. Какая у тебя ниша?
+                {ui.questions[0]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {NICHES.map((item) => (
+                {niches.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setNiche(item.id)}
-                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fd] hover:border-[#1b3bff] hover:bg-[#1b3bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
+                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fa] hover:border-[#0d5bff] hover:bg-[#0d5bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -212,15 +270,15 @@ export function DemoAudit() {
           {step === 2 && (
             <div>
               <h3 className="font-[var(--font-display)] text-[22px] sm:text-[28px] font-medium text-[#0b0c10] mb-5">
-                2. Где сейчас больше всего рутины или потерь?
+                {ui.questions[1]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {PAINS.map((item) => (
+                {pains.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setPain(item.id)}
-                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fd] hover:border-[#1b3bff] hover:bg-[#1b3bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
+                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fa] hover:border-[#0d5bff] hover:bg-[#0d5bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -232,15 +290,15 @@ export function DemoAudit() {
           {step === 3 && (
             <div>
               <h3 className="font-[var(--font-display)] text-[22px] sm:text-[28px] font-medium text-[#0b0c10] mb-5">
-                3. Сколько примерно обращений или заявок в день?
+                {ui.questions[2]}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {VOLUMES.map((item) => (
+                {volumes.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setVolume(item.id)}
-                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fd] hover:border-[#1b3bff] hover:bg-[#1b3bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
+                    className="text-left rounded-2xl border border-black/12 bg-[#f8f9fa] hover:border-[#0d5bff] hover:bg-[#0d5bff]/5 px-5 py-4 text-[16px] font-medium text-[#0b0c10] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -252,8 +310,8 @@ export function DemoAudit() {
           {result && (
             <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 items-start">
               <div>
-                <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#1b3bff] mb-2">
-                  Рекомендация под твои вводные
+                <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0d5bff] mb-2">
+                  {ui.recommendation}
                 </div>
                 <h3 className="font-[var(--font-display)] text-[26px] sm:text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-[#0b0c10]">
                   {result.offerTitle}
@@ -261,30 +319,30 @@ export function DemoAudit() {
                 <p className="mt-3 text-[15px] text-[#0b0c10]/70">{result.proof}</p>
 
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-[#f0f1fa] p-4">
+                  <div className="rounded-2xl bg-[#f4f5f7] p-4">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#0b0c10]/55">
-                      Ориентир экономии
+                      {ui.savings}
                     </div>
                     <div className="mt-1 font-[var(--font-display)] text-[28px] font-medium text-[#0b0c10]">
-                      ~{result.savedHours} ч/мес
+                      ~{result.savedHours} {ui.hours}
                     </div>
                     <div className="mt-1 text-[12px] text-[#0b0c10]/60">{result.formula}</div>
                   </div>
-                  <div className="rounded-2xl bg-[#f0f1fa] p-4">
+                  <div className="rounded-2xl bg-[#f4f5f7] p-4">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#0b0c10]/55">
-                      Бюджет и срок
+                      {ui.budget}
                     </div>
-                    <div className="mt-1 font-[var(--font-display)] text-[22px] font-medium text-[#1b3bff]">
+                    <div className="mt-1 font-[var(--font-display)] text-[22px] font-medium text-[#0d5bff]">
                       {result.budget}
                     </div>
-                    <div className="mt-1 text-[12px] text-[#0b0c10]/60">Срок: {result.timeline}</div>
+                    <div className="mt-1 text-[12px] text-[#0b0c10]/60">{ui.time}: {result.timeline}</div>
                   </div>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-[#131418] text-white p-6">
                 <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-white/50 mb-4">
-                  План запуска (3 шага)
+                  {ui.plan}
                 </div>
                 <ol className="space-y-3 text-[14px] text-white/85">
                   {result.steps.map((s, i) => (
@@ -299,9 +357,9 @@ export function DemoAudit() {
                     href={result.tgUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1b3bff] hover:bg-[#1430d8] px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d5bff] hover:bg-[#0044e6] px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors"
                   >
-                    Обсудить с Максимом в Telegram
+                    {ui.cta}
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                   <button
@@ -310,7 +368,7 @@ export function DemoAudit() {
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/18 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-white/90 transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                    {copied ? 'Бриф скопирован' : 'Скопировать бриф для чата Авито'}
+                    {copied ? ui.copied : ui.copy}
                   </button>
                 </div>
               </div>

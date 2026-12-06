@@ -39,7 +39,7 @@ export function LusionHero3D() {
     keyLight.position.set(6, 8, 9);
     scene.add(keyLight);
 
-    const cobaltLight = new THREE.PointLight(0x1040ff, 22, 24);
+    const cobaltLight = new THREE.PointLight(0x0d6efd, 22, 24);
     cobaltLight.position.set(-4.5, -2.5, 4.5);
     scene.add(cobaltLight);
 
@@ -57,7 +57,7 @@ export function LusionHero3D() {
     basePos.set(posAttr.array);
 
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: '#dce8ff',
+      color: '#e2ecff',
       metalness: 0.96,
       roughness: 0.08,
       clearcoat: 1.0,
@@ -69,9 +69,9 @@ export function LusionHero3D() {
 
     // 2. Three Precision Gyroscopic 3D Rings (Cobalt, Obsidian, Titanium)
     const ringConfigs = [
-      { r: 3.15, tube: 0.065, color: '#1034ff', metal: 0.35, rough: 0.14, rot: [0.6, 0.2, 0] },
-      { r: 3.65, tube: 0.045, color: '#e5eaf5', metal: 0.92, rough: 0.12, rot: [-0.7, 0.5, 0.4] },
-      { r: 4.1, tube: 0.055, color: '#1c2333', metal: 0.85, rough: 0.18, rot: [0.25, -0.8, 0.6] },
+      { r: 3.15, tube: 0.065, color: '#0d5bff', metal: 0.35, rough: 0.14, rot: [0.6, 0.2, 0] },
+      { r: 3.65, tube: 0.045, color: '#e8edf5', metal: 0.92, rough: 0.12, rot: [-0.7, 0.5, 0.4] },
+      { r: 4.1, tube: 0.055, color: '#182030', metal: 0.85, rough: 0.18, rot: [0.25, -0.8, 0.6] },
     ];
     const rings = ringConfigs.map((cfg) => {
       const geo = new THREE.TorusGeometry(cfg.r, cfg.tube, 24, 120);
@@ -90,13 +90,13 @@ export function LusionHero3D() {
     // 3. Orbiting Faceted Cobalt & Chrome Shards (respond physically to cursor & click)
     const shardGeo = new THREE.OctahedronGeometry(0.32, 0);
     const shardBlueMat = new THREE.MeshPhysicalMaterial({
-      color: '#1034ff',
+      color: '#0d5bff',
       metalness: 0.25,
       roughness: 0.12,
       clearcoat: 1.0,
     });
     const shardChromeMat = new THREE.MeshPhysicalMaterial({
-      color: '#eef3ff',
+      color: '#f1f5f9',
       metalness: 0.96,
       roughness: 0.08,
     });

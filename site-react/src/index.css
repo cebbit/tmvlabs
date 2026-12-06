@@ -3,20 +3,20 @@
 @theme {
   --font-display: "Geologica", system-ui, -apple-system, sans-serif;
   --font-sans: "Geologica", system-ui, -apple-system, sans-serif;
-  --color-lusion-bg: #f0f1fa;
-  --color-lusion-blue: #102ef5;
+  --color-lusion-bg: #f4f5f7;
+  --color-lusion-blue: #0d5bff;
   --color-lusion-dark: #0e1015;
 }
 
 @layer base {
   html {
-    background-color: #f0f1fa;
+    background-color: #f4f5f7;
     color: #0b0c10;
     overflow-x: hidden;
   }
   body {
     font-family: var(--font-sans);
-    background-color: #f0f1fa;
+    background-color: #f4f5f7;
     color: #0b0c10;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
