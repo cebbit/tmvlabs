@@ -1,19 +1,42 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../i18n';
 
 export function PondexHeroStage({ slides, activeIndex }) {
-  const activeSlide = slides[activeIndex % slides.length];
+  const [leavingIndex, setLeavingIndex] = useState(null);
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const prevIndexRef = useRef(activeIndex);
+
+  useEffect(() => {
+    const prev = prevIndexRef.current;
+    if (prev !== activeIndex) {
+      setHasSwitched(true);
+      setLeavingIndex(prev);
+      prevIndexRef.current = activeIndex;
+      const timer = window.setTimeout(() => {
+        setLeavingIndex((curr) => (curr === prev ? null : curr));
+      }, 5200);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [activeIndex]);
 
   return (
     <div className="pondex-stage min-w-0 w-full">
       <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[22px] overflow-hidden border border-[#1c1b18]/14 bg-[#ece9e1] shadow-[0_28px_64px_-32px_rgba(28,27,24,0.28)]">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
+          const isLeaving = idx === leavingIndex && !isActive;
           const src = assetUrl(slide.shot);
+          const stateClass = isActive
+            ? `is-active ${hasSwitched ? 'is-crossfade' : ''}`
+            : isLeaving
+              ? 'is-leaving'
+              : '';
+
           return (
             <article
               key={slide.id}
-              className={`pondex-slide ${isActive ? 'is-active' : ''}`}
+              className={`pondex-slide ${stateClass}`}
               aria-hidden={!isActive}
             >
               <img src={src} alt={slide.alt} className="pondex-ink" />
@@ -37,14 +60,27 @@ export function PondexHeroStage({ slides, activeIndex }) {
         })}
       </div>
 
-      {/* Mobile clean callout below visual (zero overlap on 390px) */}
-      <div className="sm:hidden mt-3 rounded-[14px] border border-[#1c1b18]/12 bg-[#ece9e1]/80 px-4 py-3">
-        <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#a7531b] font-semibold">
-          <span className="h-1 w-1 rounded-full bg-[#a7531b] inline-block shrink-0" />
-          <span>{activeSlide.tag}</span>
-        </div>
-        <div className="mt-1 text-[14px] font-semibold text-[#1c1b18]">{activeSlide.cardTitle}</div>
-        <div className="mt-0.5 text-[12px] leading-relaxed text-[#514e47]">{activeSlide.cardNote}</div>
+      {/* Mobile clean callout below visual (smooth crossfade, zero overlap on 390px) */}
+      <div className="sm:hidden mt-3 grid grid-cols-1 grid-rows-1 rounded-[14px] border border-[#1c1b18]/12 bg-[#ece9e1]/80 px-4 py-3">
+        {slides.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`col-start-1 row-start-1 transition-opacity duration-[2000ms] ease-in-out ${
+                isActive ? 'opacity-100' : 'opacity-0 pointer-events-none select-none'
+              }`}
+            >
+              <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#a7531b] font-semibold">
+                <span className="h-1 w-1 rounded-full bg-[#a7531b] inline-block shrink-0" />
+                <span>{slide.tag}</span>
+              </div>
+              <div className="mt-1 text-[14px] font-semibold text-[#1c1b18]">{slide.cardTitle}</div>
+              <div className="mt-0.5 text-[12px] leading-relaxed text-[#514e47]">{slide.cardNote}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

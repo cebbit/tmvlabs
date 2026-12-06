@@ -21,7 +21,6 @@ export default function App() {
   const contactRef = useRef(null);
 
   const copy = CONTENT[lang];
-  const activeSlide = copy.heroSlides[heroIdx % copy.heroSlides.length];
   const activeSocials = Object.entries(CONTACTS.socials).filter(([, url]) => Boolean(url));
   const filteredBots = botCat === 'all' ? copy.bots : copy.bots.filter((b) => b.cat === botCat);
 
@@ -55,7 +54,7 @@ export default function App() {
     if (reduce) return;
     const id = window.setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % copy.heroSlides.length);
-    }, 7600);
+    }, 16500);
     return () => window.clearInterval(id);
   }, [copy.heroSlides.length]);
 
@@ -244,20 +243,33 @@ export default function App() {
       {/* 1. PONDEX HERO: Editorial Left + Softly Appearing B&W-to-Color Wave Right */}
       <section id="top" className="px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
         <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
-          <div className="min-w-0">
+          <div className="hero-copy-enter min-w-0">
             <p className="font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#a7531b]">
               {copy.heroKicker}
             </p>
             <h1 className="mt-3 sm:mt-4 font-editorial text-[36px] sm:text-[58px] lg:text-[64px] font-normal leading-[1.04] tracking-[-0.03em] text-[#1c1b18]">
               {copy.hero}
             </h1>
-            <p className="mt-5 sm:mt-6 text-[17px] sm:text-[20px] leading-[1.52] text-[#514e47] max-w-[520px] sm:min-h-[84px]">
-              {activeSlide.leadBefore}
-              <mark className="editorial-mark" data-tone={activeSlide.tone}>
-                {activeSlide.leadMark}
-              </mark>
-              {activeSlide.leadAfter}
-            </p>
+            <div className="mt-5 sm:mt-6 grid grid-cols-1 grid-rows-1 max-w-[520px]">
+              {copy.heroSlides.map((slide, idx) => {
+                const isActive = idx === heroIdx % copy.heroSlides.length;
+                return (
+                  <p
+                    key={slide.id}
+                    aria-hidden={!isActive}
+                    className={`col-start-1 row-start-1 text-[17px] sm:text-[20px] leading-[1.52] text-[#514e47] transition-opacity duration-[2000ms] ease-in-out ${
+                      isActive ? 'opacity-100' : 'opacity-0 pointer-events-none select-none'
+                    }`}
+                  >
+                    {slide.leadBefore}
+                    <mark className="editorial-mark" data-tone={slide.tone}>
+                      {slide.leadMark}
+                    </mark>
+                    {slide.leadAfter}
+                  </p>
+                );
+              })}
+            </div>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
                 href="#contact"

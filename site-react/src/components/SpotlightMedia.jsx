@@ -1,19 +1,66 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../i18n';
 
 export function SpotlightMedia({ shot, video, alt, fallback }) {
   const frameRef = useRef(null);
+  const targetRef = useRef({ x: 50, y: 50 });
+  const currentRef = useRef({ x: 50, y: 50 });
+  const rafRef = useRef(0);
   const [lit, setLit] = useState(false);
 
-  const handleMove = (e) => {
+  useEffect(() => () => {
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  const stepSpotlight = () => {
     const el = frameRef.current;
-    if (!el) return;
+    if (!el) {
+      rafRef.current = 0;
+      return;
+    }
+    const dx = targetRef.current.x - currentRef.current.x;
+    const dy = targetRef.current.y - currentRef.current.y;
+    currentRef.current.x += dx * 0.085;
+    currentRef.current.y += dy * 0.085;
+    el.style.setProperty('--mx', `${currentRef.current.x.toFixed(2)}%`);
+    el.style.setProperty('--my', `${currentRef.current.y.toFixed(2)}%`);
+
+    if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+      rafRef.current = window.requestAnimationFrame(stepSpotlight);
+    } else {
+      rafRef.current = 0;
+    }
+  };
+
+  const readCoords = (e) => {
+    const el = frameRef.current;
+    if (!el) return null;
     const rect = el.getBoundingClientRect();
-    const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-    const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-    el.style.setProperty('--mx', `${x}%`);
-    el.style.setProperty('--my', `${y}%`);
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    };
+  };
+
+  const handleEnter = (e) => {
+    const pos = readCoords(e);
+    if (pos && frameRef.current) {
+      targetRef.current = pos;
+      currentRef.current = { ...pos };
+      frameRef.current.style.setProperty('--mx', `${pos.x.toFixed(2)}%`);
+      frameRef.current.style.setProperty('--my', `${pos.y.toFixed(2)}%`);
+    }
+    setLit(true);
+  };
+
+  const handleMove = (e) => {
+    const pos = readCoords(e);
+    if (!pos) return;
+    targetRef.current = pos;
     if (!lit) setLit(true);
+    if (!rafRef.current) {
+      rafRef.current = window.requestAnimationFrame(stepSpotlight);
+    }
   };
 
   const handleLeave = () => {
@@ -46,6 +93,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
     return (
       <div
         ref={frameRef}
+        onPointerEnter={handleEnter}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
         className={`spotlight-frame rounded-[16px] border border-[#1c1b18]/12 bg-[#1c1b18] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
@@ -77,6 +125,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
   return (
     <div
       ref={frameRef}
+      onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className={`spotlight-frame rounded-[16px] border border-[#1c1b18]/12 bg-[#ece9e1] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
