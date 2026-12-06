@@ -2,10 +2,10 @@ export function getInitialLang() {
   const query = new URLSearchParams(window.location.search).get('lang');
   if (query === 'en' || query === 'ru') return query;
   if (/^\/en(?:\/|$)/.test(window.location.pathname) || window.location.pathname.includes('/en/')) return 'en';
-  const preset = document.documentElement.dataset.defaultLang;
-  if (preset === 'en' || preset === 'ru') return preset;
   const host = window.location.hostname;
   if (host && !['localhost', '127.0.0.1'].includes(host) && !host.endsWith('.ru')) return 'en';
+  const preset = document.documentElement.dataset.defaultLang;
+  if (preset === 'en' || preset === 'ru') return preset;
   return 'ru';
 }
 
