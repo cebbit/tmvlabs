@@ -1,30 +1,42 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { CONTACTS, CONTENT } from './data/content';
-import { assetUrl, getInitialLang } from './i18n';
-import { LusionHero3D } from './components/LusionHero3D';
+import { getInitialLang } from './i18n';
+import { PondexHeroStage } from './components/PondexHeroStage';
+import { SpotlightMedia } from './components/SpotlightMedia';
 import { DemoAudit } from './components/DemoAudit';
 
-const BOT_TAB_IDS = ['all', 'sales', 'ops', 'content'];
-const NAV_IDS = ['work', 'bots', 'demo-audit', 'prices', 'about', 'contact'];
+const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
+const BOT_IDS = ['all', 'sales', 'ops', 'content'];
+const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
 
 export default function App() {
   const [lang, setLang] = useState(getInitialLang);
-  const t = CONTENT[lang];
-  const TG = CONTACTS.tg;
-  const { cases: CASES, bots: ALL_BOTS, prices: PRICES, steps: STEPS, tools: TOOLS, stats: TRUST_STATS } = t;
-  const BOT_TABS = BOT_TAB_IDS.map((id, i) => ({ id, label: t.tabs[i] }));
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [botCat, setBotCat] = useState('all');
+  const [heroIdx, setHeroIdx] = useState(0);
   const [formMsg, setFormMsg] = useState('');
+  const contactRef = useRef(null);
 
-  // Buttery smooth Lenis scroll (Lusion signature)
+  const copy = CONTENT[lang];
+  const activeSlide = copy.heroSlides[heroIdx % copy.heroSlides.length];
+  const activeSocials = Object.entries(CONTACTS.socials).filter(([, url]) => Boolean(url));
+  const filteredBots = botCat === 'all' ? copy.bots : copy.bots.filter((b) => b.cat === botCat);
+
+  // Sync html lang and document title
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = copy.title;
+    setFormMsg('');
+  }, [lang, copy.title]);
+
+  // Smooth Lenis scroll
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
     let rafId;
     const raf = (time) => {
       lenis.raf(time);
@@ -37,344 +49,372 @@ export default function App() {
     };
   }, []);
 
-  // Close menu on Escape
+  // Calm automatic cycle for PONDEX Hero wave (no pause buttons, no dot controls)
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const id = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % copy.heroSlides.length);
+    }, 7600);
+    return () => window.clearInterval(id);
+  }, [copy.heroSlides.length]);
+
+  // Close overlays on Escape or outside click
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setContactOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    const onClickOutside = (e) => {
+      if (contactRef.current && !contactRef.current.contains(e.target)) {
+        setContactOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = t.title;
-  }, [lang, t.title]);
-
-  useEffect(() => {
-    const onPopState = () => {
-      const isEn = /\/en(?:\/(?:index\.html)?)?$/.test(window.location.pathname);
-      setLang(isEn ? 'en' : 'ru');
-      document.documentElement.dataset.basePrefix = isEn ? '..' : '.';
-      document.documentElement.dataset.defaultLang = isEn ? 'en' : 'ru';
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClickOutside);
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
   }, []);
-
-  const switchLang = (next) => {
-    if (next === lang) return;
-    setLang(next);
-    const currentIsEn = /\/en(?:\/(?:index\.html)?)?$/.test(window.location.pathname);
-    const url = currentIsEn ? '../' : './en/';
-    window.history.pushState({ lang: next }, '', url);
-    document.documentElement.dataset.basePrefix = next === 'en' ? '..' : '.';
-    document.documentElement.dataset.defaultLang = next;
-    setMenuOpen(false);
-  };
-
-  const filteredBots = botCat === 'all' ? ALL_BOTS : ALL_BOTS.filter((b) => b.cat === botCat);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) {
-      setFormMsg(t.formInvalid);
+      setFormMsg(copy.formInvalid);
       form.reportValidity();
       return;
     }
-    setFormMsg(t.formUnavailable);
+    setFormMsg(copy.formUnavailable);
+    form.reset();
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] text-[#0b0c10]">
-      {/* LUSION MINIMAL HEADER */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-10 py-4 bg-[#f4f5f7]/82 backdrop-blur-md flex items-center justify-between">
-        <a
-          href="#top"
-          className="pointer-events-auto font-[var(--font-display)] text-[14px] sm:text-[21px] font-bold tracking-[0.04em] uppercase text-[#0b0c10]"
-        >
-          TMV LABS
-        </a>
+    <div className="min-h-screen bg-[#f5f2eb] text-[#1c1b18]">
+      {/* PONDEX EDITORIAL HEADER + TELEMETRY */}
+      <header className="sticky top-0 z-50 bg-[#f5f2eb]/92 backdrop-blur-md border-b border-[#1c1b18]/12">
+        <div className="hidden md:block border-b border-[#1c1b18]/10">
+          <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10 h-8 flex items-center justify-between font-telemetry text-[11px] tracking-[0.05em] text-[#77736b]">
+            <div className="flex items-center gap-6">
+              {copy.telemetry.map(([k, v]) => (
+                <span key={k}>
+                  <span>{k}</span>
+                  <strong className="ml-1.5 font-medium text-[#1c1b18]">{v}</strong>
+                </span>
+              ))}
+            </div>
+            <span>{copy.telemetryRight}</span>
+          </div>
+        </div>
 
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5">
+        <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
-            href={TG}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="lusion-pill inline-flex items-center gap-2.5 rounded-full bg-[#131418] px-3 sm:px-5 py-2.5 text-[10px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-white hover:bg-[#0d5bff]"
+            href="#top"
+            className="font-[var(--font-sans)] text-[15px] sm:text-[18px] font-bold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#1c1b18] shrink-0"
           >
-            {t.headerCta}
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            TMV LABS
           </a>
 
-          <div className="inline-flex rounded-full bg-[#e6e9ef] p-1 text-[11px] font-bold uppercase" aria-label="Language">
-            {['ru', 'en'].map((code) => <button key={code} type="button" onClick={() => switchLang(code)} aria-pressed={lang === code} className={`rounded-full px-2 sm:px-2.5 py-1.5 cursor-pointer ${lang === code ? 'bg-white text-[#0d5bff]' : 'text-[#0b0c10]/50'}`}>{code}</button>)}
+          <nav className="hidden lg:flex items-center gap-7 text-[14px] font-medium text-[#514e47]" aria-label={copy.menu}>
+            {NAV_HREFS.map((href, idx) => (
+              <a
+                key={href}
+                href={href}
+                className="hover:text-[#1c1b18] transition-colors"
+              >
+                {copy.nav[idx]}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Compact RU / EN switcher */}
+            <div
+              className="inline-flex items-center rounded-full border border-[#1c1b18]/14 bg-[#ece9e1]/80 p-0.5 font-telemetry text-[11px] font-medium uppercase"
+              role="group"
+              aria-label="Language"
+            >
+              {['ru', 'en'].map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  aria-pressed={lang === code}
+                  className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                    lang === code
+                      ? 'bg-[#1c1b18] text-[#f5f2eb]'
+                      : 'text-[#514e47] hover:text-[#1c1b18]'
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+
+            {/* Single Contact Dropdown (1 meaning, 1 CTA per maxim-design) */}
+            <div className="relative" ref={contactRef}>
+              <button
+                type="button"
+                onClick={() => setContactOpen((v) => !v)}
+                aria-expanded={contactOpen}
+                aria-haspopup="menu"
+                className="editorial-btn inline-flex items-center gap-1.5 rounded-full bg-[#1c1b18] px-3.5 sm:px-5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] font-medium text-[#f5f2eb] hover:bg-[#1c425c] cursor-pointer"
+              >
+                <span>{copy.headerCta}</span>
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${contactOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {contactOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#1c1b18]/14 bg-[#f5f2eb] p-2 shadow-[0_18px_40px_rgba(28,27,24,0.16)]"
+                >
+                  <a
+                    role="menuitem"
+                    href={CONTACTS.tg}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setContactOpen(false)}
+                    className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#1c1b18] hover:bg-[#ece9e1]"
+                  >
+                    <span>{copy.contactTg}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#77736b]" />
+                  </a>
+                  <a
+                    role="menuitem"
+                    href={`mailto:${CONTACTS.email}`}
+                    onClick={() => setContactOpen(false)}
+                    className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#1c1b18] hover:bg-[#ece9e1]"
+                  >
+                    <span>{copy.contactEmail}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#77736b]" />
+                  </a>
+                  {activeSocials.map(([key, url]) => (
+                    <a
+                      key={key}
+                      role="menuitem"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setContactOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#1c1b18] hover:bg-[#ece9e1]"
+                    >
+                      <span>{SOCIAL_LABELS[key]}</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#77736b]" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? copy.close : copy.menu}
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-[#1c1b18]/14 bg-[#ece9e1] text-[#1c1b18] cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-expanded={menuOpen}
-            className="lusion-pill inline-flex items-center gap-2 rounded-full bg-[#e6e9ef] px-3 sm:px-5 py-2.5 text-[10px] sm:text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10] hover:bg-white cursor-pointer"
-          >
-            {menuOpen ? t.close : t.menu}
-            <span className="inline-flex gap-1">
-              <span className="h-1 w-1 rounded-full bg-[#0b0c10]" />
-              <span className="h-1 w-1 rounded-full bg-[#0b0c10]" />
-            </span>
-          </button>
         </div>
+
+        {/* Mobile menu drawer */}
+        {mobileMenuOpen && (
+          <nav className="lg:hidden border-t border-[#1c1b18]/10 bg-[#f5f2eb] px-5 py-4" aria-label={copy.menu}>
+            <div className="grid gap-1">
+              {NAV_HREFS.map((href, idx) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2.5 font-editorial text-[22px] text-[#1c1b18] border-b border-[#1c1b18]/8 last:border-b-0"
+                >
+                  {copy.nav[idx]}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
-      {/* STUDIO OVERLAY MENU */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-40 bg-[#0b0c10]/35 backdrop-blur-sm flex justify-end p-4 sm:p-6 pt-20"
-          >
-            <motion.nav
-              initial={{ opacity: 0, y: -16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[360px] self-start rounded-3xl bg-white p-7 shadow-2xl"
-              aria-label={t.menu}
-            >
-              <div className="mb-5"><div className="inline-flex rounded-full bg-[#e6e9ef] p-1 text-[11px] font-bold uppercase" aria-label="Language">
-            {['ru', 'en'].map((code) => <button key={code} type="button" onClick={() => switchLang(code)} aria-pressed={lang === code} className={`rounded-full px-2 sm:px-2.5 py-1.5 cursor-pointer ${lang === code ? 'bg-white text-[#0d5bff]' : 'text-[#0b0c10]/50'}`}>{code}</button>)}
-          </div></div>
-              <div className="grid gap-1">
-                {[
-                  ...NAV_IDS.map((id, i) => [`#${id}`, t.nav[i]]),
-                ].map(([href, label]) => (
-                  <a
-                    key={href}
-                    href={href}
-                    onClick={() => setMenuOpen(false)}
-                    className="group flex items-center justify-between py-3 font-[var(--font-display)] text-[26px] font-medium tracking-[-0.02em] text-[#0b0c10] hover:text-[#0d5bff] transition-colors"
-                  >
-                    <span>{label}</span>
-                    <ArrowUpRight className="h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </a>
-                ))}
-              </div>
-              <div className="mt-6 pt-5 border-t border-black/10 flex items-center justify-between text-[12px] font-bold uppercase tracking-wider text-black/50">
-                <span>Telegram</span>
-                <a href={TG} target="_blank" rel="noopener noreferrer" className="text-[#0d5bff] hover:underline">
-                  @tmv1301 ↗
-                </a>
-              </div>
-            </motion.nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* 1. PONDEX HERO: Editorial Left + Softly Appearing B&W-to-Color Wave Right */}
+      <section id="top" className="px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
+        <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
+          <div className="min-w-0">
+            <p className="font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#a7531b]">
+              {copy.heroKicker}
+            </p>
+            <h1 className="mt-3 sm:mt-4 font-editorial text-[36px] sm:text-[58px] lg:text-[64px] font-normal leading-[1.04] tracking-[-0.03em] text-[#1c1b18]">
+              {copy.hero}
+            </h1>
+            <p className="mt-5 sm:mt-6 text-[17px] sm:text-[20px] leading-[1.52] text-[#514e47] max-w-[520px] sm:min-h-[84px]">
+              {activeSlide.leadBefore}
+              <mark className="editorial-mark" data-tone={activeSlide.tone}>
+                {activeSlide.leadMark}
+              </mark>
+              {activeSlide.leadAfter}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href="#contact"
+                className="editorial-btn inline-flex items-center justify-center rounded-full bg-[#1c1b18] px-7 py-3.5 text-[14px] font-medium text-[#f5f2eb] hover:bg-[#1c425c]"
+              >
+                {copy.heroCta}
+              </a>
+              <span className="font-telemetry text-[11px] tracking-[0.04em] text-[#77736b]">
+                {copy.heroMeta}
+              </span>
+            </div>
+          </div>
 
-      {/* 1. LUSION HERO (1-in-1 composition) */}
-      <section id="top" className="min-h-[100svh] flex flex-col justify-between px-5 sm:px-10 pt-20 pb-6">
-        {/* Editorial headline centered-top like Lusion */}
-        <div className="mx-auto w-full max-w-[1440px] flex justify-center py-2 sm:py-4">
-          <h1 className="max-w-[660px] font-[var(--font-display)] text-[22px] sm:text-[30px] lg:text-[34px] font-normal leading-[1.22] tracking-[-0.02em] text-[#0b0c10]">
-            {t.hero}
-          </h1>
-        </div>
-
-        {/* Giant rounded 3D Interactive Stage */}
-        <div className="mx-auto w-full max-w-[1440px] flex-1 min-h-[420px] sm:min-h-[500px] max-h-[680px] relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#0d0f14] shadow-[0_24px_60px_-24px_rgba(11,12,16,0.28)]">
-          <LusionHero3D />
-        </div>
-
-        {/* Clean minimal scroll cue (no decorative pluses) */}
-        <div className="mx-auto w-full max-w-[1440px] pt-5 flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0b0c10]/60">
-          <a href="#work" className="hover:text-[#0d5bff] transition-colors">
-            {t.scroll}
-          </a>
+          <PondexHeroStage slides={copy.heroSlides} activeIndex={heroIdx} />
         </div>
       </section>
 
       {/* 2. EDITORIAL STATEMENT */}
-      <section className="px-5 sm:px-10 py-20 sm:py-28">
-        <div className="mx-auto w-full max-w-[1440px] grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 items-end">
-          <h2 className="font-[var(--font-display)] text-[34px] sm:text-[52px] lg:text-[66px] font-medium leading-[1.04] tracking-[-0.035em] text-[#0b0c10]">
-            {t.statementTitle}
+      <section className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[#1c1b18]/12">
+        <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[1.18fr_0.82fr] gap-10 lg:gap-16 items-end">
+          <h2 className="font-editorial text-[34px] sm:text-[50px] lg:text-[58px] font-normal leading-[1.06] tracking-[-0.028em] text-[#1c1b18]">
+            {copy.statementTitle}
           </h2>
-
-          <div className="space-y-6">
-            <p className="text-[17px] sm:text-[19px] leading-[1.55] text-[#0b0c10]/75">
-              {t.statementBody}
+          <div className="space-y-4">
+            <p className="text-[17px] sm:text-[18px] leading-[1.6] text-[#514e47]">
+              {copy.statementBody}
             </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={TG}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lusion-pill inline-flex items-center gap-3 rounded-full bg-[#131418] px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.08em] text-white hover:bg-[#0d5bff]"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                {t.statementCta}
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10]/55">
-                {t.statementMeta}
-              </span>
-            </div>
+            <p className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[#77736b]">
+              {copy.statementMeta}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 3. FEATURED WORK (Lusion 2-column clean media grid, 1-in-1 like frame_04) */}
-      <section id="work" className="px-5 sm:px-10 py-14 sm:py-20 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1440px]">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12 pb-6 border-b border-black/10">
+      {/* 3. FEATURED WORK WITH CURSOR COLOR SPOTLIGHT */}
+      <section id="work" className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[#1c1b18]/12 scroll-mt-24">
+        <div className="mx-auto w-full max-w-[1360px]">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12 pb-6 border-b border-[#1c1b18]/12">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0c10]/55 mb-2">
-                {t.workEyebrow}
+              <p className="font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[#a7531b] mb-2">
+                {copy.workEyebrow}
               </p>
-              <h2 className="font-[var(--font-display)] text-[34px] sm:text-[54px] font-medium leading-[1.02] tracking-[-0.035em]">
-                {t.workTitle}
+              <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.04] tracking-[-0.028em] text-[#1c1b18]">
+                {copy.workTitle}
               </h2>
             </div>
-            <p className="max-w-[380px] text-[15px] text-[#0b0c10]/65">
-              {t.workSub}
+            <p className="max-w-[400px] text-[15px] leading-relaxed text-[#514e47]">
+              {copy.workSub}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-            {CASES.map((c) => (
+            {copy.cases.map((c) => (
               <a
                 key={c.name}
-                href={TG}
+                href={CONTACTS.tg}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="overflow-hidden rounded-[18px] bg-[#0d0f14] aspect-[16/10]">
-                  {c.video ? (
-                    <video
-                      src={assetUrl(c.video)}
-                      poster={assetUrl(c.shot)}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : c.shot ? (
-                    <img
-                      src={assetUrl(c.shot)}
-                      alt={c.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="h-full w-full p-8 sm:p-10 bg-[#131418] text-white flex flex-col justify-between">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#4d8dff]">
-                        {t.fallback[0]}
-                      </div>
-                      <div className="font-[var(--font-display)] text-[26px] sm:text-[34px] font-medium leading-[1.12] tracking-[-0.03em]">
-                        {t.fallback[1]}
-                      </div>
-                      <div className="flex items-center justify-between text-[13px] text-white/60 border-t border-white/15 pt-4">
-                        <span>{t.fallback[2]}</span>
-                        <span>→ Telegram</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <SpotlightMedia
+                  shot={c.shot}
+                  video={c.video}
+                  alt={c.name}
+                  fallback={{ tag: copy.fallback[0], title: copy.fallback[1], sub: copy.fallback[2] }}
+                />
 
                 <div className="mt-4">
-                  <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[#0b0c10]/55">
-                    {c.kind} • {c.res}
+                  <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#77736b]">
+                    <span>{c.kind}</span>
+                    <span className="h-1 w-1 rounded-full bg-[#77736b] inline-block" />
+                    <span>{c.res}</span>
                   </div>
-                  <div className="mt-1.5 font-[var(--font-display)] text-[24px] sm:text-[32px] font-medium tracking-[-0.025em] text-[#0b0c10]">
-                    <span className="lusion-case-title">
-                      <span className="lusion-case-arrow">→</span>
+                  <div className="mt-1.5 font-editorial text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-[#1c1b18]">
+                    <span className="case-title">
+                      <span className="case-arrow text-[#1c425c]">→</span>
                       <span>{c.name}</span>
                     </span>
                   </div>
-                  <p className="mt-1 text-[14px] text-[#0b0c10]/65 max-w-[540px]">
-                    {c.task} {c.did}
+                  <p className="mt-1 text-[14px] leading-relaxed text-[#514e47] max-w-[540px]">
+                    {[c.task, c.did].filter(Boolean).join(' ')}
                   </p>
                 </div>
               </a>
             ))}
           </div>
 
-          {/* PONDEX + Utilities editorial strip */}
-          <div className="mt-16 pt-10 border-t border-black/10 grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* PONDEX + Utilities strip */}
+          <div className="mt-16 pt-10 border-t border-[#1c1b18]/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0d5bff]">{t.pondexLabel}</div>
-              <div className="mt-2 font-[var(--font-display)] text-[22px] font-medium">PONDEX</div>
-              <p className="mt-1 text-[14px] text-[#0b0c10]/65">
-                {t.pondex}
-              </p>
+              <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[#a7531b]">
+                {copy.pondexLabel}
+              </div>
+              <div className="mt-2 font-editorial text-[24px] font-normal text-[#1c1b18]">PONDEX</div>
+              <p className="mt-1 text-[14px] leading-relaxed text-[#514e47]">{copy.pondex}</p>
             </div>
-            {TOOLS.map((t) => (
+            {copy.tools.map((t) => (
               <div key={t.name}>
-                <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0b0c10]/45">{t.utilityLabel}</div>
-                <div className="mt-2 font-[var(--font-display)] text-[22px] font-medium">{t.name}</div>
-                <p className="mt-1 text-[14px] text-[#0b0c10]/65">{t.text}</p>
+                <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[#77736b]">
+                  {copy.utilityLabel}
+                </div>
+                <div className="mt-2 font-editorial text-[24px] font-normal text-[#1c1b18]">{t.name}</div>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#514e47]">{t.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. 11 BOTS - SWISS ARCHITECTURAL INDEX (zero cheap SaaS cards) */}
-      <section id="bots" className="px-5 sm:px-10 py-20 sm:py-28 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1440px]">
+      {/* 4. 11 BOTS EDITORIAL INDEX (zero decorative 01/02 numbers per maxim-design) */}
+      <section id="bots" className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[#1c1b18]/12 scroll-mt-24">
+        <div className="mx-auto w-full max-w-[1360px]">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0c10]/55 mb-2">
-                {t.botsEyebrow}
+              <p className="font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[#a7531b] mb-2">
+                {copy.botsEyebrow}
               </p>
-              <h2 className="font-[var(--font-display)] text-[34px] sm:text-[54px] font-medium leading-[1.02] tracking-[-0.035em]">
-                {t.botsTitle}
+              <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.04] tracking-[-0.028em] text-[#1c1b18]">
+                {copy.botsTitle}
               </h2>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {BOT_TABS.map((t) => (
+              {BOT_IDS.map((id, idx) => (
                 <button
-                  key={t.id}
+                  key={id}
                   type="button"
-                  onClick={() => setBotCat(t.id)}
-                  className={`lusion-pill rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer ${
-                    botCat === t.id
-                      ? 'bg-[#131418] text-white'
-                      : 'bg-[#e6e9ef] text-[#0b0c10] hover:bg-white'
+                  onClick={() => setBotCat(id)}
+                  className={`editorial-btn rounded-full px-4 py-2 text-[12px] font-medium cursor-pointer ${
+                    botCat === id
+                      ? 'bg-[#1c1b18] text-[#f5f2eb]'
+                      : 'bg-[#ece9e1] text-[#514e47] hover:bg-white hover:text-[#1c1b18]'
                   }`}
                 >
-                  {t.label}
+                  {copy.tabs[idx]}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-black/15">
-            {filteredBots.map((b, idx) => (
+          <div className="border-t border-[#1c1b18]/14">
+            {filteredBots.map((b) => (
               <a
                 key={b.title}
-                href={TG}
+                href={CONTACTS.tg}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-1 md:grid-cols-[70px_1.1fr_1.4fr_auto] gap-3 md:gap-6 items-baseline py-6 border-b border-black/12 transition-colors hover:bg-white/65 px-2 sm:px-4"
+                className="group grid grid-cols-1 md:grid-cols-[1.15fr_1.45fr_auto] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[#1c1b18]/12 transition-colors hover:bg-[#ece9e1]/65 px-2 sm:px-4"
               >
-                <span className="text-[12px] font-bold text-[#0b0c10]/40">
-                  {String(idx + 1).padStart(2, '0')}
+                <span className="flex items-center gap-3 font-editorial text-[22px] sm:text-[25px] font-normal tracking-[-0.015em] text-[#1c1b18] group-hover:text-[#1c425c] transition-colors">
+                  <span className="h-1 w-1 rounded-full bg-[#a7531b] shrink-0" />
+                  <span>{b.title}</span>
                 </span>
-                <span className="font-[var(--font-display)] text-[20px] sm:text-[24px] font-medium tracking-[-0.02em] text-[#0b0c10] group-hover:text-[#0d5bff] transition-colors">
-                  {b.title}
-                </span>
-                <span className="text-[15px] text-[#0b0c10]/65">{b.text}</span>
-                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#0b0c10]/55 group-hover:text-[#0d5bff]">
+                <span className="text-[15px] text-[#514e47]">{b.text}</span>
+                <span className="inline-flex items-center gap-1.5 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#77736b] group-hover:text-[#1c425c]">
                   {b.tag}
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </a>
             ))}
@@ -382,84 +422,89 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4.5 DEMO AUDIT (30 SEC FUNNEL) */}
+      {/* 4.5 DEMO AUDIT */}
       <DemoAudit lang={lang} />
 
       {/* 5. ECONOMICS + PRICES + STEPS */}
-      <section id="prices" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1440px]">
-          {/* Monumental Economics block */}
-          <div className="rounded-[24px] bg-[#131418] text-white p-8 sm:p-14 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section id="prices" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+        <div className="mx-auto w-full max-w-[1360px]">
+          <div className="rounded-[22px] bg-[#1c1b18] text-[#f5f2eb] p-8 sm:p-14 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/45 mb-3">
-                {t.econEyebrow}
+              <p className="font-telemetry text-[11px] uppercase tracking-[0.12em] text-[#d0dde8] mb-3">
+                {copy.econEyebrow}
               </p>
-              <h2 className="font-[var(--font-display)] text-[32px] sm:text-[48px] font-medium leading-[1.06] tracking-[-0.03em]">
-                {t.econTitle}
+              <h2 className="font-editorial text-[32px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.025em]">
+                {copy.econTitle}
               </h2>
-              <p className="mt-4 text-[16px] text-white/65">
-                {t.econSub}
+              <p className="mt-4 text-[16px] leading-relaxed text-[#f5f2eb]/70">
+                {copy.econSub}
               </p>
             </div>
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 lg:justify-end">
-                {t.econCards.map(([title, price, detail], i) => (
-                  <div key={title} className={`rounded-2xl p-6 flex-1 ${i ? 'bg-[#0d5bff]' : 'bg-white/6 border border-white/10'}`}>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-white/75">{title}</div>
-                    <div className="mt-3 font-[var(--font-display)] text-[32px] font-medium">{price}</div>
-                    <div className="mt-1 text-[13px] text-white/75">{detail}</div>
-                  </div>
-                ))}
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 lg:justify-end">
+              <div className="rounded-2xl bg-[#f5f2eb]/6 border border-[#f5f2eb]/12 p-6 flex-1">
+                <div className="font-telemetry text-[11px] uppercase tracking-wider text-[#f5f2eb]/55">
+                  {copy.econCards[0][0]}
+                </div>
+                <div className="mt-3 font-editorial text-[32px] font-normal">
+                  {copy.econCards[0][1]}
+                </div>
+                <div className="mt-1 text-[13px] text-[#f5f2eb]/60">{copy.econCards[0][2]}</div>
               </div>
+              <div className="rounded-2xl bg-[#1c425c] p-6 flex-1">
+                <div className="font-telemetry text-[11px] uppercase tracking-wider text-[#f5f2eb]/80">
+                  {copy.econCards[1][0]}
+                </div>
+                <div className="mt-3 font-editorial text-[32px] font-normal">
+                  {copy.econCards[1][1]}
+                </div>
+                <div className="mt-1 text-[13px] text-[#f5f2eb]/85">{copy.econCards[1][2]}</div>
+              </div>
+            </div>
           </div>
 
-          {/* Prices Index */}
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0c10]/55 mb-2">
-                {t.pricesEyebrow}
+              <p className="font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[#a7531b] mb-2">
+                {copy.pricesEyebrow}
               </p>
-              <h2 className="font-[var(--font-display)] text-[34px] sm:text-[54px] font-medium leading-[1.02] tracking-[-0.035em]">
-                {t.pricesTitle}
+              <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.04] tracking-[-0.028em] text-[#1c1b18]">
+                {copy.pricesTitle}
               </h2>
             </div>
-            <p className="max-w-[380px] text-[15px] text-[#0b0c10]/65">
-              {t.pricesSub}
-            </p>
+            <p className="max-w-[390px] text-[15px] text-[#514e47]">{copy.pricesSub}</p>
           </div>
 
-          <div className="border-t border-black/15">
-            {PRICES.map((p, i) => (
+          <div className="border-t border-[#1c1b18]/14">
+            {copy.prices.map((p) => (
               <div
                 key={p.title}
-                className={`grid grid-cols-1 md:grid-cols-[1.2fr_1.3fr_auto_auto] gap-3 md:gap-8 items-baseline py-6 border-b border-black/12 px-2 sm:px-4 ${
-                  p.featured ? 'bg-[#0d5bff]/6' : ''
+                className={`grid grid-cols-1 md:grid-cols-[1.2fr_1.3fr_auto_auto] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[#1c1b18]/12 px-2 sm:px-4 ${
+                  p.featured ? 'bg-[#d0dde8]/35' : ''
                 }`}
               >
-                <div className="font-[var(--font-display)] text-[20px] sm:text-[24px] font-medium text-[#0b0c10]">
+                <div className="font-editorial text-[22px] sm:text-[24px] font-normal text-[#1c1b18]">
                   {p.title}
                 </div>
-                <div className="text-[15px] text-[#0b0c10]/65">{p.desc}</div>
-                <div className="font-[var(--font-display)] text-[22px] sm:text-[26px] font-medium text-[#0d5bff] whitespace-nowrap">
+                <div className="text-[15px] text-[#514e47]">{p.desc}</div>
+                <div className="font-editorial text-[22px] sm:text-[26px] font-medium text-[#1c425c] whitespace-nowrap">
                   {p.price}
                 </div>
-                <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10]/50 whitespace-nowrap">
+                <div className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#77736b] whitespace-nowrap">
                   {p.term}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Steps */}
-          <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pt-10 border-t border-black/10">
-            {STEPS.map((s, i) => (
+          {/* 5 Steps (clean typography, zero decorative 01/02 numbers) */}
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pt-10 border-t border-[#1c1b18]/12">
+            {copy.steps.map((s) => (
               <div key={s.short}>
-                <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0d5bff]">
-                  {t.stepLabel} 0{i + 1}
-                </div>
-                <div className="mt-2 font-[var(--font-display)] text-[20px] font-medium text-[#0b0c10]">
+                <div className="h-1.5 w-1.5 rounded-full bg-[#a7531b]" />
+                <div className="mt-3 font-editorial text-[21px] font-normal text-[#1c1b18]">
                   {s.short}
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#0b0c10]/65">{s.full}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#514e47]">{s.full}</p>
               </div>
             ))}
           </div>
@@ -467,61 +512,62 @@ export default function App() {
       </section>
 
       {/* 6. ABOUT & TRUST */}
-      <section id="about" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1440px] border-t border-black/15 pt-14 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section id="about" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+        <div className="mx-auto w-full max-w-[1360px] border-t border-[#1c1b18]/14 pt-14 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0b0c10]/55 mb-3">
-              {t.aboutEyebrow}
+            <p className="font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[#a7531b] mb-3">
+              {copy.aboutEyebrow}
             </p>
-            <h2 className="font-[var(--font-display)] text-[32px] sm:text-[46px] font-medium leading-[1.06] tracking-[-0.03em]">
-              {t.aboutTitle}
+            <h2 className="font-editorial text-[34px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.025em] text-[#1c1b18]">
+              {copy.aboutTitle}
             </h2>
-            <p className="mt-4 text-[17px] text-[#0b0c10]/70">
-              {t.aboutBody}
-            </p>
-            <p className="mt-4 text-[13px] text-[#0b0c10]/50">
-              {t.aboutDisclaimer}
-            </p>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#514e47]">{copy.aboutBody}</p>
+            <p className="mt-4 text-[13px] text-[#77736b]">{copy.aboutDisclaimer}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 self-end">
-            {TRUST_STATS.map((st) => (
-              <div key={st.label} className="border-t border-black/20 pt-5">
-                <div className="font-[var(--font-display)] text-[44px] sm:text-[52px] font-medium leading-none tracking-[-0.04em] text-[#0d5bff]">
+            {copy.stats.map((st) => (
+              <div key={st.label} className="border-t border-[#1c1b18]/20 pt-5">
+                <div className="font-editorial text-[44px] sm:text-[52px] font-normal leading-none tracking-[-0.03em] text-[#1c425c]">
                   {st.decimals ? st.value.toFixed(st.decimals) : st.value}
                   {st.suffix}
                 </div>
-                <div className="mt-3 text-[13px] font-semibold text-[#0b0c10]/65">{st.label}</div>
+                <div className="mt-3 text-[13px] font-medium text-[#514e47]">{st.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. LUSION FINAL DARK CANVAS + FORM */}
-      <section id="contact" className="px-5 sm:px-10 pt-8 pb-12 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1440px] rounded-[24px] bg-[#131418] text-white p-8 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+      {/* 7. FINAL CONTACT + FOOTER */}
+      <section id="contact" className="px-5 sm:px-10 pt-6 pb-12 scroll-mt-24">
+        <div className="mx-auto w-full max-w-[1360px] rounded-[22px] bg-[#1c1b18] text-[#f5f2eb] p-8 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#4d8dff] mb-4">
-              {t.contactEyebrow}
+            <p className="font-telemetry text-[11px] uppercase tracking-[0.12em] text-[#d0dde8] mb-4">
+              {copy.contactEyebrow}
             </p>
-            <h2 className="font-[var(--font-display)] text-[34px] sm:text-[54px] font-medium leading-[1.04] tracking-[-0.035em]">
-              {t.contactTitle}
+            <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.06] tracking-[-0.028em]">
+              {copy.contactTitle}
             </h2>
-            <p className="mt-5 max-w-[460px] text-[16px] text-white/65">
-              {t.contactSub}
+            <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-[#f5f2eb]/72">
+              {copy.contactSub}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href={TG}
+                href={CONTACTS.tg}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lusion-pill inline-flex items-center gap-3 rounded-full bg-[#0d5bff] px-7 py-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white hover:bg-[#0044e6]"
+                className="editorial-btn inline-flex items-center gap-2.5 rounded-full bg-[#f5f2eb] px-7 py-3.5 text-[14px] font-semibold text-[#1c1b18] hover:bg-white"
               >
-                {t.contactCta}
+                {copy.contactCta}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a href={`mailto:${CONTACTS.email}`} className="rounded-full border border-white/30 px-5 py-3 text-[12px] font-bold text-white/80 hover:text-white">Email {CONTACTS.email}</a>
+              <a
+                href={`mailto:${CONTACTS.email}`}
+                className="font-telemetry text-[12px] text-[#f5f2eb]/75 hover:text-[#f5f2eb] underline underline-offset-4"
+              >
+                {CONTACTS.email}
+              </a>
             </div>
           </div>
 
@@ -530,44 +576,50 @@ export default function App() {
               name="name"
               required
               autoComplete="name"
-              placeholder={t.placeholders[0]}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-[16px] text-white placeholder:text-white/40 outline-none focus:border-[#4d8dff]"
+              placeholder={copy.placeholders[0]}
+              className="w-full rounded-xl border border-[#f5f2eb]/16 bg-[#f5f2eb]/6 px-4 py-3.5 text-[16px] text-[#f5f2eb] placeholder:text-[#f5f2eb]/42 outline-none focus:border-[#d0dde8]"
             />
             <input
               name="contact"
               required
-              autoComplete={lang === 'en' ? 'off' : 'tel'}
-              placeholder={t.placeholders[1]}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-[16px] text-white placeholder:text-white/40 outline-none focus:border-[#4d8dff]"
+              autoComplete="tel"
+              placeholder={copy.placeholders[1]}
+              className="w-full rounded-xl border border-[#f5f2eb]/16 bg-[#f5f2eb]/6 px-4 py-3.5 text-[16px] text-[#f5f2eb] placeholder:text-[#f5f2eb]/42 outline-none focus:border-[#d0dde8]"
             />
             <textarea
               name="task"
               required
               rows={3}
-              placeholder={t.placeholders[2]}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-[16px] text-white placeholder:text-white/40 outline-none focus:border-[#4d8dff]"
+              placeholder={copy.placeholders[2]}
+              className="w-full rounded-xl border border-[#f5f2eb]/16 bg-[#f5f2eb]/6 px-4 py-3.5 text-[16px] text-[#f5f2eb] placeholder:text-[#f5f2eb]/42 outline-none focus:border-[#d0dde8]"
             />
             <button
               type="submit"
-              className="lusion-pill w-full rounded-full bg-white py-3.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10] hover:bg-[#f4f5f7] cursor-pointer"
+              className="editorial-btn w-full rounded-full bg-[#1c425c] hover:bg-[#255575] py-3.5 text-[14px] font-semibold text-[#f5f2eb] cursor-pointer"
             >
-              {t.send}
+              {copy.send}
             </button>
             {formMsg && (
-              <p className="text-[13px] font-semibold text-[#7fb0ff]" role="status" aria-live="polite">
+              <p className="text-[13px] text-[#d0dde8]" role="status" aria-live="polite">
                 {formMsg}
               </p>
             )}
           </form>
         </div>
 
-        <footer className="mx-auto w-full max-w-[1440px] mt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0b0c10]/50">
-          <span>{t.footerName}</span>
-          <a href={TG} target="_blank" rel="noopener noreferrer" className="hover:text-[#0d5bff]">
-            TELEGRAM @TMV1301
+        <footer className="mx-auto w-full max-w-[1360px] mt-8 flex flex-wrap items-center justify-between gap-4 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#77736b]">
+          <span>{copy.footerName}</span>
+          <a href={CONTACTS.tg} target="_blank" rel="noopener noreferrer" className="hover:text-[#1c1b18]">
+            TELEGRAM {CONTACTS.tgHandle.toUpperCase()}
           </a>
-          <a href={`mailto:${CONTACTS.email}`} className="hover:text-[#0d5bff]">{CONTACTS.email.toUpperCase()}</a>
-          {Object.entries(CONTACTS.socials).filter(([, url]) => url).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0d5bff]">{name.toUpperCase()}</a>)}
+          <a href={`mailto:${CONTACTS.email}`} className="hover:text-[#1c1b18]">
+            {CONTACTS.email.toUpperCase()}
+          </a>
+          {activeSocials.map(([key, url]) => (
+            <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#1c1b18]">
+              {SOCIAL_LABELS[key].toUpperCase()}
+            </a>
+          ))}
           <span>© 2026</span>
         </footer>
       </section>
