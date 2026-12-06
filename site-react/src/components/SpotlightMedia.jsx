@@ -118,7 +118,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
         onPointerEnter={handleEnter}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--dark-bg)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+        className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[#14171a] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <video
           src={videoSrc}
@@ -127,6 +127,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
           loop
           muted
           playsInline
+          preload="metadata"
           className="spotlight-bw"
         />
         <video
@@ -136,6 +137,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
           loop
           muted
           playsInline
+          preload="metadata"
           aria-hidden="true"
           className="spotlight-color"
         />

@@ -7,6 +7,7 @@ import { EngineeringFieldCanvas } from './components/EngineeringFieldCanvas';
 import { PondexHeroStage } from './components/PondexHeroStage';
 import { SpotlightMedia } from './components/SpotlightMedia';
 import { DemoAudit } from './components/DemoAudit';
+import { TmvLogo } from './components/TmvLogo';
 
 const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
 const BOT_IDS = ['all', 'sales', 'ops', 'content'];
@@ -85,6 +86,7 @@ export default function App() {
   const [botCat, setBotCat] = useState('all');
   const [openBot, setOpenBot] = useState(null);
   const [selectedCase, setSelectedCase] = useState(null);
+  const caseVideoRef = useRef(null);
   const [heroIdx, setHeroIdx] = useState(0);
   const [formMsg, setFormMsg] = useState('');
   const contactRef = useRef(null);
@@ -98,6 +100,14 @@ export default function App() {
   }, []);
 
   const copy = CONTENT[lang];
+  const closeCase = useCallback(() => {
+    const video = caseVideoRef.current;
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+    setSelectedCase(null);
+  }, []);
   const activeSocials = Object.entries(CONTACTS.socials).filter(([, url]) => Boolean(url));
   const filteredBots = botCat === 'all' ? copy.bots : copy.bots.filter((b) => b.cat === botCat);
 
@@ -105,10 +115,35 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = copy.title;
+    const description = lang === 'en'
+      ? 'Battle-tested websites, 24/7 AI bots, and custom CRM systems built by a business operator. Prototype in 3 days, fixed scope, full ownership.'
+      : 'TMV Labs: сайты, ИИ-боты и CRM для бизнеса. Реальные системы, проверенные в магазине и сервисе ПроГаджет.';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', copy.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'en' ? 'en_US' : 'ru_RU');
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', window.location.origin + window.location.pathname);
+    document.querySelector('meta[property="og:image"]')?.setAttribute(
+      'content', new URL(assetUrl(lang === 'en' ? 'assets/shots/en/tmvhub.jpg' : 'assets/shots/tmvhub.jpg'), window.location.href).href
+    );
     setFormMsg('');
-    setSelectedCase(null);
+    closeCase();
     setOpenBot(null);
-  }, [lang, copy.title]);
+  }, [lang, copy.title, closeCase]);
+
+  useEffect(() => {
+    const video = caseVideoRef.current;
+    if (!selectedCase?.video || !video) return undefined;
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+    return () => {
+      video.pause();
+      video.currentTime = 0;
+    };
+  }, [selectedCase]);
 
   // Smooth Lenis scroll
   useEffect(() => {
@@ -172,7 +207,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setContactOpen(false);
         setMobileMenuOpen(false);
-        setSelectedCase(null);
+        closeCase();
       }
     };
     const onClickOutside = (e) => {
@@ -186,7 +221,7 @@ export default function App() {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onClickOutside);
     };
-  }, []);
+  }, [closeCase]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -232,9 +267,12 @@ export default function App() {
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#top"
-            className="font-[var(--font-sans)] text-[15px] sm:text-[18px] font-bold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[var(--ink)] shrink-0"
+            aria-label="TMV Labs"
+            className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
           >
-            TMV LABS
+            <TmvLogo className="h-[18px] sm:h-[21px] w-auto text-[var(--ink)]" />
+            <span className="h-[17px] sm:h-[19px] w-px bg-[var(--border)]" aria-hidden="true" />
+            <span className="font-telemetry text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--ink-soft)] leading-none translate-y-[1px]">LABS</span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-7 text-[14px] font-medium text-[var(--ink-soft)]" aria-label={copy.menu}>
@@ -473,10 +511,20 @@ export default function App() {
                   />
 
                   <div className="mt-4">
-                    <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                      <span>{c.kind}</span>
-                      <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
-                      <span>{c.res}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span>{c.kind}</span>
+                        <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
+                        <span>{c.res}</span>
+                      </div>
+                      {c.video && lang === 'en' && (
+                        <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                            <path d="M5.5 3.5L12 8l-6.5 4.5v-9Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                          </svg>
+                          Demo
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1.5 font-editorial text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-[var(--ink)]">
                       <span className="case-title">
@@ -816,7 +864,10 @@ export default function App() {
         </div>
 
         <footer className="mx-auto w-full max-w-[1360px] mt-8 flex flex-wrap items-center justify-between gap-4 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-          <span>{copy.footerName}</span>
+          <span className="inline-flex items-center gap-2.5">
+            <TmvLogo className="h-[13px] w-auto text-[var(--ink)]" />
+            <span>{copy.footerName}</span>
+          </span>
           <a href={CONTACTS.tg} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">
             TELEGRAM {CONTACTS.tgHandle.toUpperCase()}
           </a>
@@ -838,7 +889,7 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label={selectedCase.name}
-          onClick={() => setSelectedCase(null)}
+          onClick={closeCase}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 sm:p-6"
         >
           <div
@@ -852,7 +903,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedCase(null)}
+                onClick={closeCase}
                 aria-label={copy.close}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer"
               >
@@ -863,14 +914,14 @@ export default function App() {
             <div className="p-6 sm:p-8">
               {selectedCase.video ? (
                 <video
+                  ref={caseVideoRef}
                   src={assetUrl(selectedCase.video)}
                   poster={selectedCase.shot ? assetUrl(selectedCase.shot) : undefined}
                   autoPlay
-                  loop
-                  muted
                   playsInline
                   controls
-                  className="w-full aspect-[16/10] object-cover rounded-[14px] border border-[var(--border)] bg-black"
+                  preload="metadata"
+                  className="w-full aspect-video object-contain rounded-[14px] border border-[var(--border)] bg-black"
                 />
               ) : selectedCase.shot ? (
                 <img
@@ -896,7 +947,7 @@ export default function App() {
                 </span>
                 <a
                   href="#contact"
-                  onClick={() => setSelectedCase(null)}
+                  onClick={closeCase}
                   className="editorial-btn inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-[13px] font-medium text-[var(--btn-ink)] hover:bg-[var(--btn-hover-bg)] hover:text-[var(--btn-hover-ink)]"
                 >
                   <span>{lang === 'en' ? 'Build similar system' : 'Хочу такую же систему'}</span>

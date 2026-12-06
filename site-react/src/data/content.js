@@ -200,13 +200,18 @@ const EN_CASE_DETAILS = [
 const EN_CASE_SHOTS = [
   'assets/shots/en/tmvhub.jpg',
   'assets/shots/en/progadget-bot.jpg',
-  null,
+  'assets/shots/en/ai-sales-agent.jpg',
   'assets/shots/en/valyx-real.jpg',
   'assets/shots/en/gadget-pro.jpg',
   'assets/shots/en/aksinya.jpg',
   'assets/shots/en/tmv-repair.jpg',
   'assets/shots/en/content-hub.jpg',
 ];
+const EN_CASE_VIDEOS = {
+  'TMV Hub': 'assets/videos/en-tmv-hub.mp4',
+  '24/7 Classifieds AI Agent': 'assets/videos/en-ai-bot.mp4',
+  'Valyx Analytics': 'assets/videos/en-valyx.mp4',
+};
 const EN_BOTS = [
   ['Keyword DM Funnel', 'Turn a comment keyword into a guide delivered by DM and an opted-in lead.', 'sales'],
   ['24/7 Marketplace AI Agent', 'Keep listing prices aligned and answer buyer questions around the clock.', 'sales'],
@@ -330,7 +335,7 @@ export const CONTENT = {
     send: 'Отправить заявку',
     formInvalid: 'Заполни имя, контакт и задачу.',
     formUnavailable: 'Форма пока не подключена к серверу. Чтобы не ждать, напиши напрямую в Telegram или на почту.',
-    footerName: 'TMV LABS · МАКСИМ',
+    footerName: 'LABS · МАКСИМ',
     cases: CASES,
     bots: ALL_BOTS,
     prices: PRICES,
@@ -439,8 +444,11 @@ export const CONTENT = {
     send: 'Send inquiry',
     formInvalid: 'Please enter your name, contact, and project details.',
     formUnavailable: 'The web form is not connected to a backend yet. Please message me directly on Telegram or by email.',
-    footerName: 'TMV LABS · MAXIM',
-    cases: EN_CASE_DETAILS.map(([name, kind, res, did], i) => ({ name, kind, res, task: '', did, shot: EN_CASE_SHOTS[i] })),
+    footerName: 'LABS · MAXIM',
+    cases: EN_CASE_DETAILS.map(([name, kind, res, did], i) => ({
+      name, kind, res, task: '', did, shot: EN_CASE_SHOTS[i],
+      video: EN_CASE_VIDEOS[name],
+    })),
     bots: EN_BOTS.map(([title, text, cat], i) => ({ ...ALL_BOTS[i], title, text, cat, tag: ALL_BOTS[i].live ? 'Live' : 'On request' })),
     prices: EN_PRICES.map(([title, desc, price, term], i) => ({ title, desc, price, term, featured: i === 5 })),
     steps: [

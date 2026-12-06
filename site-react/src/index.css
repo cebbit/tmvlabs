@@ -447,6 +447,10 @@
 .spotlight-frame.is-lit .spotlight-color {
   opacity: 1;
 }
+.spotlight-frame video.spotlight-bw,
+.spotlight-frame video.spotlight-color {
+  object-fit: contain;
+}
 .group:hover .spotlight-bw,
 .group:hover .spotlight-color {
   transform: scale(1.025);

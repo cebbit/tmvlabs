@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <title>Демо-аудит за 30 секунд | TMV Labs</title>
   <style>
     @font-face {
@@ -36,9 +39,11 @@
       gap: 12px; margin-bottom: 32px;
     }
     .brand {
-      font-weight: 800; font-size: 17px; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--ink);
     }
+    .brand img { display: block; width: auto; height: 18px; }
+    .brand span { border-left: 1px solid var(--line); padding-left: 9px; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; }
     .tg-top {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--dark); color: #fff; text-decoration: none;
@@ -119,7 +124,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="https://tmvlabs.ru">TMV LABS</a>
+      <a class="brand" href="https://tmvlabs.ru" aria-label="TMV Labs"><img src="../assets/logo/wordmark-tmv.svg" alt="" /><span>LABS</span></a>
       <a class="tg-top" href="https://t.me/cebbit" target="_blank" rel="noopener">Написать @cebbit</a>
     </header>
     <p class="eyebrow">Демо-аудит за 30 секунд</p>
