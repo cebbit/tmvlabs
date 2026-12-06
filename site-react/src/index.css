@@ -19,8 +19,8 @@
 }
 
 /* ==========================================================================
-   Swiss Topo Cartographic Design System
-   Crisp alpine survey atlas: cool survey paper + route red + water teal
+   TMV Labs Swiss Topo Engineering Design System
+   Precision drafting paper + route red + calibration teal
    ========================================================================== */
 
 :root {
@@ -82,7 +82,7 @@
 }
 
 /* ==========================================================================
-   Cartographic Canvas Texture: Topographic Isolines + Coordinate Grid
+   TMV Labs Interactive Drafting Field Layer
    ========================================================================== */
 .carto-canvas {
   position: relative;
@@ -95,34 +95,6 @@
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-}
-
-.carto-topo-svg {
-  width: 100%;
-  height: 100%;
-  stroke: var(--topo-stroke);
-  fill: none;
-}
-
-/* Authentic miniature cartographic scale bar (inspired by Swisstopo / Felt) */
-.map-scale-bar {
-  display: inline-block;
-  width: 54px;
-  height: 6px;
-  border-bottom: 1px solid currentColor;
-  border-left: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  background: linear-gradient(
-    90deg,
-    transparent 24%,
-    currentColor 24% 26%,
-    transparent 26% 49%,
-    currentColor 49% 51%,
-    transparent 51% 74%,
-    currentColor 74% 76%,
-    transparent 76%
-  );
-  opacity: 0.72;
 }
 
 /* Section coordinate crosshairs */
@@ -191,52 +163,128 @@
   background-repeat: no-repeat;
   background-position: 0 88%, 0 100%;
   background-size: 0% 34%, 0% 1.5px;
-  transition: background-size 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s;
+  transition: background-size 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) 1.95s;
 }
 .hero-lead-active .editorial-mark {
   background-size: 100% 34%, 100% 1.5px;
 }
 
-/* Hero mosaic assembly + monochrome-to-color wave */
-@keyframes mosaicEnter {
+/* Slow, unmistakable corner-to-corner Hero entrance (~3.0s choreography) */
+@keyframes heroGlideIn {
   0% {
     opacity: 0;
-    filter: blur(5px);
-    transform: translate3d(var(--mx-off, 0px), var(--my-off, 24px), 0) scale(0.975);
-  }
-  68% {
-    filter: blur(0px);
+    transform: translate3d(var(--hx-off, -18px), var(--hy-off, 16px), 0);
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .hero-mosaic-piece {
-  animation: mosaicEnter 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms) both;
-  will-change: opacity, transform, filter;
+  animation: heroGlideIn var(--h-dur, 1150ms) cubic-bezier(0.25, 0.8, 0.25, 1) var(--m-delay, 0ms) both;
+  will-change: opacity, transform;
 }
 
-.pondex-stage {
-  animation: stageEnter 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
-  will-change: opacity, transform, filter;
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-@keyframes stageEnter {
+.hero-word-inner {
+  display: inline-block;
+  animation: heroWordRise 1050ms cubic-bezier(0.22, 0.82, 0.28, 1) var(--w-delay, 320ms) both;
+  will-change: transform, opacity;
+}
+
+@keyframes heroWordRise {
   0% {
     opacity: 0;
-    transform: translate3d(34px, 14px, 0) scale(0.975);
-    filter: blur(5px);
+    transform: translate3d(-8px, 108%, 0);
   }
-  68% {
-    filter: blur(0px);
+  25% {
+    opacity: 1;
   }
   100% {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pondex-stage {
+  animation: stageFrameEnter 950ms cubic-bezier(0.25, 0.8, 0.25, 1) 140ms both;
+  will-change: opacity, transform;
+}
+
+@keyframes stageFrameEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Diagonal 4x3 mosaic tile shutter unveiling stage from top-left to bottom-right */
+.hero-shutter-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.hero-shutter-tile {
+  position: relative;
+  background-color: var(--bg);
+  border-right: 1px solid rgba(16, 25, 23, 0.11);
+  border-bottom: 1px solid rgba(16, 25, 23, 0.11);
+  transform-origin: bottom right;
+  animation: heroShutterTileOut 1080ms cubic-bezier(0.32, 0.72, 0, 1) var(--tile-delay, 360ms) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-shutter-tile:nth-child(4n) {
+  border-right-color: transparent;
+}
+.hero-shutter-tile:nth-child(n + 9) {
+  border-bottom-color: transparent;
+}
+
+.hero-shutter-tick {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--accent-2);
+  opacity: 0.48;
+  user-select: none;
+}
+
+@keyframes heroShutterTileOut {
+  0% {
+    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
+    background-color: var(--bg);
+  }
+  32% {
+    opacity: 0.92;
+    background-color: #e6efec;
+    transform: translate3d(2px, 2px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, 8px, 0) scale(0.94);
+    background-color: #e6efec;
   }
 }
 
@@ -318,7 +366,7 @@
     rgba(0, 0, 0, 0.3) calc(var(--wash-r) + 38%),
     transparent calc(var(--wash-r) + 56%)
   );
-  animation: pondexWashReveal 5.4s cubic-bezier(0.37, 0, 0.33, 1) 1.2s forwards;
+  animation: pondexWashReveal 5.2s cubic-bezier(0.37, 0, 0.33, 1) 2.25s forwards;
 }
 
 .pondex-slide.is-leaving .pondex-wash {
@@ -334,7 +382,7 @@
 .pondex-slide.is-active .pondex-callout {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s, transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s;
+  transition: opacity 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) 2.25s, transform 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) 2.25s;
 }
 .pondex-slide.is-leaving .pondex-callout {
   opacity: 0;
@@ -525,67 +573,19 @@
   transform: translateY(0);
 }
 
-/* Editorial scroll reveal + Cartographic Mosaic Board assembly */
-[data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
-}
-[data-reveal="visible"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-[data-mosaic] {
-  opacity: 0;
-  filter: blur(5px);
-  transform: translate3d(var(--mx-off, 0px), var(--my-off, 28px), 0) scale(0.97);
-  transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms),
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms),
-    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms);
-  will-change: opacity, transform, filter;
-}
-[data-mosaic="visible"] {
-  opacity: 1;
-  filter: blur(0px);
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-@media (max-width: 767px) {
-  [data-mosaic] {
-    transform: translate3d(calc(var(--mx-off, 0px) * 0.4), var(--my-off, 24px), 0) scale(0.98);
-  }
-  [data-mosaic="visible"] {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.mosaic-board {
+/* Clean immediate modular studio grid (no scroll-assembly / no flying tiles) */
+.studio-board {
   position: relative;
-  border-top: 1px solid transparent;
-  border-left: 1px solid transparent;
-  background-color: rgba(255, 255, 255, 0.52);
-  transition: border-color 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
-}
-.mosaic-board[data-board="visible"] {
-  border-top-color: var(--border);
-  border-left-color: var(--border);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.62);
 }
 
-.mosaic-slot {
+.studio-slot {
   position: relative;
-  border-right: 1px solid transparent;
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 280ms),
-    background-color 0.3s ease;
-}
-.mosaic-slot[data-slot-ready="visible"] {
-  border-right-color: var(--border);
-  border-bottom-color: var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease;
 }
 
 .board-cross {
@@ -597,16 +597,7 @@
   pointer-events: none;
   user-select: none;
   z-index: 6;
-  opacity: 0;
-  transform: scale(0.65);
-  transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 420ms),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 420ms);
-}
-.mosaic-board[data-board="visible"] > .board-cross,
-.mosaic-slot[data-slot-ready="visible"] > .board-cross {
-  opacity: 0.72;
-  transform: scale(1);
+  opacity: 0.68;
 }
 
 @keyframes modalIn {
@@ -625,14 +616,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-mosaic-piece,
+  .hero-word-inner,
+  .hero-shutter-tile,
   .pondex-stage,
   .pondex-slide.is-active,
   .live-dot,
   .case-modal-panel { animation: none; }
-  .hero-mosaic-piece {
+  .hero-mosaic-piece,
+  .hero-word-inner {
     opacity: 1;
-    filter: none;
     transform: none;
+  }
+  .hero-shutter-grid {
+    display: none;
   }
   .pondex-slide.is-active .pondex-wash {
     animation: none;
@@ -648,28 +644,6 @@
   .editorial-mark {
     transition: none;
     background-size: 100% 34%, 100% 1.5px;
-  }
-  [data-reveal],
-  [data-mosaic] {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition: none;
-  }
-  .mosaic-board {
-    border-top-color: var(--border);
-    border-left-color: var(--border);
-    transition: none;
-  }
-  .mosaic-slot {
-    border-right-color: var(--border);
-    border-bottom-color: var(--border);
-    transition: none;
-  }
-  .board-cross {
-    opacity: 0.72;
-    transform: none;
-    transition: none;
   }
   .spotlight-bw { filter: none; }
   .spotlight-color,

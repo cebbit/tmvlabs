@@ -1,10 +1,39 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../i18n';
 
+const GRID_COLS = 4;
+const GRID_ROWS = 3;
+const TILES = Array.from({ length: GRID_COLS * GRID_ROWS }, (_, index) => {
+  const row = Math.floor(index / GRID_COLS);
+  const col = index % GRID_COLS;
+  // Diagonal wave from top-left (0,0) to bottom-right (2,3)
+  const waveStep = row + col;
+  return {
+    id: `${row}-${col}`,
+    row,
+    col,
+    delayMs: 360 + waveStep * 270,
+  };
+});
+
 export function PondexHeroStage({ slides, activeIndex }) {
   const [leavingIndex, setLeavingIndex] = useState(null);
   const [hasSwitched, setHasSwitched] = useState(false);
+  const [shutterDone, setShutterDone] = useState(false);
   const prevIndexRef = useRef(activeIndex);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setShutterDone(true);
+      return undefined;
+    }
+    // Remove shutter overlay after diagonal mosaic reveal fully finishes
+    const doneTimer = window.setTimeout(() => {
+      setShutterDone(true);
+    }, 3300);
+    return () => window.clearTimeout(doneTimer);
+  }, []);
 
   useEffect(() => {
     const prev = prevIndexRef.current;
@@ -58,6 +87,21 @@ export function PondexHeroStage({ slides, activeIndex }) {
             </article>
           );
         })}
+
+        {/* Diagonal corner-to-corner mosaic shutter (top-left -> bottom-right) */}
+        {!shutterDone && (
+          <div className="hero-shutter-grid" aria-hidden="true">
+            {TILES.map((tile) => (
+              <div
+                key={tile.id}
+                className="hero-shutter-tile"
+                style={{ '--tile-delay': `${tile.delayMs}ms` }}
+              >
+                <span className="hero-shutter-tick">+</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Mobile clean callout below visual */}
