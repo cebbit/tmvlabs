@@ -4,7 +4,7 @@
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
 - Рабочая ветка: `polish/site-v` (чистый перенос одобренного Swiss Topo сайта без мёртвых компонентов и без `framer-motion`/`three`).
-- Прод: GitHub Pages (`tmvlabs.ru`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, английский корневой `index.html` и OG-теги). Прошлый прод-коммит `tmvlabs.ru` до выката: `2a764c2`.
+- Прод: GitHub Pages (`tmvlabs.ru`, коммит `170c2fb`, откат `7047d8e`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, бэкап `/tmp/labs-tmvshot-backup-20261206.tar.gz`).
 - Контакты везде единые: Telegram `@cebbit` (включая `site-react/` и `demo/index.html`).
 
 ## Стек и дизайн (Swiss Topo Editorial)
@@ -16,7 +16,7 @@
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
 
 ## Сделано 06.12.2026
-- Локально внедрён утверждённый финальный логотип TMV в RU/EN React-сайт и `demo/index.html`: точные SVG и веб-иконки скопированы из `exports/tmv-logo-final/`, шапка и подвал обновлены, `npm run build` прошёл. Визуальная приёмка и выкат остаются за оркестратором; commit/push не выполнялись.
+- Внедрён, проверен глазами в Chrome (`consoleErrors=0`, HTTP 200 по всем иконкам) и выкачен финальный логотип `TMV` + веб-иконки на все три живых площадки: `https://tmvlabs.ru/`, `https://tmvlabs.ru/en/` (`main` `170c2fb`) и `https://labs.tmvshot.app/` (`de:/var/www/labs-tmvshot/`). Обновлены и проверены глазами баннеры X (`assets/social/x-banner-1500x500.png`) и LinkedIn (`assets/social/linkedin-banner-1584x396.png`) с новым логотипом `TMV` и URL `labs.tmvshot.app`.
 - Выполнен чистый перенос `site-react/` из одобренного прототипа `proto/pondex-editorial` (`ae054c8`) в `polish/site-v` без merge прототипной ветки.
 - Удалены 6 неиспользуемых старых компонентов (`BotsSection.jsx`, `CasesPricingRest.jsx`, `HeroSection.jsx`, `LusionHero3D.jsx`, `MagicEffects.jsx`, `ShowcaseAndMap.jsx`).
 - Удалены неиспользуемые зависимости `framer-motion` и `three` из `site-react/package.json`.
