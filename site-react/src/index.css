@@ -16,26 +16,28 @@
   --font-display: "Source Serif 4", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-paper: #f5f2eb;
-  --color-paper-2: #ece9e1;
-  --color-ink: #1c1b18;
-  --color-soft: #514e47;
-  --color-muted: #77736b;
-  --color-accent: #a7531b;
-  --color-slate-blue: #1c425c;
+  --color-paper: #f7f7f5;
+  --color-paper-2: #ecece9;
+  --color-ink: #0c0e10;
+  --color-soft: #474b52;
+  --color-muted: #767b84;
+  --color-accent: #14533c;
+  --color-accent-deep: #0e3d2c;
+  --color-accent-soft: #e5efea;
+  --color-accent-mint: #7fd3b0;
 }
 
 @layer base {
   html {
-    background-color: #f5f2eb;
-    color: #1c1b18;
+    background-color: #f7f7f5;
+    color: #0c0e10;
     overflow-x: hidden;
     scroll-behavior: smooth;
   }
   body {
     font-family: var(--font-sans);
-    background-color: #f5f2eb;
-    color: #1c1b18;
+    background-color: #f7f7f5;
+    color: #0c0e10;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
@@ -49,17 +51,58 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Editorial marker highlights (PONDEX signature) */
-.editorial-mark {
-  padding: 0.04em 0.24em;
-  border-radius: 3px;
-  color: #1c1b18;
-  transition: background-color 1.4s ease;
+/* Header scroll progress hairline */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
 }
-.editorial-mark[data-tone="blue"] { background-color: #d0dde8; }
-.editorial-mark[data-tone="green"] { background-color: #d7e6c5; }
-.editorial-mark[data-tone="sand"] { background-color: #ebd7be; }
-.editorial-mark[data-tone="sky"] { background-color: #cfe0ec; }
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: #14533c;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Quiet live status pulse in top telemetry bar */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+}
+.live-dot {
+  animation: livePulse 2.8s ease-in-out infinite;
+}
+
+/* Architectural ink-draw underline highlight (replaces AI pastel blobs) */
+.editorial-mark {
+  position: relative;
+  background-color: transparent;
+  color: #0c0e10;
+  font-weight: 500;
+  padding: 0 0.08em 0.06em;
+  background-image:
+    linear-gradient(120deg, rgba(20, 83, 60, 0.11) 0%, rgba(20, 83, 60, 0.11) 100%),
+    linear-gradient(90deg, #14533c 0%, #14533c 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%, 0 100%;
+  background-size: 0% 34%, 0% 1.5px;
+  transition: background-size 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s;
+}
+.hero-lead-active .editorial-mark {
+  background-size: 100% 34%, 100% 1.5px;
+}
 
 /* PONDEX Hero slow, silky entrance + monochrome-to-color wave (~3x slower) */
 .hero-copy-enter {
@@ -111,21 +154,34 @@
   pointer-events: auto;
 }
 .pondex-slide.is-active.is-crossfade {
-  animation: slideCrossfadeIn 3.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: slideCrossfadeIn 2.0s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s both;
 }
 .pondex-slide.is-leaving {
   z-index: 1;
-  opacity: 1;
+  animation: slideCrossfadeOut 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes slideCrossfadeIn {
   0% {
     opacity: 0;
-    transform: scale(1.018);
+    transform: scale(1.014);
+    filter: blur(3px);
   }
   100% {
     opacity: 1;
     transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes slideCrossfadeOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(3px);
   }
 }
 
@@ -201,7 +257,7 @@
   }
 }
 
-/* Cursor color spotlight for Featured Work cards (~3x slower fade + soft glow) */
+/* Cursor color spotlight + Leica optical viewfinder ticks & lens ring */
 .spotlight-frame {
   position: relative;
   overflow: hidden;
@@ -210,7 +266,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.06) brightness(0.97);
+  filter: grayscale(100%) contrast(1.04) brightness(0.98);
   transition: transform 1.8s cubic-bezier(0.25, 0.1, 0.25, 1), filter 1.2s ease;
 }
 .spotlight-color {
@@ -243,12 +299,58 @@
   transform: scale(1.02);
 }
 
+/* Subtle optical glass lens rim tracking the color spotlight */
+.spotlight-lens {
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(12, 14, 16, 0.12);
+  transform: translate(-50%, -50%) scale(0.76);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spotlight-frame.is-lit .spotlight-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Architectural viewfinder corner ticks on card hover */
+.vf-tick {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 1px 2px rgba(12, 14, 16, 0.35));
+}
+.vf-tl { top: 14px; left: 14px; border-top: 1.5px solid; border-left: 1.5px solid; transform: translate(-4px, -4px); }
+.vf-tr { top: 14px; right: 14px; border-top: 1.5px solid; border-right: 1.5px solid; transform: translate(4px, -4px); }
+.vf-bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid; border-left: 1.5px solid; transform: translate(-4px, 4px); }
+.vf-br { bottom: 14px; right: 14px; border-bottom: 1.5px solid; border-right: 1.5px solid; transform: translate(4px, 4px); }
+.spotlight-frame.is-lit .vf-tick {
+  opacity: 0.92;
+  transform: translate(0, 0);
+}
+
 /* On touch / no-hover screens, keep case visuals in clean full color */
 @media (hover: none) {
   .spotlight-bw {
     filter: none;
   }
-  .spotlight-color {
+  .spotlight-color,
+  .spotlight-lens,
+  .vf-tick {
     display: none;
   }
 }
@@ -277,8 +379,39 @@
   transform: translateX(0);
 }
 
+/* Architectural index row left-bar accent & tactile glide */
+.index-row {
+  position: relative;
+  transition: background-color 0.32s ease, padding-left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.index-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background-color: #14533c;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.index-row:hover::before {
+  transform: scaleY(1);
+}
+.index-row:hover {
+  background-color: #ffffff;
+}
+.index-row-arrow {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+}
+.index-row:hover .index-row-arrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+/* Tactile buttons */
 .editorial-btn {
-  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .editorial-btn:hover {
   transform: translateY(-1px);
@@ -287,10 +420,24 @@
   transform: translateY(0);
 }
 
+/* Whisper-quiet editorial scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-copy-enter,
   .pondex-stage,
-  .pondex-slide.is-active { animation: none; }
+  .pondex-slide.is-active,
+  .live-dot { animation: none; }
   .pondex-slide.is-active .pondex-wash {
     animation: none;
     opacity: 1;
@@ -302,6 +449,17 @@
     opacity: 1;
     transform: none;
   }
+  .editorial-mark {
+    transition: none;
+    background-size: 100% 34%, 100% 1.5px;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .spotlight-bw { filter: none; }
-  .spotlight-color { display: none; }
+  .spotlight-color,
+  .spotlight-lens,
+  .vf-tick { display: none; }
 }

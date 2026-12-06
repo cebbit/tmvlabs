@@ -22,7 +22,7 @@ export function PondexHeroStage({ slides, activeIndex }) {
 
   return (
     <div className="pondex-stage min-w-0 w-full">
-      <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[22px] overflow-hidden border border-[#1c1b18]/14 bg-[#ece9e1] shadow-[0_28px_64px_-32px_rgba(28,27,24,0.28)]">
+      <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[22px] overflow-hidden border border-[#0c0e10]/12 bg-[#ecece9] shadow-[0_28px_64px_-32px_rgba(12,14,16,0.24)]">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
           const isLeaving = idx === leavingIndex && !isActive;
@@ -43,15 +43,15 @@ export function PondexHeroStage({ slides, activeIndex }) {
               <img src={src} alt="" className="pondex-wash" />
 
               {/* Desktop editorial callout overlay */}
-              <div className="pondex-callout hidden sm:block absolute bottom-5 left-5 max-w-[340px] rounded-[14px] border border-[#1c1b18]/14 bg-[#f5f2eb]/95 backdrop-blur-md px-4 py-3.5 shadow-[0_16px_38px_rgba(28,27,24,0.18)]">
-                <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#a7531b] font-semibold">
-                  <span className="h-1 w-1 rounded-full bg-[#a7531b] inline-block shrink-0" />
+              <div className="pondex-callout hidden sm:block absolute bottom-5 left-5 max-w-[340px] rounded-[14px] border border-[#0c0e10]/12 bg-[#ffffff]/94 backdrop-blur-md px-4 py-3.5 shadow-[0_16px_38px_rgba(12,14,16,0.16)]">
+                <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#14533c] font-semibold">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#14533c] inline-block shrink-0" />
                   <span>{slide.tag}</span>
                 </div>
-                <div className="mt-1 text-[14px] font-semibold leading-snug text-[#1c1b18]">
+                <div className="mt-1 text-[14px] font-semibold leading-snug text-[#0c0e10]">
                   {slide.cardTitle}
                 </div>
-                <div className="mt-0.5 text-[12px] leading-relaxed text-[#514e47]">
+                <div className="mt-0.5 text-[12px] leading-relaxed text-[#474b52]">
                   {slide.cardNote}
                 </div>
               </div>
@@ -61,23 +61,25 @@ export function PondexHeroStage({ slides, activeIndex }) {
       </div>
 
       {/* Mobile clean callout below visual (smooth crossfade, zero overlap on 390px) */}
-      <div className="sm:hidden mt-3 grid grid-cols-1 grid-rows-1 rounded-[14px] border border-[#1c1b18]/12 bg-[#ece9e1]/80 px-4 py-3">
+      <div className="sm:hidden mt-3 grid grid-cols-1 grid-rows-1 rounded-[14px] border border-[#0c0e10]/10 bg-[#ffffff] px-4 py-3">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;
           return (
             <div
               key={slide.id}
               aria-hidden={!isActive}
-              className={`col-start-1 row-start-1 transition-opacity duration-[2000ms] ease-in-out ${
-                isActive ? 'opacity-100' : 'opacity-0 pointer-events-none select-none'
+              className={`col-start-1 row-start-1 transition-opacity ease-in-out ${
+                isActive
+                  ? 'opacity-100 duration-[1100ms] delay-[520ms]'
+                  : 'opacity-0 duration-[500ms] delay-0 pointer-events-none select-none'
               }`}
             >
-              <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#a7531b] font-semibold">
-                <span className="h-1 w-1 rounded-full bg-[#a7531b] inline-block shrink-0" />
+              <div className="flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.1em] text-[#14533c] font-semibold">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#14533c] inline-block shrink-0" />
                 <span>{slide.tag}</span>
               </div>
-              <div className="mt-1 text-[14px] font-semibold text-[#1c1b18]">{slide.cardTitle}</div>
-              <div className="mt-0.5 text-[12px] leading-relaxed text-[#514e47]">{slide.cardNote}</div>
+              <div className="mt-1 text-[14px] font-semibold text-[#0c0e10]">{slide.cardTitle}</div>
+              <div className="mt-0.5 text-[12px] leading-relaxed text-[#474b52]">{slide.cardNote}</div>
             </div>
           );
         })}

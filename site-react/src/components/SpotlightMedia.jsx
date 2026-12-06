@@ -1,6 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../i18n';
 
+function ViewfinderOverlay() {
+  return (
+    <>
+      <span className="spotlight-lens" aria-hidden="true" />
+      <span className="vf-tick vf-tl" aria-hidden="true" />
+      <span className="vf-tick vf-tr" aria-hidden="true" />
+      <span className="vf-tick vf-bl" aria-hidden="true" />
+      <span className="vf-tick vf-br" aria-hidden="true" />
+    </>
+  );
+}
+
 export function SpotlightMedia({ shot, video, alt, fallback }) {
   const frameRef = useRef(null);
   const targetRef = useRef({ x: 50, y: 50 });
@@ -69,20 +81,30 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
 
   if (!shot && !video) {
     return (
-      <div className="overflow-hidden rounded-[16px] border border-[#1c1b18]/12 bg-[#1c1b18] aspect-[16/10]">
-        <div className="h-full w-full p-7 sm:p-9 text-[#f5f2eb] flex flex-col justify-between">
-          <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.12em] text-[#d0dde8]">
-            <span className="h-1 w-1 rounded-full bg-[#d0dde8]" />
+      <div
+        ref={frameRef}
+        onPointerEnter={handleEnter}
+        onPointerMove={handleMove}
+        onPointerLeave={handleLeave}
+        className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#0c0e10] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+      >
+        <div className="h-full w-full p-7 sm:p-9 text-[#f7f7f5] flex flex-col justify-between relative z-10">
+          <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.12em] text-[#7fd3b0]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7fd3b0]" />
             <span>{fallback.tag}</span>
           </div>
           <div className="font-editorial text-[25px] sm:text-[32px] font-normal leading-[1.14] tracking-[-0.02em]">
             {fallback.title}
           </div>
-          <div className="flex items-center justify-between text-[13px] text-[#f5f2eb]/65 border-t border-[#f5f2eb]/15 pt-4">
+          <div className="flex items-center justify-between text-[13px] text-[#f7f7f5]/65 border-t border-[#f7f7f5]/14 pt-4">
             <span>{fallback.sub}</span>
-            <span className="font-telemetry text-[11px] uppercase tracking-[0.08em]">Telegram</span>
+            <span className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[#7fd3b0]">Telegram</span>
           </div>
         </div>
+        <span className="vf-tick vf-tl" aria-hidden="true" />
+        <span className="vf-tick vf-tr" aria-hidden="true" />
+        <span className="vf-tick vf-bl" aria-hidden="true" />
+        <span className="vf-tick vf-br" aria-hidden="true" />
       </div>
     );
   }
@@ -96,7 +118,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
         onPointerEnter={handleEnter}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className={`spotlight-frame rounded-[16px] border border-[#1c1b18]/12 bg-[#1c1b18] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+        className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#0c0e10] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <video
           src={videoSrc}
@@ -117,6 +139,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
           aria-hidden="true"
           className="spotlight-color"
         />
+        <ViewfinderOverlay />
       </div>
     );
   }
@@ -128,10 +151,11 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
       onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={`spotlight-frame rounded-[16px] border border-[#1c1b18]/12 bg-[#ece9e1] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
+      className={`spotlight-frame rounded-[16px] border border-[#0c0e10]/12 bg-[#ecece9] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
     >
       <img src={imgSrc} alt={alt} loading="lazy" className="spotlight-bw" />
       <img src={imgSrc} alt="" aria-hidden="true" loading="lazy" className="spotlight-color" />
+      <ViewfinderOverlay />
     </div>
   );
 }
