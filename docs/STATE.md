@@ -22,7 +22,9 @@
 - Обновлены контакты в `demo/index.html` с `@tmv1301` на `@cebbit`.
 - Проверена чистая сборка `npm run build`, отсутствие длинных тире, лишних символов и старых контактов в активном коде.
 - Три одобренных EN-демо (TMV Hub, Valyx, AI Sales Agent) добавлены в `site-react/`: silent preview на карточках, метка `▷ DEMO`, озвученный плеер 16:9 в модалке, выровненная высота карточек (`355px`).
-- Выкачен и проверен в живом Chrome международный домен `https://labs.tmvshot.app/` (DNS Beget `A 82.39.215.37`, Caddy авто-HTTPS, английский `index.html` и OG-теги, 0 ошибок консоли, видео-модалки работают). `tmvshot.app` и `tmvlabs.ru` не тронуты.
+- Выкачен и проверен в живом Chrome международный домен `https://labs.tmvshot.app/` (DNS Beget `A 82.39.215.37`, Caddy авто-HTTPS, английский `index.html` и OG-теги, 0 ошибок консоли, видео-модалки работают).
+- Восстановлены `tmvshot.app` и `www.tmvshot.app` (DNS Beget переведён со старого IP `141.105.71.143` на `82.39.215.37`, на `de` поднят `/etc/caddy/conf.d/tmvshot-root.caddy` с авто-HTTPS и временным 302-редиректом на `https://labs.tmvshot.app/`, очищены `._*` в `/var/www/labs-tmvshot`; `api.tmvshot.app` и `tmvlabs.ru` не тронуты).
+- Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
 1. При желании подключить реальную отправку формы заявки в Пульс на сервере `de` (требует подтверждения владельца).
