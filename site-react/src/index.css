@@ -19,13 +19,11 @@
 }
 
 /* ==========================================================================
-   4 Authentic Cartographic Design Worlds
-   (Zero AI Beige / Zero Generic Flat SaaS)
+   Swiss Topo Cartographic Design System
+   Crisp alpine survey atlas: cool survey paper + route red + water teal
    ========================================================================== */
 
-/* 1. SWISS TOPO — Crisp alpine survey atlas, cool paper + route red + water teal */
-:root,
-[data-palette="swisstopo"] {
+:root {
   --bg: #f2f5f3;
   --surface: #ffffff;
   --surface-2: #e5ece8;
@@ -59,111 +57,6 @@
   --telemetry-muted: #8fa39d;
 }
 
-/* 2. NAUTICAL NIGHT — Deep marine navigation chart + beacon orange + sonar cyan */
-[data-palette="nautical"] {
-  --bg: #081523;
-  --surface: #0e2034;
-  --surface-2: #152d47;
-  --ink: #ecf5fc;
-  --ink-soft: #a1b8cd;
-  --ink-muted: #6c88a3;
-  --accent: #f97316;
-  --accent-hover: #ea580c;
-  --accent-2: #38bdf8;
-  --accent-soft: rgba(249, 115, 22, 0.15);
-  --accent-on-dark: #fb923c;
-  --accent-rgb: 249, 115, 22;
-  --dark-bg: #050d17;
-  --dark-surface: rgba(56, 189, 248, 0.06);
-  --dark-ink: #ecf5fc;
-  --dark-border: rgba(56, 189, 248, 0.18);
-  --btn-bg: #ecf5fc;
-  --btn-ink: #081523;
-  --btn-hover-bg: #f97316;
-  --btn-hover-ink: #081523;
-  --border: rgba(125, 211, 252, 0.14);
-  --border-subtle: rgba(125, 211, 252, 0.08);
-  --header-bg: rgba(8, 21, 35, 0.88);
-  --callout-bg: rgba(14, 32, 52, 0.94);
-  --row-hover: #11263d;
-  --shadow-color: 0, 0, 0;
-  --topo-stroke: rgba(56, 189, 248, 0.11);
-  --grid-stroke: rgba(125, 211, 252, 0.055);
-  --telemetry-bg: #050d17;
-  --telemetry-ink: #ecf5fc;
-  --telemetry-muted: #6c88a3;
-}
-
-/* 3. TACTICAL TOPO — Dark satellite elevation map + radar teal + warm amber */
-[data-palette="tactical"] {
-  --bg: #0b0f12;
-  --surface: #13191e;
-  --surface-2: #1c242b;
-  --ink: #f0f5f4;
-  --ink-soft: #9eadaa;
-  --ink-muted: #6c7b78;
-  --accent: #14b8a6;
-  --accent-hover: #0d9488;
-  --accent-2: #f59e0b;
-  --accent-soft: rgba(20, 184, 166, 0.15);
-  --accent-on-dark: #2dd4bf;
-  --accent-rgb: 20, 184, 166;
-  --dark-bg: #070a0c;
-  --dark-surface: rgba(45, 212, 191, 0.05);
-  --dark-ink: #f0f5f4;
-  --dark-border: rgba(45, 212, 191, 0.16);
-  --btn-bg: #f0f5f4;
-  --btn-ink: #0b0f12;
-  --btn-hover-bg: #14b8a6;
-  --btn-hover-ink: #041412;
-  --border: rgba(240, 245, 244, 0.12);
-  --border-subtle: rgba(240, 245, 244, 0.06);
-  --header-bg: rgba(11, 15, 18, 0.88);
-  --callout-bg: rgba(19, 25, 30, 0.94);
-  --row-hover: #161d23;
-  --shadow-color: 0, 0, 0;
-  --topo-stroke: rgba(45, 212, 191, 0.1);
-  --grid-stroke: rgba(240, 245, 244, 0.045);
-  --telemetry-bg: #070a0c;
-  --telemetry-ink: #f0f5f4;
-  --telemetry-muted: #6c7b78;
-}
-
-/* 4. ARCHITECT BLUEPRINT — Deep cyanotype drafting map + drafting gold + ice cyan */
-[data-palette="blueprint"] {
-  --bg: #0d2444;
-  --surface: #13315a;
-  --surface-2: #1b4173;
-  --ink: #f3f8fd;
-  --ink-soft: #b6d0ea;
-  --ink-muted: #7fa4ca;
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --accent-2: #7dd3fc;
-  --accent-soft: rgba(245, 158, 11, 0.16);
-  --accent-on-dark: #fbbf24;
-  --accent-rgb: 245, 158, 11;
-  --dark-bg: #081830;
-  --dark-surface: rgba(255, 255, 255, 0.06);
-  --dark-ink: #f3f8fd;
-  --dark-border: rgba(186, 224, 255, 0.2);
-  --btn-bg: #f3f8fd;
-  --btn-ink: #0d2444;
-  --btn-hover-bg: #f59e0b;
-  --btn-hover-ink: #0d2444;
-  --border: rgba(186, 224, 255, 0.18);
-  --border-subtle: rgba(186, 224, 255, 0.09);
-  --header-bg: rgba(13, 36, 68, 0.9);
-  --callout-bg: rgba(19, 49, 90, 0.95);
-  --row-hover: #163966;
-  --shadow-color: 4, 12, 26;
-  --topo-stroke: rgba(186, 224, 255, 0.13);
-  --grid-stroke: rgba(186, 224, 255, 0.085);
-  --telemetry-bg: #081830;
-  --telemetry-ink: #f3f8fd;
-  --telemetry-muted: #7fa4ca;
-}
-
 @layer base {
   html {
     background-color: var(--bg);
@@ -177,7 +70,6 @@
     color: var(--ink);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.35s ease, color 0.35s ease;
   }
 }
 
@@ -305,34 +197,40 @@
   background-size: 100% 34%, 100% 1.5px;
 }
 
-/* Hero entrance + monochrome-to-color wave */
-.hero-copy-enter {
-  animation: heroCopyEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes heroCopyEnter {
+/* Hero mosaic assembly + monochrome-to-color wave */
+@keyframes mosaicEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    filter: blur(5px);
+    transform: translate3d(var(--mx-off, 0px), var(--my-off, 24px), 0) scale(0.975);
+  }
+  68% {
+    filter: blur(0px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
+.hero-mosaic-piece {
+  animation: mosaicEnter 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms) both;
+  will-change: opacity, transform, filter;
+}
+
 .pondex-stage {
-  animation: stageEnter 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  animation: stageEnter 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
   will-change: opacity, transform, filter;
 }
 
 @keyframes stageEnter {
   0% {
     opacity: 0;
-    transform: translate3d(24px, 0, 0) scale(0.985);
-    filter: blur(4px);
+    transform: translate3d(34px, 14px, 0) scale(0.975);
+    filter: blur(5px);
   }
-  65% {
+  68% {
     filter: blur(0px);
   }
   100% {
@@ -627,13 +525,13 @@
   transform: translateY(0);
 }
 
-/* Editorial scroll reveal + Mosaic board assembly */
+/* Editorial scroll reveal + Cartographic Mosaic Board assembly */
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-reveal="visible"] {
   opacity: 1;
@@ -642,14 +540,73 @@
 
 [data-mosaic] {
   opacity: 0;
-  transform: translate3d(var(--mx-off, 0px), var(--my-off, 26px), 0) scale(0.965);
+  filter: blur(5px);
+  transform: translate3d(var(--mx-off, 0px), var(--my-off, 28px), 0) scale(0.97);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--m-delay, 0ms);
+  will-change: opacity, transform, filter;
 }
 [data-mosaic="visible"] {
   opacity: 1;
+  filter: blur(0px);
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  [data-mosaic] {
+    transform: translate3d(calc(var(--mx-off, 0px) * 0.4), var(--my-off, 24px), 0) scale(0.98);
+  }
+  [data-mosaic="visible"] {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mosaic-board {
+  position: relative;
+  border-top: 1px solid transparent;
+  border-left: 1px solid transparent;
+  background-color: rgba(255, 255, 255, 0.52);
+  transition: border-color 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+.mosaic-board[data-board="visible"] {
+  border-top-color: var(--border);
+  border-left-color: var(--border);
+}
+
+.mosaic-slot {
+  position: relative;
+  border-right: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 280ms),
+    background-color 0.3s ease;
+}
+.mosaic-slot[data-slot-ready="visible"] {
+  border-right-color: var(--border);
+  border-bottom-color: var(--border);
+}
+
+.board-cross {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--accent-2);
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 420ms),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--m-delay, 0ms) + 420ms);
+}
+.mosaic-board[data-board="visible"] > .board-cross,
+.mosaic-slot[data-slot-ready="visible"] > .board-cross {
+  opacity: 0.72;
+  transform: scale(1);
 }
 
 @keyframes modalIn {
@@ -667,11 +624,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy-enter,
+  .hero-mosaic-piece,
   .pondex-stage,
   .pondex-slide.is-active,
   .live-dot,
   .case-modal-panel { animation: none; }
+  .hero-mosaic-piece {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
   .pondex-slide.is-active .pondex-wash {
     animation: none;
     opacity: 1;
@@ -690,6 +652,22 @@
   [data-reveal],
   [data-mosaic] {
     opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+  .mosaic-board {
+    border-top-color: var(--border);
+    border-left-color: var(--border);
+    transition: none;
+  }
+  .mosaic-slot {
+    border-right-color: var(--border);
+    border-bottom-color: var(--border);
+    transition: none;
+  }
+  .board-cross {
+    opacity: 0.72;
     transform: none;
     transition: none;
   }

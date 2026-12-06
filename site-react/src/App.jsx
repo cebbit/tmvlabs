@@ -11,13 +11,6 @@ const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
 const BOT_IDS = ['all', 'sales', 'ops', 'content'];
 const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
 
-const PALETTES = [
-  { id: 'swisstopo', label: 'Swiss Topo', swatch: '#c83e2b', bgSwatch: '#f2f5f3' },
-  { id: 'nautical', label: 'Nautical Night', swatch: '#f97316', bgSwatch: '#081523' },
-  { id: 'tactical', label: 'Tactical Topo', swatch: '#14b8a6', bgSwatch: '#0b0f12' },
-  { id: 'blueprint', label: 'Blueprint', swatch: '#f59e0b', bgSwatch: '#0d2444' },
-];
-
 function TopoBackdrop() {
   return (
     <div className="carto-topo-layer" aria-hidden="true">
@@ -53,10 +46,35 @@ function TopoBackdrop() {
 }
 
 const MOSAIC_OFFSETS = [
-  { x: '-26px', y: '22px' },
-  { x: '26px', y: '22px' },
-  { x: '-18px', y: '34px' },
-  { x: '18px', y: '34px' },
+  { x: '-36px', y: '24px' },
+  { x: '36px', y: '24px' },
+  { x: '-26px', y: '34px' },
+  { x: '26px', y: '34px' },
+  { x: '-34px', y: '28px' },
+  { x: '34px', y: '28px' },
+  { x: '-24px', y: '36px' },
+  { x: '24px', y: '36px' },
+];
+
+const STRIP_OFFSETS = [
+  { x: '-26px', y: '18px' },
+  { x: '-10px', y: '26px' },
+  { x: '10px', y: '26px' },
+  { x: '26px', y: '18px' },
+];
+
+const STEP_OFFSETS = [
+  { x: '-24px', y: '18px' },
+  { x: '-12px', y: '26px' },
+  { x: '0px', y: '30px' },
+  { x: '12px', y: '26px' },
+  { x: '24px', y: '18px' },
+];
+
+const STAT_OFFSETS = [
+  { x: '-24px', y: '20px' },
+  { x: '0px', y: '28px' },
+  { x: '24px', y: '20px' },
 ];
 
 function AnimatedStat({ value, decimals, suffix }) {
@@ -127,7 +145,6 @@ function handleMagneticLeave(e) {
 
 export default function App() {
   const [lang, setLang] = useState(getInitialLang);
-  const [palette, setPalette] = useState('swisstopo');
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [botCat, setBotCat] = useState('all');
@@ -141,11 +158,6 @@ export default function App() {
   const copy = CONTENT[lang];
   const activeSocials = Object.entries(CONTACTS.socials).filter(([, url]) => Boolean(url));
   const filteredBots = botCat === 'all' ? copy.bots : copy.bots.filter((b) => b.cat === botCat);
-
-  // Sync palette attribute on root element
-  useEffect(() => {
-    document.documentElement.setAttribute('data-palette', palette);
-  }, [palette]);
 
   // Sync html lang and document title
   useEffect(() => {
@@ -199,28 +211,30 @@ export default function App() {
 
   // Editorial section reveal + progressive mosaic-board assembly
   useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll('[data-reveal], [data-mosaic]'));
+    const attrs = ['data-reveal', 'data-mosaic', 'data-board', 'data-slot-ready'];
+    const selector = attrs.map((a) => `[${a}]`).join(', ');
+    const nodes = Array.from(document.querySelectorAll(selector));
     if (!nodes.length) return undefined;
+    const revealNode = (el) => {
+      attrs.forEach((a) => {
+        if (el.hasAttribute(a)) el.setAttribute(a, 'visible');
+      });
+    };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || typeof IntersectionObserver === 'undefined') {
-      nodes.forEach((n) => {
-        if (n.hasAttribute('data-reveal')) n.setAttribute('data-reveal', 'visible');
-        if (n.hasAttribute('data-mosaic')) n.setAttribute('data-mosaic', 'visible');
-      });
+      nodes.forEach(revealNode);
       return undefined;
     }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target;
-            if (el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', 'visible');
-            if (el.hasAttribute('data-mosaic')) el.setAttribute('data-mosaic', 'visible');
-            io.unobserve(el);
+            revealNode(entry.target);
+            io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px -24px 0px' }
     );
     nodes.forEach((n) => io.observe(n));
     return () => io.disconnect();
@@ -271,7 +285,7 @@ export default function App() {
   };
 
   return (
-    <div className="carto-canvas min-h-screen text-[var(--ink)] pb-20">
+    <div className="carto-canvas min-h-screen text-[var(--ink)]">
       <TopoBackdrop />
       <div className="relative z-10">
       {/* CARTOGRAPHIC HEADER + SCALE TELEMETRY + SCROLL HAIRLINE */}
@@ -436,17 +450,26 @@ export default function App() {
       </header>
 
       {/* 1. HERO */}
-      <section id="top" className="px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
+      <section id="top" className="overflow-x-clip px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
         <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
-          <div className="hero-copy-enter min-w-0">
-            <p className="inline-flex items-center gap-2 font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--accent)]">
+          <div className="min-w-0">
+            <p
+              className="hero-mosaic-piece inline-flex items-center gap-2 font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--accent)]"
+              style={{ '--mx-off': '-20px', '--my-off': '-10px', '--m-delay': '40ms' }}
+            >
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <span>{copy.heroKicker}</span>
             </p>
-            <h1 className="mt-3 sm:mt-4 font-editorial text-[36px] sm:text-[58px] lg:text-[64px] font-normal leading-[1.04] tracking-[-0.03em] text-[var(--ink)]">
+            <h1
+              className="hero-mosaic-piece mt-3 sm:mt-4 font-editorial text-[36px] sm:text-[58px] lg:text-[64px] font-normal leading-[1.04] tracking-[-0.03em] text-[var(--ink)]"
+              style={{ '--mx-off': '-28px', '--my-off': '16px', '--m-delay': '130ms' }}
+            >
               {copy.hero}
             </h1>
-            <div className="mt-5 sm:mt-6 grid grid-cols-1 grid-rows-1 max-w-[520px]">
+            <div
+              className="hero-mosaic-piece mt-5 sm:mt-6 grid grid-cols-1 grid-rows-1 max-w-[520px]"
+              style={{ '--mx-off': '-18px', '--my-off': '24px', '--m-delay': '240ms' }}
+            >
               {copy.heroSlides.map((slide, idx) => {
                 const isActive = idx === heroIdx % copy.heroSlides.length;
                 return (
@@ -468,7 +491,10 @@ export default function App() {
                 );
               })}
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div
+              className="hero-mosaic-piece mt-8 flex flex-wrap items-center gap-5"
+              style={{ '--mx-off': '0px', '--my-off': '26px', '--m-delay': '340ms' }}
+            >
               <a
                 href="#work"
                 onPointerMove={handleMagneticMove}
@@ -504,8 +530,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. FEATURED WORK — MOSAIC BOARD ASSEMBLY + CASE MODAL (NO TELEGRAM REDIRECT) */}
-      <section id="work" className="map-crosshair px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
+      {/* 3. FEATURED WORK - MOSAIC BOARD ASSEMBLY + CASE MODAL (NO TELEGRAM REDIRECT) */}
+      <section id="work" className="map-crosshair overflow-x-clip px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px]">
           <div data-reveal="hidden" className="flex flex-wrap items-end justify-between gap-6 mb-12 pb-6 border-b border-[var(--border)]">
             <div>
@@ -522,78 +548,106 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+          <div data-board="hidden" className="mosaic-board grid grid-cols-1 md:grid-cols-2">
+            <span className="board-cross -top-[6px] -right-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -left-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -right-[4px]" aria-hidden="true">+</span>
             {copy.cases.map((c, idx) => {
               const offset = MOSAIC_OFFSETS[idx % MOSAIC_OFFSETS.length];
+              const delay = `${(idx % 2) * 140}ms`;
               return (
-                <button
+                <div
                   key={c.name}
-                  type="button"
-                  data-mosaic="hidden"
-                  style={{
-                    '--mx-off': offset.x,
-                    '--my-off': offset.y,
-                    '--m-delay': `${(idx % 2) * 110}ms`,
-                  }}
-                  onClick={() => setSelectedCase(c)}
-                  className="group block w-full text-left cursor-pointer"
+                  data-slot-ready="hidden"
+                  style={{ '--m-delay': delay }}
+                  className="mosaic-slot bg-[var(--surface)]/55 hover:bg-[var(--surface)]"
                 >
-                  <SpotlightMedia
-                    shot={c.shot}
-                    video={c.video}
-                    alt={c.name}
-                    fallback={{ tag: copy.fallback[0], title: copy.fallback[1], sub: copy.fallback[2] }}
-                  />
+                  <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
+                  <button
+                    type="button"
+                    data-mosaic="hidden"
+                    style={{
+                      '--mx-off': offset.x,
+                      '--my-off': offset.y,
+                      '--m-delay': delay,
+                    }}
+                    onClick={() => setSelectedCase(c)}
+                    className="group block w-full h-full p-5 sm:p-7 lg:p-8 text-left cursor-pointer"
+                  >
+                    <SpotlightMedia
+                      shot={c.shot}
+                      video={c.video}
+                      alt={c.name}
+                      fallback={{ tag: copy.fallback[0], title: copy.fallback[1], sub: copy.fallback[2] }}
+                    />
 
-                  <div className="mt-4">
-                    <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                      <span>{c.kind}</span>
-                      <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
-                      <span>{c.res}</span>
+                    <div className="mt-4">
+                      <div className="flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                        <span>{c.kind}</span>
+                        <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
+                        <span>{c.res}</span>
+                      </div>
+                      <div className="mt-1.5 font-editorial text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-[var(--ink)]">
+                        <span className="case-title">
+                          <span className="case-arrow text-[var(--accent)]" aria-hidden="true">→</span>
+                          <span className="case-title-text">{c.name}</span>
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)] max-w-[540px]">
+                        {[c.task, c.did].filter(Boolean).join(' ')}
+                      </p>
                     </div>
-                    <div className="mt-1.5 font-editorial text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-[var(--ink)]">
-                      <span className="case-title">
-                        <span className="case-arrow text-[var(--accent)]" aria-hidden="true">→</span>
-                        <span className="case-title-text">{c.name}</span>
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)] max-w-[540px]">
-                      {[c.task, c.did].filter(Boolean).join(' ')}
-                    </p>
-                  </div>
-                </button>
+                  </button>
+                </div>
               );
             })}
           </div>
 
-          {/* PONDEX + Utilities strip (mosaic stagger) */}
-          <div className="mt-16 pt-10 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div data-mosaic="hidden" style={{ '--mx-off': '-16px', '--my-off': '20px', '--m-delay': '0ms' }}>
-              <div className="inline-flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-                <span>{copy.pondexLabel}</span>
-              </div>
-              <div className="mt-2 font-editorial text-[24px] font-normal text-[var(--ink)]">PONDEX</div>
-              <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)]">{copy.pondex}</p>
-            </div>
-            {copy.tools.map((t, i) => (
+          {/* PONDEX + Utilities modular mosaic strip */}
+          <div data-board="hidden" className="mosaic-board mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <span className="board-cross -top-[6px] -right-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -left-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -right-[4px]" aria-hidden="true">+</span>
+            <div data-slot-ready="hidden" style={{ '--m-delay': '0ms' }} className="mosaic-slot bg-[var(--surface)]/55">
+              <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
               <div
-                key={t.name}
                 data-mosaic="hidden"
-                style={{ '--mx-off': '0px', '--my-off': '22px', '--m-delay': `${(i + 1) * 90}ms` }}
+                style={{ '--mx-off': STRIP_OFFSETS[0].x, '--my-off': STRIP_OFFSETS[0].y, '--m-delay': '0ms' }}
+                className="p-5 sm:p-6"
               >
-                <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                  {copy.utilityLabel}
+                <div className="inline-flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">
+                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <span>{copy.pondexLabel}</span>
                 </div>
-                <div className="mt-2 font-editorial text-[24px] font-normal text-[var(--ink)]">{t.name}</div>
-                <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)]">{t.text}</p>
+                <div className="mt-2 font-editorial text-[24px] font-normal text-[var(--ink)]">PONDEX</div>
+                <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)]">{copy.pondex}</p>
               </div>
-            ))}
+            </div>
+            {copy.tools.map((t, i) => {
+              const offset = STRIP_OFFSETS[(i + 1) % STRIP_OFFSETS.length];
+              const delay = `${(i + 1) * 95}ms`;
+              return (
+                <div key={t.name} data-slot-ready="hidden" style={{ '--m-delay': delay }} className="mosaic-slot bg-[var(--surface)]/55">
+                  <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
+                  <div
+                    data-mosaic="hidden"
+                    style={{ '--mx-off': offset.x, '--my-off': offset.y, '--m-delay': delay }}
+                    className="p-5 sm:p-6"
+                  >
+                    <div className="font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                      {copy.utilityLabel}
+                    </div>
+                    <div className="mt-2 font-editorial text-[24px] font-normal text-[var(--ink)]">{t.name}</div>
+                    <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)]">{t.text}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. 11 BOTS ARCHITECTURAL INDEX — INLINE EXPAND (NO TELEGRAM SPAM) */}
+      {/* 4. 11 BOTS ARCHITECTURAL INDEX - INLINE EXPAND (NO TELEGRAM SPAM) */}
       <section id="bots" data-reveal="hidden" className="map-crosshair px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px]">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
@@ -679,9 +733,9 @@ export default function App() {
       </div>
 
       {/* 5. ECONOMICS + PRICES + STEPS */}
-      <section id="prices" data-reveal="hidden" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+      <section id="prices" className="overflow-x-clip px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px]">
-          <div className="rounded-[22px] bg-[var(--dark-bg)] border border-[var(--dark-border)] text-[var(--dark-ink)] p-8 sm:p-14 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div data-reveal="hidden" className="rounded-[22px] bg-[var(--dark-bg)] border border-[var(--dark-border)] text-[var(--dark-ink)] p-8 sm:p-14 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <p className="inline-flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.12em] text-[var(--accent-on-dark)] mb-3">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)]" aria-hidden="true" />
@@ -716,66 +770,78 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)] mb-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-                <span>{copy.pricesEyebrow}</span>
-              </p>
-              <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.04] tracking-[-0.028em] text-[var(--ink)]">
-                {copy.pricesTitle}
-              </h2>
+          <div data-reveal="hidden">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+              <div>
+                <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)] mb-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <span>{copy.pricesEyebrow}</span>
+                </p>
+                <h2 className="font-editorial text-[34px] sm:text-[52px] font-normal leading-[1.04] tracking-[-0.028em] text-[var(--ink)]">
+                  {copy.pricesTitle}
+                </h2>
+              </div>
+              <p className="max-w-[390px] text-[15px] text-[var(--ink-soft)]">{copy.pricesSub}</p>
             </div>
-            <p className="max-w-[390px] text-[15px] text-[var(--ink-soft)]">{copy.pricesSub}</p>
+
+            <div className="border-t border-[var(--border)]">
+              {copy.prices.map((p) => (
+                <div
+                  key={p.title}
+                  className={`grid grid-cols-1 md:grid-cols-[1.2fr_1.3fr_auto_auto] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[var(--border)] px-3 sm:px-5 transition-colors ${
+                    p.featured
+                      ? 'bg-[var(--accent-soft)]'
+                      : 'hover:bg-[var(--row-hover)]'
+                  }`}
+                >
+                  <div className="font-editorial text-[22px] sm:text-[24px] font-normal text-[var(--ink)]">
+                    {p.title}
+                  </div>
+                  <div className="text-[15px] text-[var(--ink-soft)]">{p.desc}</div>
+                  <div className={`font-editorial text-[22px] sm:text-[26px] font-medium whitespace-nowrap ${p.featured ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>
+                    {p.price}
+                  </div>
+                  <div className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] whitespace-nowrap">
+                    {p.term}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="border-t border-[var(--border)]">
-            {copy.prices.map((p) => (
-              <div
-                key={p.title}
-                className={`grid grid-cols-1 md:grid-cols-[1.2fr_1.3fr_auto_auto] gap-2.5 md:gap-8 items-baseline py-5 border-b border-[var(--border)] px-3 sm:px-5 transition-colors ${
-                  p.featured
-                    ? 'bg-[var(--accent-soft)]'
-                    : 'hover:bg-[var(--row-hover)]'
-                }`}
-              >
-                <div className="font-editorial text-[22px] sm:text-[24px] font-normal text-[var(--ink)]">
-                  {p.title}
+          {/* 5 Steps (modular mosaic board assembly) */}
+          <div data-board="hidden" className="mosaic-board mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+            <span className="board-cross -top-[6px] -right-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -left-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -right-[4px]" aria-hidden="true">+</span>
+            {copy.steps.map((s, i) => {
+              const offset = STEP_OFFSETS[i % STEP_OFFSETS.length];
+              const delay = `${i * 85}ms`;
+              return (
+                <div key={s.short} data-slot-ready="hidden" style={{ '--m-delay': delay }} className="mosaic-slot bg-[var(--surface)]/55">
+                  <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
+                  <div
+                    data-mosaic="hidden"
+                    style={{ '--mx-off': offset.x, '--my-off': offset.y, '--m-delay': delay }}
+                    className="p-5 sm:p-6"
+                  >
+                    <div className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                    <div className="mt-3 font-editorial text-[21px] font-normal text-[var(--ink)]">
+                      {s.short}
+                    </div>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-soft)]">{s.full}</p>
+                  </div>
                 </div>
-                <div className="text-[15px] text-[var(--ink-soft)]">{p.desc}</div>
-                <div className={`font-editorial text-[22px] sm:text-[26px] font-medium whitespace-nowrap ${p.featured ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>
-                  {p.price}
-                </div>
-                <div className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)] whitespace-nowrap">
-                  {p.term}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* 5 Steps (mosaic assembly) */}
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pt-10 border-t border-[var(--border)]">
-            {copy.steps.map((s, i) => (
-              <div
-                key={s.short}
-                data-mosaic="hidden"
-                style={{ '--mx-off': '0px', '--my-off': '22px', '--m-delay': `${i * 75}ms` }}
-              >
-                <div className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                <div className="mt-3 font-editorial text-[21px] font-normal text-[var(--ink)]">
-                  {s.short}
-                </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-soft)]">{s.full}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 6. ABOUT & TRUST */}
-      <section id="about" data-reveal="hidden" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+      <section id="about" className="overflow-x-clip px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px] border-t border-[var(--border)] pt-14 grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
+          <div data-reveal="hidden">
             <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)] mb-3">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <span>{copy.aboutEyebrow}</span>
@@ -787,15 +853,29 @@ export default function App() {
             <p className="mt-4 text-[13px] text-[var(--ink-muted)]">{copy.aboutDisclaimer}</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 self-end">
-            {copy.stats.map((st) => (
-              <div key={st.label} className="border-t border-[var(--border)] pt-5">
-                <div className="font-editorial text-[44px] sm:text-[52px] font-normal leading-none tracking-[-0.03em] text-[var(--ink)]">
-                  <AnimatedStat value={st.value} decimals={st.decimals} suffix={st.suffix} />
+          <div data-board="hidden" className="mosaic-board grid grid-cols-1 sm:grid-cols-3 self-end">
+            <span className="board-cross -top-[6px] -right-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -left-[4px]" aria-hidden="true">+</span>
+            <span className="board-cross -bottom-[6px] -right-[4px]" aria-hidden="true">+</span>
+            {copy.stats.map((st, i) => {
+              const offset = STAT_OFFSETS[i % STAT_OFFSETS.length];
+              const delay = `${i * 110}ms`;
+              return (
+                <div key={st.label} data-slot-ready="hidden" style={{ '--m-delay': delay }} className="mosaic-slot bg-[var(--surface)]/60">
+                  <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
+                  <div
+                    data-mosaic="hidden"
+                    style={{ '--mx-off': offset.x, '--my-off': offset.y, '--m-delay': delay }}
+                    className="p-5 sm:p-6"
+                  >
+                    <div className="font-editorial text-[44px] sm:text-[52px] font-normal leading-none tracking-[-0.03em] text-[var(--ink)]">
+                      <AnimatedStat value={st.value} decimals={st.decimals} suffix={st.suffix} />
+                    </div>
+                    <div className="mt-3 text-[13px] font-medium text-[var(--ink-soft)]">{st.label}</div>
+                  </div>
                 </div>
-                <div className="mt-3 text-[13px] font-medium text-[var(--ink-soft)]">{st.label}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -965,40 +1045,6 @@ export default function App() {
         </div>
       )}
 
-      {/* TEMPORARY LIVE PALETTE PICKER BAR (FOR OWNER SELECTION) */}
-      <div
-        role="region"
-        aria-label="Color palette preview"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto rounded-full border border-[var(--border)] bg-[var(--callout-bg)] backdrop-blur-lg px-3 py-2 shadow-[0_14px_40px_rgba(var(--shadow-color),0.22)]"
-      >
-        <div className="flex items-center gap-1.5 whitespace-nowrap">
-          <span className="hidden sm:inline font-telemetry text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)] pl-2 pr-1">
-            {lang === 'en' ? 'Map style:' : 'Карта:'}
-          </span>
-          {PALETTES.map((p) => {
-            const active = palette === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPalette(p.id)}
-                aria-pressed={active}
-                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[var(--btn-bg)] text-[var(--btn-ink)]'
-                    : 'text-[var(--ink-soft)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <span
-                  className="inline-flex h-3.5 w-3.5 rounded-full border border-black/20 shrink-0 items-center justify-center overflow-hidden"
-                  style={{ background: `linear-gradient(135deg, ${p.bgSwatch} 50%, ${p.swatch} 50%)` }}
-                />
-                <span>{p.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
       </div>
     </div>
   );
