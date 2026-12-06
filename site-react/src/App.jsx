@@ -79,7 +79,7 @@ function handleMagneticLeave(e) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState(getInitialLang);
+  const [lang] = useState(getInitialLang);
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [botCat, setBotCat] = useState('all');
@@ -250,29 +250,6 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* Compact RU / EN switcher */}
-            <div
-              className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] p-0.5 font-telemetry text-[11px] font-medium uppercase"
-              role="group"
-              aria-label="Language"
-            >
-              {['ru', 'en'].map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLang(code)}
-                  aria-pressed={lang === code}
-                  className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
-                    lang === code
-                      ? 'bg-[var(--btn-bg)] text-[var(--btn-ink)]'
-                      : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-
             {/* Single Contact Dropdown */}
             <div className="relative" ref={contactRef}>
               <button
