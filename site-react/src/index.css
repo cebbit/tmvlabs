@@ -19,147 +19,149 @@
 }
 
 /* ==========================================================================
-   5 Curated Studio Palettes (Zero AI Beige / Zero Yellow Cast)
+   4 Authentic Cartographic Design Worlds
+   (Zero AI Beige / Zero Generic Flat SaaS)
    ========================================================================== */
+
+/* 1. SWISS TOPO — Crisp alpine survey atlas, cool paper + route red + water teal */
 :root,
-[data-palette="cobalt"] {
-  --bg: #ffffff;
-  --surface: #f5f7fa;
-  --surface-2: #eaedf3;
-  --ink: #0b1120;
-  --ink-soft: #3f4a5c;
-  --ink-muted: #687387;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #e8effe;
-  --accent-on-dark: #60a5fa;
-  --accent-rgb: 29, 78, 216;
-  --dark-bg: #0b1120;
+[data-palette="swisstopo"] {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --surface-2: #e5ece8;
+  --ink: #101917;
+  --ink-soft: #3c4b47;
+  --ink-muted: #62736e;
+  --accent: #c83e2b;
+  --accent-hover: #a62f1f;
+  --accent-2: #17596e;
+  --accent-soft: #faeae7;
+  --accent-on-dark: #f47c6a;
+  --accent-rgb: 200, 62, 43;
+  --dark-bg: #101c1a;
   --dark-surface: rgba(255, 255, 255, 0.06);
-  --dark-ink: #f8fafc;
-  --dark-border: rgba(248, 250, 252, 0.14);
-  --btn-bg: #0b1120;
+  --dark-ink: #f2f5f3;
+  --dark-border: rgba(242, 245, 243, 0.14);
+  --btn-bg: #101917;
   --btn-ink: #ffffff;
-  --btn-hover-bg: #1d4ed8;
+  --btn-hover-bg: #c83e2b;
   --btn-hover-ink: #ffffff;
-  --border: rgba(11, 17, 32, 0.11);
-  --border-subtle: rgba(11, 17, 32, 0.07);
-  --header-bg: rgba(255, 255, 255, 0.9);
-  --callout-bg: rgba(255, 255, 255, 0.94);
-  --row-hover: #f5f7fa;
-  --shadow-color: 11, 17, 32;
+  --border: rgba(16, 25, 23, 0.13);
+  --border-subtle: rgba(16, 25, 23, 0.07);
+  --header-bg: rgba(242, 245, 243, 0.9);
+  --callout-bg: rgba(255, 255, 255, 0.95);
+  --row-hover: #ffffff;
+  --shadow-color: 16, 25, 23;
+  --topo-stroke: rgba(23, 89, 110, 0.11);
+  --grid-stroke: rgba(16, 25, 23, 0.055);
+  --telemetry-bg: #101c1a;
+  --telemetry-ink: #e5ece8;
+  --telemetry-muted: #8fa39d;
 }
 
-[data-palette="obsidian"] {
-  --bg: #090b0f;
-  --surface: #12161d;
-  --surface-2: #1a202b;
-  --ink: #f3f5f8;
-  --ink-soft: #a8b2c1;
-  --ink-muted: #768296;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-on-dark: #34d399;
-  --accent-rgb: 16, 185, 129;
-  --dark-bg: #12161d;
-  --dark-surface: rgba(255, 255, 255, 0.04);
-  --dark-ink: #f3f5f8;
-  --dark-border: rgba(243, 245, 248, 0.12);
-  --btn-bg: #f3f5f8;
-  --btn-ink: #090b0f;
-  --btn-hover-bg: #10b981;
-  --btn-hover-ink: #04130d;
-  --border: rgba(243, 245, 248, 0.12);
-  --border-subtle: rgba(243, 245, 248, 0.07);
-  --header-bg: rgba(9, 11, 15, 0.88);
-  --callout-bg: rgba(18, 22, 29, 0.92);
-  --row-hover: #141922;
+/* 2. NAUTICAL NIGHT — Deep marine navigation chart + beacon orange + sonar cyan */
+[data-palette="nautical"] {
+  --bg: #081523;
+  --surface: #0e2034;
+  --surface-2: #152d47;
+  --ink: #ecf5fc;
+  --ink-soft: #a1b8cd;
+  --ink-muted: #6c88a3;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(249, 115, 22, 0.15);
+  --accent-on-dark: #fb923c;
+  --accent-rgb: 249, 115, 22;
+  --dark-bg: #050d17;
+  --dark-surface: rgba(56, 189, 248, 0.06);
+  --dark-ink: #ecf5fc;
+  --dark-border: rgba(56, 189, 248, 0.18);
+  --btn-bg: #ecf5fc;
+  --btn-ink: #081523;
+  --btn-hover-bg: #f97316;
+  --btn-hover-ink: #081523;
+  --border: rgba(125, 211, 252, 0.14);
+  --border-subtle: rgba(125, 211, 252, 0.08);
+  --header-bg: rgba(8, 21, 35, 0.88);
+  --callout-bg: rgba(14, 32, 52, 0.94);
+  --row-hover: #11263d;
   --shadow-color: 0, 0, 0;
+  --topo-stroke: rgba(56, 189, 248, 0.11);
+  --grid-stroke: rgba(125, 211, 252, 0.055);
+  --telemetry-bg: #050d17;
+  --telemetry-ink: #ecf5fc;
+  --telemetry-muted: #6c88a3;
 }
 
-[data-palette="pine"] {
-  --bg: #ffffff;
-  --surface: #f5f7f6;
-  --surface-2: #e9eeec;
-  --ink: #0b110f;
-  --ink-soft: #424d49;
-  --ink-muted: #6c7874;
-  --accent: #0f6245;
-  --accent-hover: #0a4b34;
-  --accent-soft: #e3f2ec;
-  --accent-on-dark: #5ee0ae;
-  --accent-rgb: 15, 98, 69;
-  --dark-bg: #0b110f;
-  --dark-surface: rgba(255, 255, 255, 0.06);
-  --dark-ink: #f5f7f6;
-  --dark-border: rgba(245, 247, 246, 0.14);
-  --btn-bg: #0b110f;
-  --btn-ink: #ffffff;
-  --btn-hover-bg: #0f6245;
-  --btn-hover-ink: #ffffff;
-  --border: rgba(11, 17, 15, 0.11);
-  --border-subtle: rgba(11, 17, 15, 0.07);
-  --header-bg: rgba(255, 255, 255, 0.9);
-  --callout-bg: rgba(255, 255, 255, 0.94);
-  --row-hover: #f5f7f6;
-  --shadow-color: 11, 17, 15;
+/* 3. TACTICAL TOPO — Dark satellite elevation map + radar teal + warm amber */
+[data-palette="tactical"] {
+  --bg: #0b0f12;
+  --surface: #13191e;
+  --surface-2: #1c242b;
+  --ink: #f0f5f4;
+  --ink-soft: #9eadaa;
+  --ink-muted: #6c7b78;
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+  --accent-2: #f59e0b;
+  --accent-soft: rgba(20, 184, 166, 0.15);
+  --accent-on-dark: #2dd4bf;
+  --accent-rgb: 20, 184, 166;
+  --dark-bg: #070a0c;
+  --dark-surface: rgba(45, 212, 191, 0.05);
+  --dark-ink: #f0f5f4;
+  --dark-border: rgba(45, 212, 191, 0.16);
+  --btn-bg: #f0f5f4;
+  --btn-ink: #0b0f12;
+  --btn-hover-bg: #14b8a6;
+  --btn-hover-ink: #041412;
+  --border: rgba(240, 245, 244, 0.12);
+  --border-subtle: rgba(240, 245, 244, 0.06);
+  --header-bg: rgba(11, 15, 18, 0.88);
+  --callout-bg: rgba(19, 25, 30, 0.94);
+  --row-hover: #161d23;
+  --shadow-color: 0, 0, 0;
+  --topo-stroke: rgba(45, 212, 191, 0.1);
+  --grid-stroke: rgba(240, 245, 244, 0.045);
+  --telemetry-bg: #070a0c;
+  --telemetry-ink: #f0f5f4;
+  --telemetry-muted: #6c7b78;
 }
 
-[data-palette="vermilion"] {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #e8ebf0;
-  --ink: #111318;
-  --ink-soft: #464c57;
-  --ink-muted: #707785;
-  --accent: #d9381e;
-  --accent-hover: #b82c15;
-  --accent-soft: #fdece8;
-  --accent-on-dark: #ff7b61;
-  --accent-rgb: 217, 56, 30;
-  --dark-bg: #111318;
+/* 4. ARCHITECT BLUEPRINT — Deep cyanotype drafting map + drafting gold + ice cyan */
+[data-palette="blueprint"] {
+  --bg: #0d2444;
+  --surface: #13315a;
+  --surface-2: #1b4173;
+  --ink: #f3f8fd;
+  --ink-soft: #b6d0ea;
+  --ink-muted: #7fa4ca;
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --accent-2: #7dd3fc;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-on-dark: #fbbf24;
+  --accent-rgb: 245, 158, 11;
+  --dark-bg: #081830;
   --dark-surface: rgba(255, 255, 255, 0.06);
-  --dark-ink: #f6f7f9;
-  --dark-border: rgba(246, 247, 249, 0.14);
-  --btn-bg: #111318;
-  --btn-ink: #ffffff;
-  --btn-hover-bg: #d9381e;
-  --btn-hover-ink: #ffffff;
-  --border: rgba(17, 19, 24, 0.11);
-  --border-subtle: rgba(17, 19, 24, 0.07);
-  --header-bg: rgba(246, 247, 249, 0.9);
-  --callout-bg: rgba(255, 255, 255, 0.94);
-  --row-hover: #ffffff;
-  --shadow-color: 17, 19, 24;
-}
-
-[data-palette="petrol"] {
-  --bg: #f5f8fa;
-  --surface: #ffffff;
-  --surface-2: #e6edf2;
-  --ink: #0b1622;
-  --ink-soft: #3f4e5e;
-  --ink-muted: #69798a;
-  --accent: #0e7490;
-  --accent-hover: #0a586e;
-  --accent-soft: #e0f4f8;
-  --accent-on-dark: #38d6f0;
-  --accent-rgb: 14, 116, 144;
-  --dark-bg: #0b1622;
-  --dark-surface: rgba(255, 255, 255, 0.06);
-  --dark-ink: #f5f8fa;
-  --dark-border: rgba(245, 248, 250, 0.14);
-  --btn-bg: #0b1622;
-  --btn-ink: #ffffff;
-  --btn-hover-bg: #0e7490;
-  --btn-hover-ink: #ffffff;
-  --border: rgba(11, 22, 34, 0.11);
-  --border-subtle: rgba(11, 22, 34, 0.07);
-  --header-bg: rgba(245, 248, 250, 0.9);
-  --callout-bg: rgba(255, 255, 255, 0.94);
-  --row-hover: #ffffff;
-  --shadow-color: 11, 22, 34;
+  --dark-ink: #f3f8fd;
+  --dark-border: rgba(186, 224, 255, 0.2);
+  --btn-bg: #f3f8fd;
+  --btn-ink: #0d2444;
+  --btn-hover-bg: #f59e0b;
+  --btn-hover-ink: #0d2444;
+  --border: rgba(186, 224, 255, 0.18);
+  --border-subtle: rgba(186, 224, 255, 0.09);
+  --header-bg: rgba(13, 36, 68, 0.9);
+  --callout-bg: rgba(19, 49, 90, 0.95);
+  --row-hover: #163966;
+  --shadow-color: 4, 12, 26;
+  --topo-stroke: rgba(186, 224, 255, 0.13);
+  --grid-stroke: rgba(186, 224, 255, 0.085);
+  --telemetry-bg: #081830;
+  --telemetry-ink: #f3f8fd;
+  --telemetry-muted: #7fa4ca;
 }
 
 @layer base {
@@ -187,13 +189,76 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   Cartographic Canvas Texture: Topographic Isolines + Coordinate Grid
+   ========================================================================== */
+.carto-canvas {
+  position: relative;
+  background-color: var(--bg);
+}
+
+.carto-topo-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.carto-topo-svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--topo-stroke);
+  fill: none;
+}
+
+/* Authentic miniature cartographic scale bar (inspired by Swisstopo / Felt) */
+.map-scale-bar {
+  display: inline-block;
+  width: 54px;
+  height: 6px;
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  background: linear-gradient(
+    90deg,
+    transparent 24%,
+    currentColor 24% 26%,
+    transparent 26% 49%,
+    currentColor 49% 51%,
+    transparent 51% 74%,
+    currentColor 74% 76%,
+    transparent 76%
+  );
+  opacity: 0.72;
+}
+
+/* Section coordinate crosshairs */
+.map-crosshair {
+  position: relative;
+}
+.map-crosshair::before,
+.map-crosshair::after {
+  content: '+';
+  position: absolute;
+  top: -10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-muted);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.map-crosshair::before { left: 16px; }
+.map-crosshair::after { right: 16px; }
+
 /* Header scroll progress hairline */
 .scroll-progress-track {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 1.5px;
+  height: 2px;
   pointer-events: none;
   overflow: hidden;
 }
@@ -229,7 +294,7 @@
   font-weight: 500;
   padding: 0 0.08em 0.06em;
   background-image:
-    linear-gradient(120deg, rgba(var(--accent-rgb), 0.13) 0%, rgba(var(--accent-rgb), 0.13) 100%),
+    linear-gradient(120deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(var(--accent-rgb), 0.16) 100%),
     linear-gradient(90deg, var(--accent) 0%, var(--accent) 100%);
   background-repeat: no-repeat;
   background-position: 0 88%, 0 100%;
@@ -240,7 +305,7 @@
   background-size: 100% 34%, 100% 1.5px;
 }
 
-/* PONDEX Hero entrance + monochrome-to-color wave */
+/* Hero entrance + monochrome-to-color wave */
 .hero-copy-enter {
   animation: heroCopyEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -393,7 +458,7 @@
   }
 }
 
-/* Cursor color spotlight + Leica optical viewfinder ticks & lens ring */
+/* Cursor color spotlight + optical viewfinder ticks & lens ring */
 .spotlight-frame {
   position: relative;
   overflow: hidden;
@@ -442,10 +507,10 @@
   width: 118px;
   height: 118px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow:
     inset 0 0 18px rgba(255, 255, 255, 0.1),
-    0 0 0 1px rgba(12, 14, 16, 0.12);
+    0 0 0 1px rgba(12, 14, 16, 0.14);
   transform: translate(-50%, -50%) scale(0.76);
   opacity: 0;
   pointer-events: none;
@@ -461,7 +526,7 @@
   position: absolute;
   width: 11px;
   height: 11px;
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.82);
   pointer-events: none;
   z-index: 5;
   opacity: 0;
@@ -488,7 +553,7 @@
   }
 }
 
-/* Quiet editorial link arrow (GPU transform only — zero layout thrash) */
+/* Quiet editorial link arrow (GPU transform only) */
 .case-title {
   display: inline-flex;
   align-items: center;
@@ -562,7 +627,7 @@
   transform: translateY(0);
 }
 
-/* Mosaic board progressive assembly on scroll */
+/* Editorial scroll reveal + Mosaic board assembly */
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
@@ -575,7 +640,6 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Mosaic tiles snap into a single board from directional offsets */
 [data-mosaic] {
   opacity: 0;
   transform: translate3d(var(--mx-off, 0px), var(--my-off, 26px), 0) scale(0.965);
@@ -588,7 +652,6 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Modal / sheet subtle entrance */
 @keyframes modalIn {
   0% {
     opacity: 0;

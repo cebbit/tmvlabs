@@ -12,12 +12,45 @@ const BOT_IDS = ['all', 'sales', 'ops', 'content'];
 const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
 
 const PALETTES = [
-  { id: 'cobalt', label: 'Swiss Cobalt', swatch: '#1d4ed8', bgSwatch: '#ffffff' },
-  { id: 'obsidian', label: 'Obsidian Dark', swatch: '#10b981', bgSwatch: '#090b0f' },
-  { id: 'pine', label: 'Pure Pine', swatch: '#0f6245', bgSwatch: '#ffffff' },
-  { id: 'vermilion', label: 'Signal Red', swatch: '#d9381e', bgSwatch: '#f6f7f9' },
-  { id: 'petrol', label: 'Arctic Petrol', swatch: '#0e7490', bgSwatch: '#f5f8fa' },
+  { id: 'swisstopo', label: 'Swiss Topo', swatch: '#c83e2b', bgSwatch: '#f2f5f3' },
+  { id: 'nautical', label: 'Nautical Night', swatch: '#f97316', bgSwatch: '#081523' },
+  { id: 'tactical', label: 'Tactical Topo', swatch: '#14b8a6', bgSwatch: '#0b0f12' },
+  { id: 'blueprint', label: 'Blueprint', swatch: '#f59e0b', bgSwatch: '#0d2444' },
 ];
+
+function TopoBackdrop() {
+  return (
+    <div className="carto-topo-layer" aria-hidden="true">
+      <svg className="carto-topo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g strokeWidth="1">
+          <path d="M-80 170 C 160 110, 310 250, 560 190 C 810 130, 990 40, 1240 120 C 1360 160, 1440 130, 1520 90" />
+          <path d="M-60 225 C 180 165, 340 315, 600 245 C 860 175, 1020 95, 1280 175 C 1390 210, 1455 185, 1520 145" />
+          <path d="M-40 285 C 210 225, 380 380, 650 305 C 910 230, 1060 160, 1320 235 C 1410 262, 1465 245, 1520 210" />
+          <path d="M860 -60 C 940 80, 1140 140, 1260 280 C 1360 395, 1310 560, 1490 650" />
+          <path d="M930 -60 C 1010 70, 1190 120, 1305 245 C 1400 348, 1365 495, 1510 570" />
+          <path d="M-90 610 C 110 560, 260 660, 440 740 C 620 820, 810 760, 1030 690 C 1220 630, 1350 720, 1520 790" />
+          <path d="M-90 675 C 120 625, 290 725, 470 800 C 650 875, 845 815, 1070 745 C 1255 688, 1375 785, 1520 855" />
+          <path d="M-90 740 C 140 695, 320 790, 505 860 C 690 930, 880 870, 1110 805 C 1290 755, 1400 845, 1520 910" />
+          <ellipse cx="1185" cy="420" rx="220" ry="118" transform="rotate(-14 1185 420)" />
+          <ellipse cx="1185" cy="420" rx="155" ry="78" transform="rotate(-14 1185 420)" />
+          <ellipse cx="1185" cy="420" rx="92" ry="44" transform="rotate(-14 1185 420)" />
+          <ellipse cx="210" cy="470" rx="185" ry="96" transform="rotate(18 210 470)" />
+          <ellipse cx="210" cy="470" rx="115" ry="56" transform="rotate(18 210 470)" />
+        </g>
+        <g strokeWidth="1" opacity="0.65">
+          {[180, 540, 900, 1260].map((cx) =>
+            [180, 460, 740].map((cy) => (
+              <g key={`${cx}-${cy}`}>
+                <line x1={cx - 5} y1={cy} x2={cx + 5} y2={cy} />
+                <line x1={cx} y1={cy - 5} x2={cx} y2={cy + 5} />
+              </g>
+            ))
+          )}
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 const MOSAIC_OFFSETS = [
   { x: '-26px', y: '22px' },
@@ -94,7 +127,7 @@ function handleMagneticLeave(e) {
 
 export default function App() {
   const [lang, setLang] = useState(getInitialLang);
-  const [palette, setPalette] = useState('cobalt');
+  const [palette, setPalette] = useState('swisstopo');
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [botCat, setBotCat] = useState('all');
@@ -238,23 +271,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-20">
-      {/* EDITORIAL HEADER + TELEMETRY + SCROLL HAIRLINE */}
+    <div className="carto-canvas min-h-screen text-[var(--ink)] pb-20">
+      <TopoBackdrop />
+      <div className="relative z-10">
+      {/* CARTOGRAPHIC HEADER + SCALE TELEMETRY + SCROLL HAIRLINE */}
       <header className="sticky top-0 z-40 bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border)]">
-        <div className="hidden md:block border-b border-[var(--border-subtle)]">
-          <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10 h-8 flex items-center justify-between font-telemetry text-[11px] tracking-[0.05em] text-[var(--ink-muted)]">
+        <div className="hidden md:block bg-[var(--telemetry-bg)] text-[var(--telemetry-ink)] border-b border-[var(--border)]">
+          <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-10 h-8 flex items-center justify-between font-telemetry text-[10.5px] tracking-[0.06em]">
             <div className="flex items-center gap-6">
               {copy.telemetry.map(([k, v]) => (
                 <span key={k}>
-                  <span>{k}</span>
-                  <strong className="ml-1.5 font-medium text-[var(--ink)]">{v}</strong>
+                  <span className="text-[var(--telemetry-muted)]">{k}</span>
+                  <strong className="ml-1.5 font-normal text-[var(--telemetry-ink)]">{v}</strong>
                 </span>
               ))}
             </div>
-            <span className="inline-flex items-center gap-2">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-              <span>{copy.telemetryRight}</span>
-            </span>
+            <div className="flex items-center gap-5">
+              <span className="inline-flex items-center gap-2 text-[var(--telemetry-muted)]">
+                <span className="map-scale-bar" aria-hidden="true" />
+                <span>1:1 LIVE</span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)]" aria-hidden="true" />
+                <span>{copy.telemetryRight}</span>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -447,7 +488,7 @@ export default function App() {
       </section>
 
       {/* 2. EDITORIAL STATEMENT */}
-      <section data-reveal="hidden" className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)]">
+      <section data-reveal="hidden" className="map-crosshair px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)]">
         <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[1.18fr_0.82fr] gap-10 lg:gap-16 items-end">
           <h2 className="font-editorial text-[34px] sm:text-[50px] lg:text-[58px] font-normal leading-[1.06] tracking-[-0.028em] text-[var(--ink)]">
             {copy.statementTitle}
@@ -464,7 +505,7 @@ export default function App() {
       </section>
 
       {/* 3. FEATURED WORK — MOSAIC BOARD ASSEMBLY + CASE MODAL (NO TELEGRAM REDIRECT) */}
-      <section id="work" className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
+      <section id="work" className="map-crosshair px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px]">
           <div data-reveal="hidden" className="flex flex-wrap items-end justify-between gap-6 mb-12 pb-6 border-b border-[var(--border)]">
             <div>
@@ -553,7 +594,7 @@ export default function App() {
       </section>
 
       {/* 4. 11 BOTS ARCHITECTURAL INDEX — INLINE EXPAND (NO TELEGRAM SPAM) */}
-      <section id="bots" data-reveal="hidden" className="px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
+      <section id="bots" data-reveal="hidden" className="map-crosshair px-5 sm:px-10 py-16 sm:py-24 border-t border-[var(--border)] scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px]">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
             <div>
@@ -932,7 +973,7 @@ export default function App() {
       >
         <div className="flex items-center gap-1.5 whitespace-nowrap">
           <span className="hidden sm:inline font-telemetry text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)] pl-2 pr-1">
-            {lang === 'en' ? 'Palette:' : 'Цвет:'}
+            {lang === 'en' ? 'Map style:' : 'Карта:'}
           </span>
           {PALETTES.map((p) => {
             const active = palette === p.id;
@@ -957,6 +998,7 @@ export default function App() {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
