@@ -23,6 +23,7 @@ const RU_ONLY_VIDEOS = new Set([
   'ru-tmv-hub.mp4',
   'ru-valyx.mp4',
   'ru-ai-bot.mp4',
+  'ru-progadget-bot.mp4',
   'aksinya.mp4',
   'proservice.mp4',
 ]);
@@ -2140,7 +2141,7 @@ function copyFilteredAssets(srcDir, dstDir) {
     if (entry.isDirectory()) {
       copyFilteredAssets(srcPath, dstPath);
     } else {
-      if (srcDir.endsWith(path.join('assets', 'videos')) && RU_ONLY_VIDEOS.has(entry.name)) {
+      if (srcDir.endsWith(path.join('assets', 'videos')) && (RU_ONLY_VIDEOS.has(entry.name) || entry.name.startsWith('ru-'))) {
         continue;
       }
       fs.copyFileSync(srcPath, dstPath);
