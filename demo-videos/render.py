@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 FPS = 30
-SLUGS = ('01-tmv-hub', '02-valyx', '03-ai-bot')
+SLUGS = ('01-tmv-hub', '02-valyx', '03-ai-bot', 'ru-01-tmv-hub', 'ru-02-valyx', 'ru-03-ai-bot')
 CHECKPOINTS = (2.0, 10.2, 15.8)
 
 
@@ -57,7 +57,8 @@ def render(slug, browser, click_wav, alert_wav):
     output = ROOT / 'out' / f'{slug}.mp4'
     output.parent.mkdir(exist_ok=True)
     (ROOT / 'frames').mkdir(exist_ok=True)
-    checkpoints = [round(t*FPS) for t in (*CHECKPOINTS, meta['duration']-1)]
+    cp_times = meta.get('checkpoints') or CHECKPOINTS
+    checkpoints = [round(t*FPS) for t in (*cp_times, meta['duration']-1)]
     raw_video = ROOT / 'out' / f'{slug}.silent.mp4'
     cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-framerate',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(raw_video)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)

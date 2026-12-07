@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Блог TMV Labs</title>
+    <link>https://tmvlabs.ru/blog/</link>
+    <description>Практические статьи об ИИ-ботах для Авито 24/7, синхронизации прайсов и своих CRM для сервисного центра на реальном опыте ПроГаджет.</description>
+    <language>ru-ru</language>
+    <atom:link href="https://tmvlabs.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки</title>
+      <link>https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.</description>
+      <category>ИИ-боты</category>
+    </item>
+    <item>
+      <title>CRM для сервисного центра: таблица, готовая SaaS или своя система под процесс</title>
+      <link>https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Тетрадь и таблицы работают только на старте, пока заказов немного. Как только появляются запчасти, несколько мастеров и звонки «готов ли мой телефон», сервису нужна CRM с единым окном приёмки, склада, кассы и статусов: либо типовая SaaS, либо своя система под реальный процесс без помесячной подписки за каждого сотрудника.</description>
+      <category>CRM и учёт</category>
+    </item>
+  </channel>
+</rss>

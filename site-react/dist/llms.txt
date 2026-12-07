@@ -1,0 +1,27 @@
+# TMV Labs
+
+> Продуктовая студия Максима Тищенко (основатель магазина и сервиса ПроГаджет, 21 год в технике). Сайты, ИИ-боты 24/7, автопрайсы и свои CRM для бизнеса.
+
+## Основные страницы
+- [Главная RU](https://tmvlabs.ru/): кейсы, 11 форматов ИИ-ботов, демо-аудит за 30 секунд, цены и форма заявки.
+- [Блог RU](https://tmvlabs.ru/blog/): практические разборы систем из живого бизнеса.
+- [Международная версия EN](https://labs.tmvshot.app/): англоязычный сайт TMV Labs.
+- [Демо-бот в Telegram](https://t.me/tmvlabs_demo_bot?start=ru): интерактивный подбор автоматизации за 30 секунд.
+
+## Рабочие системы в бою
+- TMV Hub: своя CRM для сервисного центра (приёмка, статусы ремонта, склад запчастей, касса и прибыль, проверка статуса по номеру заказа).
+- ИИ-бот для Авито 24/7 и Автопрайс ПроГаджет: обновление витрины 3 раза в день и ответы клиентам ночью за секунды со сверкой цен и заявкой в Telegram.
+- Valyx: аналитика чистой прибыли для продавцов Wildberries.
+- Content Hub: согласование роликов в Telegram и автопубликация в 5 площадок.
+
+## Статьи блога (RU)
+- [ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки](https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/): ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.
+- [CRM для сервисного центра: таблица, готовая SaaS или своя система под процесс](https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/): Тетрадь и таблицы работают только на старте, пока заказов немного. Как только появляются запчасти, несколько мастеров и звонки «готов ли мой телефон», сервису нужна CRM с единым окном приёмки, склада, кассы и статусов: либо типовая SaaS, либо своя система под реальный процесс без помесячной подписки за каждого сотрудника.
+
+## English Articles
+- [24/7 AI Sales Agent for Classifieds & Marketplaces: Instant Replies Without Price Errors](https://labs.tmvshot.app/blog/ai-sales-agent-classifieds-24-7/): A 24/7 AI sales agent answers marketplace buyers in seconds around the clock, checks live availability and pricing directly against your synced catalog, and forwards structured lead cards to Telegram while escalating edge cases to a human.
+- [Custom CRM for a Repair Shop: Spreadsheets vs Off-the-Shelf SaaS vs Tailored Ops System](https://labs.tmvshot.app/blog/custom-crm-repair-shop/): Spreadsheets work while one technician handles every ticket. Once spare parts, multiple staff, and constant 'is my device ready?' calls pile up, a repair shop needs one workspace for intake, repair stages, parts inventory, cashflow, and self-serve status checks, without paying endless per-seat SaaS fees.
+
+## Контакты
+- Telegram: https://t.me/cebbit (@cebbit)
+- Email: cebbittmv@gmail.com

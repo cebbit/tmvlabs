@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-12-07",
+  "ru": [
+    {
+      "slug": "ai-bot-dlya-avito-24-7",
+      "altSlug": "ai-sales-agent-classifieds-24-7",
+      "title": "ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки",
+      "tldr": "ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.",
+      "description": "Как устроен ИИ-бот для Авито на практике магазина ПроГаджет: ответы за секунды ночью, сверка цен с прайсом, защита от галлюцинаций и передача заявок в Telegram.",
+      "category": "ИИ-боты",
+      "tags": [
+        "Авито",
+        "ИИ-бот",
+        "автоматизация продаж",
+        "Telegram"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "crm-dlya-servisnogo-centra",
+      "altSlug": "custom-crm-repair-shop",
+      "title": "CRM для сервисного центра: таблица, готовая SaaS или своя система под процесс",
+      "tldr": "Тетрадь и таблицы работают только на старте, пока заказов немного. Как только появляются запчасти, несколько мастеров и звонки «готов ли мой телефон», сервису нужна CRM с единым окном приёмки, склада, кассы и статусов: либо типовая SaaS, либо своя система под реальный процесс без помесячной подписки за каждого сотрудника.",
+      "description": "Когда сервисному центру хватает Excel, когда подойдёт готовая SaaS CRM, а когда выгоднее своя система под процесс. Реальный опыт TMV Hub в сервисе ПроГаджет.",
+      "category": "CRM и учёт",
+      "tags": [
+        "CRM",
+        "сервисный центр",
+        "TMV Hub",
+        "автоматизация бизнеса"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    }
+  ],
+  "en": [
+    {
+      "slug": "ai-sales-agent-classifieds-24-7",
+      "altSlug": "ai-bot-dlya-avito-24-7",
+      "title": "24/7 AI Sales Agent for Classifieds & Marketplaces: Instant Replies Without Price Errors",
+      "tldr": "A 24/7 AI sales agent answers marketplace buyers in seconds around the clock, checks live availability and pricing directly against your synced catalog, and forwards structured lead cards to Telegram while escalating edge cases to a human.",
+      "description": "How a production 24/7 AI sales agent answers after-hours marketplace inquiries in seconds, syncs live supplier pricing, avoids hallucinations, and routes clean leads to Telegram.",
+      "category": "AI Agents",
+      "tags": [
+        "AI Sales Agent",
+        "Marketplaces",
+        "Price Sync",
+        "Telegram"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "custom-crm-repair-shop",
+      "altSlug": "crm-dlya-servisnogo-centra",
+      "title": "Custom CRM for a Repair Shop: Spreadsheets vs Off-the-Shelf SaaS vs Tailored Ops System",
+      "tldr": "Spreadsheets work while one technician handles every ticket. Once spare parts, multiple staff, and constant 'is my device ready?' calls pile up, a repair shop needs one workspace for intake, repair stages, parts inventory, cashflow, and self-serve status checks, without paying endless per-seat SaaS fees.",
+      "description": "When spreadsheets break, when generic SaaS CRM fits, and when a custom repair shop CRM pays off. Practical lessons from running TMV Hub daily in our own service business.",
+      "category": "Custom CRM",
+      "tags": [
+        "Custom CRM",
+        "Repair Shop",
+        "TMV Hub",
+        "Operations"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    }
+  ]
+}
