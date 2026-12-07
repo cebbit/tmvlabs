@@ -1,10 +1,11 @@
 # STATE: tmvlabs.ru
-Обновлено: 06.12.2026
+Обновлено: 07.12.2026
 
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
 - Рабочая ветка: `polish/site-v` (чистый перенос одобренного Swiss Topo сайта без мёртвых компонентов и без `framer-motion`/`three`).
-- Прод: GitHub Pages (`tmvlabs.ru`, коммит `170c2fb`, откат `7047d8e`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, бэкап `/tmp/labs-tmvshot-backup-20261206.tar.gz`).
+- Прод: GitHub Pages (`tmvlabs.ru`, коммит `ceb5dde`, откат `git revert ceb5dde` или `170c2fb`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, бэкап `/tmp/tmvlabs-backup-20261207/`).
+- Приёмник заявок: `tmvlabs-leads.service` на `de` (`User=pulse`, `127.0.0.1:8795`, `POST https://labs.tmvshot.app/api/lead`, `GET /api/lead/health`, CORS для `tmvlabs.ru`, `www.tmvlabs.ru`, `labs.tmvshot.app`, лог `/srv/tmvlabs-leads/leads.jsonl`, доставка в Пульс через `/opt/pulse-bot/.env`).
 - Контакты везде единые: Telegram `@cebbit` (включая `site-react/` и `demo/index.html`).
 
 ## Стек и дизайн (Swiss Topo Editorial)
@@ -14,6 +15,11 @@
 - Первый экран (`PondexHeroStage` + `EngineeringFieldCanvas`): топографическое инженерное поле и плавный автоперелив 4 сцен-стендов каждые 5.5 с (`СТЕНД` в RU / `STAGE` в EN).
 - Контент и разделы: 7 живых кейсов (RU и EN скриншоты + модалки кейсов), индекс систем и ботов, блок цен (выровненная сетка), «Демо-аудит за 30 секунд» (`DemoAudit.jsx`), блок доверия ПроГаджет, финал со связью в `@cebbit`.
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
+
+## Сделано 07.12.2026
+- Подключена реальная отправка формы «Быстрый старт» / «Fast start» на RU и EN версиях (`https://tmvlabs.ru/`, `https://tmvlabs.ru/en/`, `https://labs.tmvshot.app/`) с доставкой в Telegram-бот Пульс.
+- На `de` развёрнут `lead-receiver/server.py` как systemd-сервис `tmvlabs-leads.service` (`127.0.0.1:8795`) и настроен Caddy-маршрут `/api/lead*` в `/etc/caddy/conf.d/labs-tmvshot.caddy` (бэкап в `/tmp/tmvlabs-backup-20261207/`). Проверены healthcheck, CORS preflight (`204` для `tmvlabs.ru`, `403` для посторонних), 15/15 unit-тестов.
+- Фронт пересобран и выкачен на `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/`) и `tmvlabs.ru` (`main` `ceb5dde`). Живьём в Chrome отправлены тестовые заявки `[TEST EN]` с `labs.tmvshot.app` и `[ТЕСТ RU]` с `tmvlabs.ru`, обе записаны в `/srv/tmvlabs-leads/leads.jsonl` с `delivered: true` и подтверждены в UI.
 
 ## Сделано 06.12.2026
 - Внедрён, проверен глазами в Chrome (`consoleErrors=0`, HTTP 200 по всем иконкам) и выкачен финальный логотип `TMV` + веб-иконки на все три живых площадки: `https://tmvlabs.ru/`, `https://tmvlabs.ru/en/` (`main` `170c2fb`) и `https://labs.tmvshot.app/` (`de:/var/www/labs-tmvshot/`). Обновлены и проверены глазами баннеры X (`assets/social/x-banner-1500x500.png`) и LinkedIn (`assets/social/linkedin-banner-1584x396.png`) с новым логотипом `TMV` и URL `labs.tmvshot.app`.
@@ -28,8 +34,7 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. При желании подключить реальную отправку формы заявки в Пульс на сервере `de` (требует подтверждения владельца).
-2. Подключить Telegram-бота `demo-bot/` на `de` (нужен `TMVLABS_DEMO_BOT_TOKEN` в env).
+1. Подключить Telegram-бота `demo-bot/` на `de` (нужен `TMVLABS_DEMO_BOT_TOKEN` в env).
 
 ## Зафиксированные решения владельца
 - Дизайн: Swiss Topo Editorial (`Source Serif 4` + `Inter` + `JetBrains Mono`), без длинных тире, без ИИ-символов и без выдуманных цифр/отзывов.
