@@ -51,7 +51,7 @@ I built this architecture for my own electronics store and repair shop first (21
 The production pipeline relies on four grounded components:
 
 ### 1. Automated supplier price sync
-Before an AI agent ever quotes a number, the underlying catalog has to be trustworthy. Our pricing bot parses supplier sheets, applies margin rules automatically, and updates the storefront three times a day (09:00, 14:00, and 19:00). Marketplace listings stay aligned with the live website so there is no manual reconciliation.
+Before an AI agent ever quotes a number, the underlying catalog has to be trustworthy. Our pricing bot parses supplier sheets, applies margin rules automatically, and updates the storefront three times a day (09:00, 14:00, and 19:00). Marketplace listings stay aligned with the live website so there is no manual reconciliation. We covered the full parsing, markup, and anomaly-guardrail pipeline in our guide to [supplier price sheet sync automation](../supplier-price-sheet-sync-automation/).
 
 ### 2. Grounded, context-aware replies
 When a buyer sends a message, the agent identifies the referenced item, checks live stock and price from the catalog, and writes a direct, natural reply.
@@ -67,7 +67,7 @@ The biggest hesitation business owners share is reasonable: "What if the AI inve
 ### 4. Structured lead handoff and human escalation
 Once the buyer asks to reserve an item, request delivery, or speak with staff, the bot sends a clean lead card (item, buyer request, contact details) directly into Telegram. Edge cases such as trade-ins, wholesale inquiries, or complaints trigger immediate human escalation with full thread context.
 
-Capturing the lead is only half the workflow. If your business also handles repairs, installations, or multi-stage fulfillment after the first inquiry, read our companion guide on [building a custom CRM for a repair shop or local service business](../custom-crm-repair-shop/).
+For inbound leads coming directly through Telegram and website chat rather than classifieds, see our guide on an [AI chatbot for small business across Telegram and web](../ai-chatbot-for-business-telegram-messengers/). Capturing the lead is only half the workflow. If your business also handles repairs, installations, or multi-stage fulfillment after the first inquiry, read our companion guide on [building a custom CRM for a repair shop or local service business](../custom-crm-repair-shop/).
 
 ## Comparison: manual inbox vs static auto-reply vs price-synced AI agent
 

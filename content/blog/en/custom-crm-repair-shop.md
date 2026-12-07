@@ -58,7 +58,7 @@ Tickets move through a lean sequence: intake, diagnostics, waiting for parts, in
 When a technician uses a screen, battery, or board component on a ticket, stock adjusts automatically and the exact part cost attaches to that repair order.
 
 ### 4. Live cashflow and true per-order profit
-Instead of guessing at month-end, the owner sees real net profit per ticket after part cost and labor payouts in the same workspace.
+Instead of guessing at month-end, the owner sees real net profit per ticket after part cost and labor payouts in the same workspace. The same principle of tracking real net profit instead of headline turnover applies to e-commerce sellers too, covered in our breakdown of [marketplace unit economics per SKU](../marketplace-unit-economics-net-profit-analytics/).
 
 ### 5. Native Telegram lead and approval loop
 New inquiries from your website or AI bots, urgent delays, and one-tap approvals route straight to Telegram so you stay informed without staring at a dashboard all day.

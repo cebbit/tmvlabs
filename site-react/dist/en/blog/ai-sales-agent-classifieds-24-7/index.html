@@ -222,7 +222,7 @@
 <p>I built this architecture for my own electronics store and repair shop first (21 years in consumer tech, backed by 150+ verified customer reviews and a 5.0 average rating on our retail and repair business) before shipping it for clients through <a href="../../#work">TMV Labs</a>.</p>
 <p>The production pipeline relies on four grounded components:</p>
 <h3 id="1-automated-supplier-price-sync">1. Automated supplier price sync</h3>
-<p>Before an AI agent ever quotes a number, the underlying catalog has to be trustworthy. Our pricing bot parses supplier sheets, applies margin rules automatically, and updates the storefront three times a day (09:00, 14:00, and 19:00). Marketplace listings stay aligned with the live website so there is no manual reconciliation.</p>
+<p>Before an AI agent ever quotes a number, the underlying catalog has to be trustworthy. Our pricing bot parses supplier sheets, applies margin rules automatically, and updates the storefront three times a day (09:00, 14:00, and 19:00). Marketplace listings stay aligned with the live website so there is no manual reconciliation. We covered the full parsing, markup, and anomaly-guardrail pipeline in our guide to <a href="../supplier-price-sheet-sync-automation/">supplier price sheet sync automation</a>.</p>
 <h3 id="2-grounded-context-aware-replies">2. Grounded, context-aware replies</h3>
 <p>When a buyer sends a message, the agent identifies the referenced item, checks live stock and price from the catalog, and writes a direct, natural reply.</p>
 <p>If a buyer asks overnight whether an iPhone 15 128 GB is available and eligible for installments, the agent confirms live availability against the website price, explains the installment flow concisely, and offers to hold the item until morning.</p>
@@ -231,7 +231,7 @@
 <ul><li>pricing and availability are fetched strictly from structured catalog data, never guessed by the LLM;</li><li>store policies (warranty, delivery, pickup hours, payment terms) come from a curated rule set;</li><li>the agent is explicitly blocked from approving ad-hoc discounts or speculating on unlisted models.</li></ul>
 <h3 id="4-structured-lead-handoff-and-human-escalation">4. Structured lead handoff and human escalation</h3>
 <p>Once the buyer asks to reserve an item, request delivery, or speak with staff, the bot sends a clean lead card (item, buyer request, contact details) directly into Telegram. Edge cases such as trade-ins, wholesale inquiries, or complaints trigger immediate human escalation with full thread context.</p>
-<p>Capturing the lead is only half the workflow. If your business also handles repairs, installations, or multi-stage fulfillment after the first inquiry, read our companion guide on <a href="../custom-crm-repair-shop/">building a custom CRM for a repair shop or local service business</a>.</p>
+<p>For inbound leads coming directly through Telegram and website chat rather than classifieds, see our guide on an <a href="../ai-chatbot-for-business-telegram-messengers/">AI chatbot for small business across Telegram and web</a>. Capturing the lead is only half the workflow. If your business also handles repairs, installations, or multi-stage fulfillment after the first inquiry, read our companion guide on <a href="../custom-crm-repair-shop/">building a custom CRM for a repair shop or local service business</a>.</p>
 <h2 id="comparison-manual-inbox-vs-static-auto-reply-vs-price-synced-ai-agent">Comparison: manual inbox vs static auto-reply vs price-synced AI agent</h2>
 <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Manual staff inbox</th><th>Static auto-responder</th><th>Price-synced AI sales agent</th></tr></thead><tbody><tr><td>Night and weekend coverage</td><td>None until opening hours</td><td>Generic placeholder only</td><td>Substantive reply in seconds</td></tr><tr><td>Price accuracy</td><td>Depends on manual edits</td><td>Does not check prices</td><td>Synced directly with live catalog</td></tr><tr><td>Handles follow-up questions</td><td>Yes</td><td>No</td><td>Answers stock, specs, and terms</td></tr><tr><td>Hallucination &amp; policy control</td><td>Human judgment</td><td>Safe, but stalls the buyer</td><td>Rule-bound data lookup + escalation</td></tr><tr><td>Cost structure</td><td>Full-time ops hire $2,500+/mo</td><td>Included, low conversion</td><td>One-time build from $1,000 ($1,800+ with price sync)</td></tr><tr><td>Lead handoff</td><td>Copy-pasted manually</td><td>Manual morning triage</td><td>Instant structured card in Telegram</td></tr></tbody></table></div>
 <h2 id="who-gets-the-fastest-payoff-and-who-should-wait">Who gets the fastest payoff (and who should wait)</h2>
@@ -319,6 +319,24 @@
           <span class="cross cross-tr" aria-hidden="true">+</span>
           <span class="cross cross-bl" aria-hidden="true">+</span>
           <span class="cross cross-br" aria-hidden="true">+</span>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../ai-chatbot-for-business-telegram-messengers/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">AI Bots</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>7 min read</span>
+                </div>
+                <h3 class="post-card-title">AI Chatbot for Small Business: How to Capture Leads 24/7 Across Telegram and Web</h3>
+                <p class="post-card-desc">An AI chatbot for business answers customer inquiries 24/7 across Telegram, website chat, and messengers, verifies every price against your live catalog, and escalates complex conversations to a human in Telegram. A standalone lead bot ships in 3-5 days from $1,000, while an AI agent with price sync and CRM starts from $1,800.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-07">Dec 7, 2026</time>
+                <span class="read-more">Read guide -&gt;</span>
+              </div>
+            </a>
+          </article>
           <article class="studio-slot">
             <span class="cross cross-tl" aria-hidden="true">+</span>
             <a href="../custom-crm-repair-shop/" class="post-card">
