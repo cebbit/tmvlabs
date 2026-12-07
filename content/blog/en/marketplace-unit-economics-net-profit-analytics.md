@@ -93,7 +93,7 @@ The workflow relies on four layers:
 3. **SKU and channel granularity.** Net profit and real cash remaining are shown per product and per sales channel rather than blurred into a store-wide average.
 4. **Early detection of silent losers.** Listings that post strong gross revenue while bleeding margin after fees stand out right away instead of at the end of a quarter.
 
-You can see Valyx alongside our other production systems in the [TMV Labs projects section](../../#work).
+You can see Valyx alongside our other production systems in the [TMV Labs projects section](../../#work). If you are also diversifying beyond marketplaces into direct organic traffic from classic and AI search, see our guide to [GEO optimization for AI search](../geo-optimization-ai-search-websites/).
 
 ## Practical Checklist to Audit Your SKU Economics
 

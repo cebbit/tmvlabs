@@ -39,6 +39,30 @@
       <category>CRM и учёт</category>
     </item>
     <item>
+      <title>GEO-оптимизация сайта для нейросетей: как подготовить структуру, разметку и llms.txt</title>
+      <link>https://tmvlabs.ru/blog/geo-optimizaciya-sajta-dlya-nejrosetej/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/geo-optimizaciya-sajta-dlya-nejrosetej/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Чтобы сайт попадал в ответы ChatGPT, Perplexity, Google AI Overviews и Алисы AI, нужны статический HTML без зависимости от JS, answer-first блок TL;DR на 35-65 слов, разметка JSON-LD, чистые canonical и взаимный hreflang, sitemap.xml и llms.txt. Это базовая SEO-гигиена плюс машиночитаемая структура, без гарантий цитирования.</description>
+      <category>SEO и GEO</category>
+    </item>
+    <item>
+      <title>Контент-завод для бизнеса: автопостинг в 5 площадок с согласованием в Telegram</title>
+      <link>https://tmvlabs.ru/blog/kontent-zavod-avtoposting-soglasovanie-telegram/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/kontent-zavod-avtoposting-soglasovanie-telegram/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Контент-завод - это конвейер, где владелец сдаёт один исходник, система собирает черновики под форматы площадок, присылает карточку на согласование одной кнопкой в Telegram и после одобрения публикует по расписанию сразу в Telegram, MAX, Instagram, YouTube и ВК. Объём и цена фиксируются до старта на разборе.</description>
+      <category>Автоматизация</category>
+    </item>
+    <item>
+      <title>Создание сайта для малого бизнеса: как сделать инструмент заявок, а не мёртвую визитку</title>
+      <link>https://tmvlabs.ru/blog/sozdanie-sajta-dlya-malogo-biznesa/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/sozdanie-sajta-dlya-malogo-biznesa/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Рабочий сайт для малого бизнеса - это не визитка, а точка приёма заявок: ясный оффер, форма или квиз, мгновенные заявки в Telegram и CRM, Яндекс Метрика и статьи для поиска. Сайт-визитка в TMV Labs стоит от 15 000 ₽ (3-5 дней), лендинг с приёмом заявок - от 30 000 ₽ (5-10 дней). Состав и цена фиксируются до старта.</description>
+      <category>Сайты</category>
+    </item>
+    <item>
       <title>Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку</title>
       <link>https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/</link>
       <guid isPermaLink="true">https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/</guid>
