@@ -34,7 +34,8 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. Подключить Telegram-бота `demo-bot/` на `de` (нужен `TMVLABS_DEMO_BOT_TOKEN` в env).
+1. Двуязычный Telegram-бот `demo-bot/` реализован локально: RU/EN аудит, отправка лида через Пульс с запасным каналом, systemd unit и кнопка на сайте. Проверены 150 комбинаций, паритет EN с `computeEnAudit` (75/75), тесты Python и сборка Vite.
+2. Подключить бота на `de` после настройки `TMVLABS_DEMO_BOT_TOKEN` в env и проверить живую отправку. Локальные правки в этом шаге не выкачены.
 
 ## Зафиксированные решения владельца
 - Дизайн: Swiss Topo Editorial (`Source Serif 4` + `Inter` + `JetBrains Mono`), без длинных тире, без ИИ-символов и без выдуманных цифр/отзывов.

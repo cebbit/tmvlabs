@@ -236,16 +236,27 @@ export function DemoAudit({ lang = 'ru' }) {
                 </span>
               ))}
             </div>
-            {step > 1 && (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 font-telemetry text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`https://t.me/tmvlabs_demo_bot?start=${lang === 'en' ? 'en' : 'ru'}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 font-telemetry text-[11px] font-medium text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                {ui.reset}
-              </button>
-            )}
+                {lang === 'en' ? 'Try in Telegram bot' : 'Открыть в Telegram-боте'}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              {step > 1 && (
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="inline-flex items-center gap-1.5 font-telemetry text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {ui.reset}
+                </button>
+              )}
+            </div>
           </div>
 
           {step === 1 && (

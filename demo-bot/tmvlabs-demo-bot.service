@@ -1,0 +1,23 @@
+[Unit]
+Description=TMV Labs Telegram Demo Audit Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pulse
+Group=pulse
+WorkingDirectory=/opt/tmvlabs-demo-bot
+EnvironmentFile=/opt/tmvlabs-demo-bot/.env
+EnvironmentFile=-/opt/pulse-bot/.env
+ExecStart=/opt/tmvlabs-demo-bot/venv/bin/python /opt/tmvlabs-demo-bot/bot.py
+Restart=always
+RestartSec=5
+MemoryMax=192M
+ProtectSystem=strict
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
