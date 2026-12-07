@@ -1,0 +1,25 @@
+[Unit]
+Description=TMV Labs lead receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pulse
+Group=pulse
+WorkingDirectory=/opt/tmvlabs-leads
+EnvironmentFile=/opt/pulse-bot/.env
+Environment=HOST=127.0.0.1
+Environment=PORT=8795
+Environment=LEADS_LOG_PATH=/srv/tmvlabs-leads/leads.jsonl
+ExecStart=/usr/bin/python3 /opt/tmvlabs-leads/server.py
+Restart=always
+RestartSec=3
+MemoryMax=128M
+ProtectSystem=strict
+ReadWritePaths=/srv/tmvlabs-leads
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
