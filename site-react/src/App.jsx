@@ -12,6 +12,7 @@ import { TmvLogo } from './components/TmvLogo';
 const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
 const BOT_IDS = ['all', 'sales', 'ops', 'content'];
 const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
+const LEAD_ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || 'https://labs.tmvshot.app/api/lead';
 
 function AnimatedStat({ value, decimals, suffix }) {
   const ref = useRef(null);
@@ -89,6 +90,7 @@ export default function App() {
   const caseVideoRef = useRef(null);
   const [heroIdx, setHeroIdx] = useState(0);
   const [formMsg, setFormMsg] = useState('');
+  const [formState, setFormState] = useState('idle');
   const contactRef = useRef(null);
   const progressBarRef = useRef(null);
   const coordReadoutRef = useRef(null);
@@ -127,6 +129,7 @@ export default function App() {
       'content', new URL(assetUrl(lang === 'en' ? 'assets/shots/en/tmvhub.jpg' : 'assets/shots/tmvhub.jpg'), window.location.href).href
     );
     setFormMsg('');
+    setFormState('idle');
     closeCase();
     setOpenBot(null);
   }, [lang, copy.title, closeCase]);
@@ -223,16 +226,50 @@ export default function App() {
     };
   }, [closeCase]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formState === 'submitting') return;
     const form = e.currentTarget;
-    if (!form.checkValidity()) {
+    const values = Object.fromEntries(new FormData(form));
+    const name = values.name.trim();
+    const contact = values.contact.trim();
+    const task = values.task.trim();
+    const invalidField = [[form.elements.name, name, 1, 120], [form.elements.contact, contact, 2, 160], [form.elements.task, task, 3, 2000]]
+      .find(([field, value, min, max]) => value.length < min || value.length > max || !field.checkValidity())?.[0];
+    if (invalidField) {
+      setFormState('error');
       setFormMsg(copy.formInvalid);
-      form.reportValidity();
+      invalidField.focus();
+      invalidField.reportValidity();
       return;
     }
-    setFormMsg(copy.formUnavailable);
-    form.reset();
+    setFormState('submitting');
+    setFormMsg('');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, contact, task, lang, page: window.location.href, website: values.website || '' }),
+        signal: controller.signal,
+      });
+      if (response.status === 429) {
+        setFormState('error');
+        setFormMsg(copy.formRateLimit);
+        return;
+      }
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error('Lead delivery failed');
+      form.reset();
+      setFormState('success');
+      setFormMsg(copy.formSuccess);
+    } catch {
+      setFormState('error');
+      setFormMsg(copy.formError);
+    } finally {
+      window.clearTimeout(timeout);
+    }
   };
 
   return (
@@ -826,9 +863,11 @@ export default function App() {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="grid gap-4">
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
             <input
               name="name"
               required
+              maxLength={120}
               autoComplete="name"
               placeholder={copy.placeholders[0]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
@@ -836,6 +875,8 @@ export default function App() {
             <input
               name="contact"
               required
+              minLength={2}
+              maxLength={160}
               autoComplete="tel"
               placeholder={copy.placeholders[1]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
@@ -843,20 +884,23 @@ export default function App() {
             <textarea
               name="task"
               required
+              minLength={3}
+              maxLength={2000}
               rows={3}
               placeholder={copy.placeholders[2]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
             />
             <button
               type="submit"
+              disabled={formState === 'submitting'}
               onPointerMove={handleMagneticMove}
               onPointerLeave={handleMagneticLeave}
-              className="editorial-btn w-full rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] py-3.5 text-[14px] font-semibold text-white cursor-pointer"
+              className="editorial-btn w-full rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] py-3.5 text-[14px] font-semibold text-white cursor-pointer disabled:cursor-wait disabled:opacity-70"
             >
-              {copy.send}
+              {formState === 'submitting' ? copy.sending : copy.send}
             </button>
             {formMsg && (
-              <p className="text-[13px] text-[var(--accent-on-dark)]" role="status" aria-live="polite">
+              <p className={`text-[13px] ${formState === 'success' ? 'text-emerald-300' : 'text-[var(--accent-on-dark)]'}`} role="status" aria-live="polite">
                 {formMsg}
               </p>
             )}
