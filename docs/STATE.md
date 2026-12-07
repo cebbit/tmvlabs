@@ -4,8 +4,9 @@
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
 - Рабочая ветка: `polish/site-v` (чистый перенос одобренного Swiss Topo сайта без мёртвых компонентов и без `framer-motion`/`three`).
-- Прод: GitHub Pages (`tmvlabs.ru`, коммит `ceb5dde`, откат `git revert ceb5dde` или `170c2fb`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, бэкап `/tmp/tmvlabs-backup-20261207/`).
+- Прод: GitHub Pages (`tmvlabs.ru`, коммит `178dfea`, откат `git revert 178dfea` или `ceb5dde`) и отдельный EN-прод `https://labs.tmvshot.app/` на `de:/var/www/labs-tmvshot/` (Caddy, авто-HTTPS, бэкап `/tmp/tmvlabs-backup-20261207-bot/`).
 - Приёмник заявок: `tmvlabs-leads.service` на `de` (`User=pulse`, `127.0.0.1:8795`, `POST https://labs.tmvshot.app/api/lead`, `GET /api/lead/health`, CORS для `tmvlabs.ru`, `www.tmvlabs.ru`, `labs.tmvshot.app`, лог `/srv/tmvlabs-leads/leads.jsonl`, доставка в Пульс через `/opt/pulse-bot/.env`).
+- Демо-бот: `@tmvlabs_demo_bot` («TmvLabs bot», id `9009407347`) работает на `de` как `tmvlabs-demo-bot.service` (`User=pulse`, `/opt/tmvlabs-demo-bot/`, `MemoryMax=320M`, RU+EN квиз за 30 секунд, доставка лидов в Пульс с fallback на `OWNER_CHAT_ID`).
 - Контакты везде единые: Telegram `@cebbit` (включая `site-react/` и `demo/index.html`).
 
 ## Стек и дизайн (Swiss Topo Editorial)
@@ -21,6 +22,9 @@
 - На `de` развёрнут `lead-receiver/server.py` как systemd-сервис `tmvlabs-leads.service` (`127.0.0.1:8795`) и настроен Caddy-маршрут `/api/lead*` в `/etc/caddy/conf.d/labs-tmvshot.caddy` (бэкап в `/tmp/tmvlabs-backup-20261207/`). Проверены healthcheck, CORS preflight (`204` для `tmvlabs.ru`, `403` для посторонних), 15/15 unit-тестов.
 - Фронт пересобран и выкачен на `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/`) и `tmvlabs.ru` (`main` `ceb5dde`). Живьём в Chrome отправлены тестовые заявки `[TEST EN]` с `labs.tmvshot.app` и `[ТЕСТ RU]` с `tmvlabs.ru`, обе записаны в `/srv/tmvlabs-leads/leads.jsonl` с `delivered: true` и подтверждены в UI.
 
+- Запущен двуязычный Telegram демо-бот `@tmvlabs_demo_bot` (`de:tmvlabs-demo-bot.service`, `aiogram 3.31.0`, RU+EN 150 комбинаций, доставка лидов в Пульс, команды `/start`, `/ru`, `/en` и RU/EN описания в Bot API).
+- В блок `DemoAudit` на `tmvlabs.ru`, `tmvlabs.ru/en/` (`main` `178dfea`) и `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/`) добавлена кнопка «Открыть в Telegram-боте» / «Try in Telegram bot» (`?start=ru` и `?start=en`), проверено в живом Chrome (`consoleErrors=0`).
+
 ## Сделано 06.12.2026
 - Внедрён, проверен глазами в Chrome (`consoleErrors=0`, HTTP 200 по всем иконкам) и выкачен финальный логотип `TMV` + веб-иконки на все три живых площадки: `https://tmvlabs.ru/`, `https://tmvlabs.ru/en/` (`main` `170c2fb`) и `https://labs.tmvshot.app/` (`de:/var/www/labs-tmvshot/`). Обновлены и проверены глазами баннеры X (`assets/social/x-banner-1500x500.png`) и LinkedIn (`assets/social/linkedin-banner-1584x396.png`) с новым логотипом `TMV` и URL `labs.tmvshot.app`.
 - Выполнен чистый перенос `site-react/` из одобренного прототипа `proto/pondex-editorial` (`ae054c8`) в `polish/site-v` без merge прототипной ветки.
@@ -34,8 +38,7 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. Двуязычный Telegram-бот `demo-bot/` реализован локально: RU/EN аудит, отправка лида через Пульс с запасным каналом, systemd unit и кнопка на сайте. Проверены 150 комбинаций, паритет EN с `computeEnAudit` (75/75), тесты Python и сборка Vite.
-2. Подключить бота на `de` после настройки `TMVLABS_DEMO_BOT_TOKEN` в env и проверить живую отправку. Локальные правки в этом шаге не выкачены.
+1. При необходимости докручивать тексты/конверсию бота и форм по первым реальным заявкам.
 
 ## Зафиксированные решения владельца
 - Дизайн: Swiss Topo Editorial (`Source Serif 4` + `Inter` + `JetBrains Mono`), без длинных тире, без ИИ-символов и без выдуманных цифр/отзывов.
