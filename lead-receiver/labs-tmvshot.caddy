@@ -1,0 +1,13 @@
+labs.tmvshot.app {
+	handle /api/lead* {
+		reverse_proxy 127.0.0.1:8795 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle {
+		root * /var/www/labs-tmvshot
+		encode zstd gzip
+		file_server
+		try_files {path} /index.html
+	}
+}

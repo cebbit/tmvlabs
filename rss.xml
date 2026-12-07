@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Блог TMV Labs</title>
+    <link>https://tmvlabs.ru/blog/</link>
+    <description>Практические статьи об ИИ-ботах для Авито 24/7, синхронизации прайсов и своих CRM для сервисного центра на реальном опыте ПроГаджет.</description>
+    <language>ru-ru</language>
+    <atom:link href="https://tmvlabs.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки</title>
+      <link>https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.</description>
+      <category>ИИ-боты</category>
+    </item>
+    <item>
+      <title>Автообновление цен из прайса поставщика на сайт и Авито: схема без ручной рутины</title>
+      <link>https://tmvlabs.ru/blog/avtoobnovlenie-cen-iz-prajsa-postavshchika/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/avtoobnovlenie-cen-iz-prajsa-postavshchika/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Автоматическое обновление цен работает как конвейер: бот забирает прайс поставщика, применяет правила наценки и синхронизирует сайт, бота и автозагрузку Авито по расписанию. В ПроГаджет это 09:00, 14:00 и 19:00. При пустом файле, сдвиге колонок или скачке цены спорная позиция не публикуется, а уведомление уходит владельцу в Telegram.</description>
+      <category>Автоматизация</category>
+    </item>
+    <item>
+      <title>Чат-бот для бизнеса в Telegram и MAX: как принимать заявки 24/7 без ручной рутины</title>
+      <link>https://tmvlabs.ru/blog/chat-bot-dlya-biznesa-telegram-max/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/chat-bot-dlya-biznesa-telegram-max/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Чат-бот для бизнеса отвечает клиентам в Telegram, MAX и на сайте 24/7, сверяет цены и наличие с актуальным прайсом и передаёт сложные диалоги человеку в Telegram. Базовый бот запускается за 3-5 дней от 20 000 ₽, связка с ИИ, прайсами и CRM стоит от 45 000 ₽, цена фиксируется до старта.</description>
+      <category>ИИ-боты</category>
+    </item>
+    <item>
+      <title>CRM для сервисного центра: таблица, готовая SaaS или своя система под процесс</title>
+      <link>https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Тетрадь и таблицы работают только на старте, пока заказов немного. Как только появляются запчасти, несколько мастеров и звонки «готов ли мой телефон», сервису нужна CRM с единым окном приёмки, склада, кассы и статусов: либо типовая SaaS, либо своя система под реальный процесс без помесячной подписки за каждого сотрудника.</description>
+      <category>CRM и учёт</category>
+    </item>
+    <item>
+      <title>Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку</title>
+      <link>https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Выручка в кабинете Wildberries показывает оборот по заказам, а не реальный заработок. Чистая прибыль по каждому SKU остаётся только после вычета закупочной себестоимости, комиссии, логистики в обе стороны, хранения, рекламы, эквайринга и налогов. Таблицы в Excel хватает на старте с небольшим каталогом, но при росте позиций и смене тарифов нужен автоматический пересчёт по API, как в Valyx.</description>
+      <category>Аналитика</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d0c" />
+    <title>Юнит-экономика Wildberries: чистая прибыль по SKU | TMV Labs</title>
+    <meta name="description" content="Почему выручка в кабинете WB не показывает заработок, из чего складывается чистая прибыль по каждому SKU и когда Excel пора менять на расчёт по API. Опыт Valyx." />
+    <link rel="canonical" href="https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/" />
+    <link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/" />
+    <link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/marketplace-unit-economics-net-profit-analytics/" />
+    <link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/marketplace-unit-economics-net-profit-analytics/" />
+    <link rel="alternate" type="application/rss+xml" title="Блог TMV Labs" href="https://tmvlabs.ru/rss.xml" />
+    <meta property="og:title" content="Юнит-экономика Wildberries: чистая прибыль по SKU | TMV Labs" />
+    <meta property="og:description" content="Почему выручка в кабинете WB не показывает заработок, из чего складывается чистая прибыль по каждому SKU и когда Excel пора менять на расчёт по API. Опыт Valyx." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://tmvlabs.ru/assets/shots/valyx-real.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../blog.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку",
+  "description": "Почему выручка в кабинете WB не показывает заработок, из чего складывается чистая прибыль по каждому SKU и когда Excel пора менять на расчёт по API. Опыт Valyx.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "ru",
+  "image": [
+    "https://tmvlabs.ru/assets/shots/valyx-real.jpg"
+  ],
+  "keywords": "юнит экономика wildberries, аналитика wildberries, юнит экономика вб, калькулятор юнит экономики для wildberries, расчет юнит экономики для wildberries, оцифровка wildberries",
+  "author": {
+    "@type": "Person",
+    "name": "Максим Тищенко",
+    "jobTitle": "Основатель TMV Labs, владелец магазина и сервиса ПроГаджет",
+    "url": "https://tmvlabs.ru/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TMV Labs",
+    "url": "https://tmvlabs.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tmvlabs.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://tmvlabs.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://tmvlabs.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку",
+      "item": "https://tmvlabs.ru/blog/yunit-ekonomika-wildberries-chistaya-pribyl/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Почему выручка в кабинете Wildberries не показывает реальный заработок?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Кабинет показывает сумму заказов и продаж, но не сводит на одном экране закупочную себестоимость, полную логистику с учётом возвратов, хранение, разнесённый по товарам рекламный бюджет, эквайринг и налоги. Реальный остаток денег появляется только после всех удержаний."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие статьи расходов обязательно учитывать между выручкой и чистой прибылью?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Закупочную себестоимость товара, комиссию площадки, логистику доставки и обратную логистику при возвратах и отказах, плату за хранение, рекламные расходы, эквайринг, налоги и прочие операционные издержки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Когда таблицы в Excel перестают справляться с юнит-экономикой?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Когда каталог растёт, а тарифы логистики, комиссии, ставки рекламы и доля возвратов меняются чаще, чем вы успеваете переносить отчёты вручную. С этого момента таблица отстаёт от фактических цифр."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что такое Valyx и чем он отличается от обычного калькулятора?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Valyx (valyx.ru) - система аналитики от TMV Labs для продавцов маркетплейсов. В отличие от разового калькулятора, она забирает живые данные по API (продажи, комиссии, логистику, возвраты, рекламу, эквайринг и прочие расходы) и считает чистую прибыль и реальный остаток денег по каждому товару и каналу."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как понять, нужна ли мне своя система аналитики и сколько стоит разбор?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В TMV Labs разбор задачи занимает 15 минут, цена и состав работ фиксируются до старта, а рабочий прототип собирается от 3 дней. Напишите в Telegram @cebbit или пройдите 3 вопроса в @tmvlabs_demo_bot, чтобы оценить ваш сценарий."
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="telemetry-bar">
+        <div class="wrap telemetry-inner">
+          <div class="telemetry-left">
+            <span><span class="telemetry-k">ЗАПУСК</span><strong class="telemetry-v">от 3 дней</strong></span><span><span class="telemetry-k">ЦЕНА</span><strong class="telemetry-v">фикс до старта</strong></span><span><span class="telemetry-k">ДОСТУПЫ</span><strong class="telemetry-v">оформлены на тебя</strong></span>
+          </div>
+          <div class="telemetry-right">
+            <span><span class="live-dot" aria-hidden="true"></span> ПРОДУКТОВАЯ СТУДИЯ · ПРОГАДЖЕТ</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a href="../../" class="brand-link" aria-label="TMV Labs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-labs">LABS</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="../../">Главная</a>
+          <a href="../../#work">Кейсы</a>
+          <a href="../../#demo-audit">Демо-аудит</a>
+          <a href="../" class="is-active">Блог</a>
+        </nav>
+        <div class="header-actions">
+          <a href="../" class="mobile-blog-link">Блог</a>
+          <a href="../../#contact" class="pill-btn">Связаться</a>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+    </header>
+    <main class="wrap article-shell">
+      <div class="article-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Главная</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="../">Блог</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Аналитика</span>
+        </nav>
+        <div class="post-meta">
+          <span class="cat">Аналитика</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <time datetime="2026-12-07">07.12.2026</time>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>7 мин чтения</span>
+        </div>
+        <h1>Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку</h1>
+        <div class="tags-row">
+          <span class="tag-chip">Wildberries</span><span class="tag-chip">юнит-экономика</span><span class="tag-chip">аналитика маркетплейсов</span><span class="tag-chip">Valyx</span><span class="tag-chip">чистая прибыль</span>
+        </div>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-main">
+          <section class="tldr-box" aria-label="TL;DR">
+            <div class="tldr-label">Короткий ответ · TL;DR</div>
+            <p>Выручка в кабинете Wildberries показывает оборот по заказам, а не реальный заработок. Чистая прибыль по каждому SKU остаётся только после вычета закупочной себестоимости, комиссии, логистики в обе стороны, хранения, рекламы, эквайринга и налогов. Таблицы в Excel хватает на старте с небольшим каталогом, но при росте позиций и смене тарифов нужен автоматический пересчёт по API, как в Valyx.</p>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>Содержание</summary>
+            <ul class="toc-list">
+              <li><a href="#pochemu-vyruchka-v-kabinete-wb-obmanyvaet-korotkiy-otvet">Почему выручка в кабинете WB обманывает: короткий ответ</a></li>
+<li><a href="#iz-chego-realno-skladyvaetsya-chistaya-pribyl-odnogo-tovara">Из чего реально складывается чистая прибыль одного товара</a></li>
+<li><a href="#tablitsa-v-excel-protiv-zhivoy-analitiki-po-api">Таблица в Excel против живой аналитики по API</a></li>
+<li><a href="#kak-ustroen-raschet-chistoy-pribyli-v-valyx">Как устроен расчёт чистой прибыли в Valyx</a></li>
+<li><a href="#cheklist-proverki-yunit-ekonomiki-po-svoim-sku">Чеклист проверки юнит-экономики по своим SKU</a></li>
+<li><a href="#kogda-hvataet-tablitsy-a-kogda-nuzhna-sistema">Когда хватает таблицы, а когда нужна система</a></li>
+            </ul>
+          </details>
+
+          <div class="prose">
+<p>В кабинете Wildberries выручка часто выглядит убедительно, а на расчётном счёте к концу недели остаётся заметно меньше ожидаемого. Это не ошибка площадки: оборот действительно прошёл, просто между суммой продаж и чистой прибылью лежит длинная цепочка списаний, которую стандартные отчёты не собирают в одну строчку по каждому товару.</p>
+<p>В собственных проектах мы сталкиваемся с тем же правилом каждый день: считать нужно не оборот в кассе, а чистый остаток по каждой позиции. По этой логике мы собрали <a href="https://valyx.ru" target="_blank" rel="noopener noreferrer">Valyx</a>, систему аналитики чистой прибыли для продавцов маркетплейсов. Ниже разбираю без лишней теории, где теряется маржа на Wildberries, как проверить свою экономику по SKU и в какой момент таблицы перестают работать.</p>
+<h2 id="pochemu-vyruchka-v-kabinete-wb-obmanyvaet-korotkiy-otvet">Почему выручка в кабинете WB обманывает: короткий ответ</h2>
+<p>Выручка в отчёте маркетплейса показывает цену, по которой товар заказали или выкупили. Она не вычитает закупку, не складывает прямую и обратную логистику по отказам, не раскладывает рекламные списания на конкретные артикулы и не учитывает налоги с эквайрингом. Из-за этого карточка с сильными продажами может месяцами тянуть магазин в минус, пока её прикрывает прибыль от других позиций.</p>
+<p>Проверить это можно за один вечер: выберите один ходовой SKU, соберите все фактические удержания за закрытый месяц и сравните итог с тем, что вы закладывали в калькуляторе на старте. У многих продавцов реальная прибыль оказывается ощутимо ниже плановой, а по отдельным позициям выходит в ноль или минус.</p>
+<h2 id="iz-chego-realno-skladyvaetsya-chistaya-pribyl-odnogo-tovara">Из чего реально складывается чистая прибыль одного товара</h2>
+<p>Чтобы не обманывать себя оборотом, по каждому SKU нужна сквозная формула:</p>
+<p><strong>Чистая прибыль = выручка - закупочная себестоимость - комиссия WB - логистика доставки и возвратов - хранение - реклама - эквайринг - налоги - прочие операционные расходы</strong></p>
+<p>Сложность не в самой формуле, а в том, что почти каждая переменная постоянно двигается:</p>
+<ul><li><strong>Закупочная себестоимость</strong> меняется от партии к партии вместе с курсом и условиями поставщика. Если в таблице осталась прошлогодняя закупка, маржа на бумаге завышена.</li><li><strong>Комиссия площадки</strong> зависит от категории и модели работы и корректируется самим маркетплейсом.</li><li><strong>Логистика</strong> привязана к габаритам, выбранному складу и проценту выкупа. Чем чаще клиент отказывается на пункте выдачи, тем дороже обходится одна фактическая продажа.</li><li><strong>Хранение и эквайринг</strong> выглядят мелочью на одной штуке, но на объёме и медленной оборачиваемости быстро съедают запас прочности.</li><li><strong>Реклама</strong> списывается на кампании целиком, и без разноски на конкретные артикулы невозможно понять, какой SKU действительно окупает трафик.</li></ul>
+<p>Когда все эти цифры пересчитываются вручную раз в месяц, вы принимаете решения о закупке и ставках по вчерашней картине.</p>
+<h3 id="gde-chasche-vsego-pryachetsya-minus-vozvraty-logistika-i-reklama">Где чаще всего прячется минус: возвраты, логистика и реклама</h3>
+<p>На практике маржа чаще всего утекает в трёх местах, которые плохо видны в базовой сводке:</p>
+<ol><li><strong>Возвраты и обратная логистика.</strong> Покупатель отказался от заказа, товар съездил до пункта выдачи и обратно, а списание за доставку в обе стороны легло на продавца. В категориях с невысоким выкупом одна успешная продажа оплачивает поездки сразу нескольких отказных заказов.</li><li><strong>Реклама «в общий котёл».</strong> По кабинету общая доля рекламных расходов выглядит приемлемой, но внутри кампании один артикул даёт основной плюс, а два соседних просто сжигают бюджет. Пока расходы не разложены по SKU, убыточные карточки продолжают получать трафик.</li><li><strong>Платное хранение медленных остатков.</strong> Позиции с низкой оборачиваемостью лежат на складе, ежедневно тянут деньги за хранение, но почти не попадают в отчёты по продажам.</li></ol>
+<p>Точно так же обманчива общая выручка и в офлайн-бизнесе: в разборе про <a href="../crm-dlya-servisnogo-centra/">CRM для сервисного центра</a> мы показывали, почему в мастерской нужно видеть прибыль по каждому заказу с учётом запчастей и работы, а не смотреть только на сумму в кассе за день.</p>
+<h2 id="tablitsa-v-excel-protiv-zhivoy-analitiki-po-api">Таблица в Excel против живой аналитики по API</h2>
+<p>На старте таблицу в Excel или Google Sheets завести проще всего. Проблемы начинаются не из-за самого Excel, а из-за того, что данные туда попадают руками и с задержкой.</p>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Таблица в Excel / Google Sheets</th><th>Система с пересчётом по API (формат Valyx)</th></tr></thead><tbody><tr><td>Старт и порог входа</td><td>Сразу, без интеграций</td><td>Требует подключения API и настройки справочника себестоимости</td></tr><tr><td>Подходящий масштаб</td><td>Небольшой каталог, прикидочный расчёт перед закупкой</td><td>Постоянный контроль всех SKU и каналов продаж</td></tr><tr><td>Актуальность тарифов</td><td>Устаревает после каждого изменения логистики, комиссий или ставок</td><td>Пересчёт строится на фактических данных из отчётов площадки</td></tr><tr><td>Возвраты и обратная логистика</td><td>Приходится сводить вручную, легко упустить часть списаний</td><td>Подтягиваются автоматически из API-данных</td></tr><tr><td>Разнос рекламы на SKU</td><td>Трудоёмко, чаще оставляют общим процентом по магазину</td><td>Учитывается по товарам и кампаниям</td></tr><tr><td>Затраты времени</td><td>Растут вместе с числом карточек и поставок</td><td>Не зависят от размера каталога</td></tr><tr><td>Риск ошибки</td><td>Битые формулы, старая себестоимость, опечатки при переносе</td><td>Ручных операций минимум, одна проверяемая модель расчёта</td></tr></tbody></table></div>
+<p>Тот же принцип работает в товарной рознице и опте: в кейсе <a href="../avtoobnovlenie-cen-iz-prajsa-postavshchika/">автообновления цен из прайса поставщика</a> ручную сверку пришлось заменить регулярной синхронизацией именно потому, что человек физически не успевает отражать частые сдвиги цен и условий.</p>
+<h2 id="kak-ustroen-raschet-chistoy-pribyli-v-valyx">Как устроен расчёт чистой прибыли в Valyx</h2>
+<p><a href="https://valyx.ru" target="_blank" rel="noopener noreferrer">Valyx</a> - реальный продукт TMV Labs для продавцов Wildberries. Мы делали его вокруг простой задачи: владелец должен открывать один экран и сразу видеть, какие товары приносят реальные деньги, а какие работают в минус.</p>
+<p>Работа системы строится на четырёх шагах:</p>
+<ol><li><strong>Автоматический сбор по API.</strong> Продажи, комиссии, логистика, возвраты, рекламные расходы, эквайринг и прочие удержания подтягиваются напрямую без ручной выгрузки таблиц.</li><li><strong>Полная цепочка вычетов.</strong> Из выручки последовательно убираются все реальные статьи расхода, включая обратную логистику по отказам и сопутствующие операционные траты.</li><li><strong>Разрез по каждому SKU и каналу.</strong> Итог считается не «в среднем по магазину», а по конкретной позиции и каналу продаж.</li><li><strong>Быстрое выявление убыточных карточек.</strong> Видно реальный остаток денег и товары, которые держат красивый оборот, но съедают прибыль после всех списаний.</li></ol>
+<p>Посмотреть Valyx и другие живые проекты нашей команды можно в <a href="../../#work">разделе с кейсами TMV Labs</a>. Если аналитику нужно связать с прайсами, ботом или внутренним учётом магазина, в TMV Labs решения с ИИ, прайсами и CRM начинаются от 45 000 ₽, поддержка - от 5 000 ₽/мес, а точный состав и срок фиксируются до старта.</p>
+<h2 id="cheklist-proverki-yunit-ekonomiki-po-svoim-sku">Чеклист проверки юнит-экономики по своим SKU</h2>
+<p>Перед тем как увеличивать рекламный бюджет или заказывать новую партию, пройдите по семи пунктам:</p>
+<ol><li><strong>Сверить закупочную себестоимость</strong> по последним реальным накладным, а не по старому прайсу.</li><li><strong>Посчитать полную формулу по основным SKU:</strong> выручка минус себестоимость, комиссия, логистика в обе стороны, хранение, реклама, эквайринг, налоги и прочие расходы.</li><li><strong>Проверить процент выкупа по каждой карточке</strong> и отдельно заложить обратную логистику на отказы.</li><li><strong>Разнести рекламные расходы на конкретные артикулы</strong> вместо оценки одного общего показателя по кабинету.</li><li><strong>Проверить стоимость хранения медленных остатков,</strong> которые давно не оборачиваются.</li><li><strong>Разделить каталог на три группы:</strong> стабильный плюс, около нуля и скрытый минус.</li><li><strong>Зафиксировать границу автоматизации:</strong> какие позиции можно вести таблицей, а где уже нужен регулярный пересчёт по API.</li></ol>
+<h2 id="kogda-hvataet-tablitsy-a-kogda-nuzhna-sistema">Когда хватает таблицы, а когда нужна система</h2>
+<p>Гнаться за сложным софтом на первом десятке карточек не нужно. Граница между таблицей и системой понятная:</p>
+<ul><li><strong>Таблицы достаточно</strong>, если позиций немного, закупка не скачет каждую неделю, возвратов мало и вы делаете разовый расчёт перед запуском новой карточки.</li><li><strong>Система окупается</strong>, когда ассортимент вырос, тарифы, реклама и логистика меняются постоянно, а решения по закупкам и ставкам нужно принимать каждую неделю без ручной сверки десятка отчётов.</li></ul>
+<p>Главный признак, что Excel перестал помогать: вы перестали доверять своим формулам и принимаете решения по ощущению. В юнит-экономике интуиция почти всегда стоит дороже нормальной аналитики.</p>
+<p>Если нужно понять, что разумнее в вашей ситуации (поправить таблицу, подключить учёт или собрать систему по принципу Valyx), напишите в Telegram <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">@cebbit</a> или ответьте на 3 вопроса о нише, узком месте и потоке обращений в демо-боте <a href="https://t.me/tmvlabs_demo_bot" target="_blank" rel="noopener noreferrer">@tmvlabs_demo_bot</a>. Разбор занимает 15 минут, рабочий прототип собирается от 3 дней, а цена и состав работ фиксируются до старта. Все домены, серверы и доступы остаются у заказчика.</p>
+          </div>
+
+          <section class="faq-section" id="faq">
+            <h2>Частые вопросы</h2>
+            <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Почему выручка в кабинете Wildberries не показывает реальный заработок?</summary>
+            <p class="faq-answer">Кабинет показывает сумму заказов и продаж, но не сводит на одном экране закупочную себестоимость, полную логистику с учётом возвратов, хранение, разнесённый по товарам рекламный бюджет, эквайринг и налоги. Реальный остаток денег появляется только после всех удержаний.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Какие статьи расходов обязательно учитывать между выручкой и чистой прибылью?</summary>
+            <p class="faq-answer">Закупочную себестоимость товара, комиссию площадки, логистику доставки и обратную логистику при возвратах и отказах, плату за хранение, рекламные расходы, эквайринг, налоги и прочие операционные издержки.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Когда таблицы в Excel перестают справляться с юнит-экономикой?</summary>
+            <p class="faq-answer">Когда каталог растёт, а тарифы логистики, комиссии, ставки рекламы и доля возвратов меняются чаще, чем вы успеваете переносить отчёты вручную. С этого момента таблица отстаёт от фактических цифр.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что такое Valyx и чем он отличается от обычного калькулятора?</summary>
+            <p class="faq-answer">Valyx (valyx.ru) - система аналитики от TMV Labs для продавцов маркетплейсов. В отличие от разового калькулятора, она забирает живые данные по API (продажи, комиссии, логистику, возвраты, рекламу, эквайринг и прочие расходы) и считает чистую прибыль и реальный остаток денег по каждому товару и каналу.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как понять, нужна ли мне своя система аналитики и сколько стоит разбор?</summary>
+            <p class="faq-answer">В TMV Labs разбор задачи занимает 15 минут, цена и состав работ фиксируются до старта, а рабочий прототип собирается от 3 дней. Напишите в Telegram @cebbit или пройдите 3 вопроса в @tmvlabs_demo_bot, чтобы оценить ваш сценарий.</p>
+          </details>
+            </div>
+          </section>
+
+          <section class="author-card" aria-label="Author">
+            <div class="author-kicker">Автор и практик</div>
+            <h2 class="author-name">Максим Тищенко</h2>
+            <p class="author-role">Основатель TMV Labs, владелец магазина и сервиса ПроГаджет</p>
+            <p class="author-bio">21 год в технике, собственный магазин и сервис ПроГаджет в Усть-Лабинске (150+ отзывов на Яндекс Картах, рейтинг 5.0, 30+ отзывов на Авито). Каждую систему сначала проверяю в своём бизнесе.</p>
+            <div class="author-links">
+              <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">Telegram @cebbit</a>
+              <a href="../../#work">Живые кейсы -&gt;</a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="article-aside">
+          <div class="aside-card">
+            <div class="aside-title">Содержание</div>
+            <ul class="toc-list">
+              <li><a href="#pochemu-vyruchka-v-kabinete-wb-obmanyvaet-korotkiy-otvet">Почему выручка в кабинете WB обманывает: короткий ответ</a></li>
+<li><a href="#iz-chego-realno-skladyvaetsya-chistaya-pribyl-odnogo-tovara">Из чего реально складывается чистая прибыль одного товара</a></li>
+<li><a href="#tablitsa-v-excel-protiv-zhivoy-analitiki-po-api">Таблица в Excel против живой аналитики по API</a></li>
+<li><a href="#kak-ustroen-raschet-chistoy-pribyli-v-valyx">Как устроен расчёт чистой прибыли в Valyx</a></li>
+<li><a href="#cheklist-proverki-yunit-ekonomiki-po-svoim-sku">Чеклист проверки юнит-экономики по своим SKU</a></li>
+<li><a href="#kogda-hvataet-tablitsy-a-kogda-nuzhna-sistema">Когда хватает таблицы, а когда нужна система</a></li>
+            </ul>
+          </div>
+          <div class="aside-card">
+            <div class="aside-title">Прикинуть задачу?</div>
+            <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">Соберите схему и оценку автоматизации за 30 секунд.</p>
+            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">Демо-аудит 30 сек -&gt;</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="cta-panel">
+        <p class="eyebrow" style="color: var(--accent-on-dark);"><span class="eyebrow-dot" style="background: var(--accent-on-dark);" aria-hidden="true"></span><span>Разбор задачи за 15 минут</span></p>
+        <h2>Хотите видеть чистую прибыль по каждому товару вместо общей выручки?</h2>
+        <p>Расскажите, как сейчас ведёте учёт по Wildberries: за 15 минут разберём, где ещё хватит таблицы, а где выгоднее подключить автоматический пересчёт по API.</p>
+        <div class="cta-actions">
+          <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light">Написать @cebbit в Telegram</a>
+          <a href="https://t.me/tmvlabs_demo_bot?start=ru" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-accent">Открыть демо-бота</a>
+          <a href="../../#demo-audit" class="pill-btn pill-btn-outline-dark">Пройти аудит на сайте</a>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Читайте дальше</span></p>
+        <h2>Другие разборы TMV Labs</h2>
+        <div class="studio-board studio-board-2">
+          <span class="cross cross-tr" aria-hidden="true">+</span>
+          <span class="cross cross-bl" aria-hidden="true">+</span>
+          <span class="cross cross-br" aria-hidden="true">+</span>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../ai-bot-dlya-avito-24-7/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">ИИ-боты</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>6 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки</h3>
+                <p class="post-card-desc">ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-07">07.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../avtoobnovlenie-cen-iz-prajsa-postavshchika/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Автоматизация</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>7 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">Автообновление цен из прайса поставщика на сайт и Авито: схема без ручной рутины</h3>
+                <p class="post-card-desc">Автоматическое обновление цен работает как конвейер: бот забирает прайс поставщика, применяет правила наценки и синхронизирует сайт, бота и автозагрузку Авито по расписанию. В ПроГаджет это 09:00, 14:00 и 19:00. При пустом файле, сдвиге колонок или скачке цены спорная позиция не публикуется, а уведомление уходит владельцу в Telegram.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-07">07.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div class="wrap">
+      <footer class="site-footer">
+        <a href="../../" class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span>LABS · МАКСИМ</span>
+        </a>
+        <a href="../">БЛОГ</a>
+        <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
+        <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
+        <span>© 2026</span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('read-progress');
+        if (!bar) return;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+        }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

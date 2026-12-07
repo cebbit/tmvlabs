@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-07",
+  "ru": [
+    {
+      "slug": "ai-bot-dlya-avito-24-7",
+      "altSlug": "ai-sales-agent-classifieds-24-7",
+      "title": "ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки",
+      "tldr": "ИИ-бот для Авито отвечает покупателю за секунды в любое время суток, сверяет наличие и цену с актуальным прайсом, а готовую карточку заявки отправляет в Telegram. Сложные случаи и нестандартный торг бот передаёт человеку, поэтому не выдумывает цены и не продаёт в минус.",
+      "description": "Как устроен ИИ-бот для Авито на практике магазина ПроГаджет: ответы за секунды ночью, сверка цен с прайсом, защита от галлюцинаций и передача заявок в Telegram.",
+      "category": "ИИ-боты",
+      "tags": [
+        "Авито",
+        "ИИ-бот",
+        "автоматизация продаж",
+        "Telegram"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "avtoobnovlenie-cen-iz-prajsa-postavshchika",
+      "altSlug": "supplier-price-sheet-sync-automation",
+      "title": "Автообновление цен из прайса поставщика на сайт и Авито: схема без ручной рутины",
+      "tldr": "Автоматическое обновление цен работает как конвейер: бот забирает прайс поставщика, применяет правила наценки и синхронизирует сайт, бота и автозагрузку Авито по расписанию. В ПроГаджет это 09:00, 14:00 и 19:00. При пустом файле, сдвиге колонок или скачке цены спорная позиция не публикуется, а уведомление уходит владельцу в Telegram.",
+      "description": "Как настроить автообновление цен из прайса поставщика на сайт и Авито: правила наценки, защита от битых файлов и синхронизация 3 раза в день. Опыт ПроГаджет.",
+      "category": "Автоматизация",
+      "tags": [
+        "автозагрузка Авито",
+        "обработка прайс-листов",
+        "автоматическое обновление цен",
+        "автоматизация"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "chat-bot-dlya-biznesa-telegram-max",
+      "altSlug": "ai-chatbot-for-business-telegram-messengers",
+      "title": "Чат-бот для бизнеса в Telegram и MAX: как принимать заявки 24/7 без ручной рутины",
+      "tldr": "Чат-бот для бизнеса отвечает клиентам в Telegram, MAX и на сайте 24/7, сверяет цены и наличие с актуальным прайсом и передаёт сложные диалоги человеку в Telegram. Базовый бот запускается за 3-5 дней от 20 000 ₽, связка с ИИ, прайсами и CRM стоит от 45 000 ₽, цена фиксируется до старта.",
+      "description": "Как устроен чат-бот для бизнеса в Telegram и MAX: ответы 24/7 со сверкой цен, передача сложных диалогов человеку, цены от 20 000 ₽ и запуск за 3-5 дней.",
+      "category": "ИИ-боты",
+      "tags": [
+        "чат-бот",
+        "Telegram",
+        "MAX",
+        "автоматизация продаж",
+        "ИИ-бот"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "crm-dlya-servisnogo-centra",
+      "altSlug": "custom-crm-repair-shop",
+      "title": "CRM для сервисного центра: таблица, готовая SaaS или своя система под процесс",
+      "tldr": "Тетрадь и таблицы работают только на старте, пока заказов немного. Как только появляются запчасти, несколько мастеров и звонки «готов ли мой телефон», сервису нужна CRM с единым окном приёмки, склада, кассы и статусов: либо типовая SaaS, либо своя система под реальный процесс без помесячной подписки за каждого сотрудника.",
+      "description": "Когда сервисному центру хватает Excel, когда подойдёт готовая SaaS CRM, а когда выгоднее своя система под процесс. Реальный опыт TMV Hub в сервисе ПроГаджет.",
+      "category": "CRM и учёт",
+      "tags": [
+        "CRM",
+        "сервисный центр",
+        "TMV Hub",
+        "автоматизация бизнеса"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "yunit-ekonomika-wildberries-chistaya-pribyl",
+      "altSlug": "marketplace-unit-economics-net-profit-analytics",
+      "title": "Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку",
+      "tldr": "Выручка в кабинете Wildberries показывает оборот по заказам, а не реальный заработок. Чистая прибыль по каждому SKU остаётся только после вычета закупочной себестоимости, комиссии, логистики в обе стороны, хранения, рекламы, эквайринга и налогов. Таблицы в Excel хватает на старте с небольшим каталогом, но при росте позиций и смене тарифов нужен автоматический пересчёт по API, как в Valyx.",
+      "description": "Почему выручка в кабинете WB не показывает заработок, из чего складывается чистая прибыль по каждому SKU и когда Excel пора менять на расчёт по API. Опыт Valyx.",
+      "category": "Аналитика",
+      "tags": [
+        "Wildberries",
+        "юнит-экономика",
+        "аналитика маркетплейсов",
+        "Valyx",
+        "чистая прибыль"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    }
+  ],
+  "en": [
+    {
+      "slug": "ai-chatbot-for-business-telegram-messengers",
+      "altSlug": "chat-bot-dlya-biznesa-telegram-max",
+      "title": "AI Chatbot for Small Business: How to Capture Leads 24/7 Across Telegram and Web",
+      "tldr": "An AI chatbot for business answers customer inquiries 24/7 across Telegram, website chat, and messengers, verifies every price against your live catalog, and escalates complex conversations to a human in Telegram. A standalone lead bot ships in 3-5 days from $1,000, while an AI agent with price sync and CRM starts from $1,800.",
+      "description": "What a practical AI chatbot for business does: 24/7 replies grounded in live prices across Telegram and web chat, clean human handoff, from $1,000 in 3-5 days.",
+      "category": "AI Bots",
+      "tags": [
+        "AI chatbot",
+        "Telegram bot",
+        "lead capture",
+        "small business",
+        "website chat"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "ai-sales-agent-classifieds-24-7",
+      "altSlug": "ai-bot-dlya-avito-24-7",
+      "title": "24/7 AI Sales Agent for Classifieds & Marketplaces: Instant Replies Without Price Errors",
+      "tldr": "A 24/7 AI sales agent answers marketplace buyers in seconds around the clock, checks live availability and pricing directly against your synced catalog, and forwards structured lead cards to Telegram while escalating edge cases to a human.",
+      "description": "How a production 24/7 AI sales agent answers after-hours marketplace inquiries in seconds, syncs live supplier pricing, avoids hallucinations, and routes clean leads to Telegram.",
+      "category": "AI Agents",
+      "tags": [
+        "AI Sales Agent",
+        "Marketplaces",
+        "Price Sync",
+        "Telegram"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "custom-crm-repair-shop",
+      "altSlug": "crm-dlya-servisnogo-centra",
+      "title": "Custom CRM for a Repair Shop: Spreadsheets vs Off-the-Shelf SaaS vs Tailored Ops System",
+      "tldr": "Spreadsheets work while one technician handles every ticket. Once spare parts, multiple staff, and constant 'is my device ready?' calls pile up, a repair shop needs one workspace for intake, repair stages, parts inventory, cashflow, and self-serve status checks, without paying endless per-seat SaaS fees.",
+      "description": "When spreadsheets break, when generic SaaS CRM fits, and when a custom repair shop CRM pays off. Practical lessons from running TMV Hub daily in our own service business.",
+      "category": "Custom CRM",
+      "tags": [
+        "Custom CRM",
+        "Repair Shop",
+        "TMV Hub",
+        "Operations"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "marketplace-unit-economics-net-profit-analytics",
+      "altSlug": "yunit-ekonomika-wildberries-chistaya-pribyl",
+      "title": "Marketplace Unit Economics: How to Track Real Net Profit per SKU Beyond Revenue",
+      "tldr": "Marketplace dashboards report gross sales, not real earnings. True net profit per SKU appears only after subtracting COGS, platform commissions, outbound and return logistics, storage, ad spend, payment fees, and taxes. A spreadsheet works for a small catalog, but drifts out of sync as fees and rates shift; at scale you need live API recalculation, the approach built into Valyx.",
+      "description": "Why marketplace revenue misleads sellers, what sits between gross sales and real net profit per SKU, and when spreadsheets fall behind API analytics. Lessons from Valyx.",
+      "category": "Analytics",
+      "tags": [
+        "Marketplace Analytics",
+        "Unit Economics",
+        "Net Profit",
+        "Valyx",
+        "E-commerce"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "supplier-price-sheet-sync-automation",
+      "altSlug": "avtoobnovlenie-cen-iz-prajsa-postavshchika",
+      "title": "Supplier Price Sheet Sync: How to Automate Storefront and Classifieds Pricing",
+      "tldr": "Automated supplier price sync runs as a repeatable pipeline: a bot pulls the incoming sheet, applies tiered margin rules, and updates your storefront, messenger bot, and classifieds feed on schedule. In ProGadget this runs at 09:00, 14:00, and 19:00 daily, while broken sheets or price spikes pause publication and alert the owner in Telegram.",
+      "description": "Automate supplier price sheets across your storefront, bot, and classifieds listings: SKU mapping, margin rules, anomaly guardrails, and 3x daily sync.",
+      "category": "Automation",
+      "tags": [
+        "Price Sync",
+        "Supplier Feeds",
+        "Classifieds Automation",
+        "Margin Rules"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    }
+  ]
+}

@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5175 --host",
-    "build": "vite build",
+    "dev": "node scripts/build-blog.mjs --index-only && vite --port 5175 --host",
+    "build:blog:index": "node scripts/build-blog.mjs --index-only",
+    "build:blog:dist": "node scripts/build-blog.mjs --emit-dist",
+    "build": "node scripts/build-blog.mjs --index-only && vite build && node scripts/build-blog.mjs --emit-dist",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "preview": "vite preview --port 5175"
   },
   "dependencies": {

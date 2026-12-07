@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { CONTACTS, CONTENT } from './data/content';
+import blogIndex from './data/blogIndex.json';
 import { assetUrl, getInitialLang } from './i18n';
 import { EngineeringFieldCanvas } from './components/EngineeringFieldCanvas';
 import { PondexHeroStage } from './components/PondexHeroStage';
@@ -9,7 +10,7 @@ import { SpotlightMedia } from './components/SpotlightMedia';
 import { DemoAudit } from './components/DemoAudit';
 import { TmvLogo } from './components/TmvLogo';
 
-const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about'];
+const NAV_HREFS = ['#work', '#bots', '#demo-audit', '#prices', '#about', './blog/'];
 const BOT_IDS = ['all', 'sales', 'ops', 'content'];
 const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
 const LEAD_ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || 'https://labs.tmvshot.app/api/lead';
@@ -102,6 +103,7 @@ export default function App() {
   }, []);
 
   const copy = CONTENT[lang];
+  const blogPosts = (blogIndex?.[lang] || []).slice(0, 2);
   const closeCase = useCallback(() => {
     const video = caseVideoRef.current;
     if (video) {
@@ -554,12 +556,12 @@ export default function App() {
                         <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
                         <span>{c.res}</span>
                       </div>
-                      {c.video && lang === 'en' && (
+                      {c.video && (
                         <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
                           <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
                             <path d="M5.5 3.5L12 8l-6.5 4.5v-9Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
                           </svg>
-                          Demo
+                          {lang === 'en' ? 'Demo' : 'Демо'}
                         </span>
                       )}
                     </div>
@@ -827,6 +829,67 @@ export default function App() {
         </div>
       </section>
 
+      {/* 6.5 BLOG PREVIEW */}
+      {blogPosts.length > 0 && (
+        <section id="blog" className="map-crosshair overflow-x-clip px-5 sm:px-10 py-14 sm:py-20 border-t border-[var(--border)] scroll-mt-24">
+          <div className="mx-auto w-full max-w-[1360px]">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-10 pb-6 border-b border-[var(--border)]">
+              <div>
+                <p className="inline-flex items-center gap-2 font-telemetry text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent)] mb-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <span>{copy.blogEyebrow}</span>
+                </p>
+                <h2 className="font-editorial text-[34px] sm:text-[48px] font-normal leading-[1.06] tracking-[-0.028em] text-[var(--ink)]">
+                  {copy.blogTitle}
+                </h2>
+              </div>
+              <div className="flex flex-col sm:items-end gap-3 max-w-[440px]">
+                <p className="text-[15px] leading-relaxed text-[var(--ink-soft)] sm:text-right">
+                  {copy.blogSub}
+                </p>
+                <a
+                  href="./blog/"
+                  className="inline-flex items-center gap-1.5 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)] hover:underline underline-offset-4"
+                >
+                  <span>{copy.blogAll}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="studio-board grid grid-cols-1 md:grid-cols-2">
+              <span className="board-cross -top-[6px] -right-[4px]" aria-hidden="true">+</span>
+              <span className="board-cross -bottom-[6px] -left-[4px]" aria-hidden="true">+</span>
+              <span className="board-cross -bottom-[6px] -right-[4px]" aria-hidden="true">+</span>
+              {blogPosts.map((post) => (
+                <article key={post.slug} className="studio-slot bg-[var(--surface)]/65 hover:bg-[var(--surface)]">
+                  <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
+                  <a href={`./blog/${post.slug}/`} className="group flex flex-col justify-between h-full p-6 sm:p-8 gap-5">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                        <span className="text-[var(--accent)]">{post.category}</span>
+                        <span className="h-1 w-1 rounded-full bg-[var(--ink-muted)] inline-block" />
+                        <span>{post.readingTime} {copy.blogMin}</span>
+                      </div>
+                      <h3 className="mt-3 font-editorial text-[24px] sm:text-[28px] font-normal leading-[1.15] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--ink-soft)]">
+                        {post.tldr}
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink)] group-hover:text-[var(--accent)]">
+                      <span>{copy.blogRead}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 7. FINAL CONTACT + FOOTER */}
       <section id="contact" className="px-5 sm:px-10 pt-6 pb-12 scroll-mt-24">
         <div className="mx-auto w-full max-w-[1360px] rounded-[22px] bg-[var(--dark-bg)] border border-[var(--dark-border)] text-[var(--dark-ink)] p-8 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
@@ -912,6 +975,9 @@ export default function App() {
             <TmvLogo className="h-[13px] w-auto text-[var(--ink)]" />
             <span>{copy.footerName}</span>
           </span>
+          <a href="./blog/" className="hover:text-[var(--ink)]">
+            {copy.footerBlog.toUpperCase()}
+          </a>
           <a href={CONTACTS.tg} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink)]">
             TELEGRAM {CONTACTS.tgHandle.toUpperCase()}
           </a>
