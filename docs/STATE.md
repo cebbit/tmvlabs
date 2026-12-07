@@ -28,6 +28,8 @@
 - Собраны и подключены 3 RU видео-демо с озвучкой и титрами (`ru-tmv-hub.mp4`, `ru-valyx.mp4`, `ru-ai-bot.mp4`, 1920x1080) для карточек `#work` и модалок; убраны устаревшие немые `aksinya.mp4`/`proservice.mp4` из RU-кейсов (симметрия с EN: ровно 3 видео-демо + 5 чистых скринов).
 - Собран статический SEO/GEO-блог RU+EN (`content/blog/`, `site-react/scripts/build-blog.mjs`, `docs/SEO-BLOG-WORKFLOW.md`): по 2 статьи RU и EN, превью-блок на главной, `robots.txt`, `sitemap.xml`, `rss.xml`, `llms.txt`, JSON-LD, hreflang и раздельные бандлы `dist/` и `dist-en/`.
 - Добавлен автоаудит `npm run verify:seo` (`site-react/scripts/verify-seo.mjs`, PASS 0 errors + мутационный тест 7/7) и пройден полный Playwright + визуальный QC desktop/mobile (устранён белый кадр `Aksinya Pro` и 0px padding `.article-shell` на статьях, все 16 карточек и статьи проверены глазами). Готово в `polish/site-v`, прод не тронут до «выкатывай».
+- Пересобраны RU видео-демо и постер демо-бота (`site-react/public/assets/videos/ru-progadget-bot.mp4` 1920x1080 11.27с + `site-react/public/assets/shots/progadget-bot.jpg` 1600x1000) в стиле Swiss Topo Editorial без английских блоков и обрезки, обновлён кейс №7 (`progadget-site.jpg`, экран ProService без кирпичного здания), пройдена приёмка в Chrome desktop `1440x900` и mobile `390x844` (0 ошибок консоли, `overflowX=false`, Hero Slide 2 без наезда на чат), запушено в `polish/site-v` (`e45ec60`).
+- Задача на SEO/GEO-продвижение и написание статей через Яндекс.Вордстат для обоих сайтов (`tmvlabs.ru` и `labs.tmvshot.app`) передана в проект `proservice-articles` (чат `2ee2eec9-3c47-4db7-a4cb-07341894bc7a`).
 
 ## Сделано 06.12.2026
 - Внедрён, проверен глазами в Chrome (`consoleErrors=0`, HTTP 200 по всем иконкам) и выкачен финальный логотип `TMV` + веб-иконки на все три живых площадки: `https://tmvlabs.ru/`, `https://tmvlabs.ru/en/` (`main` `170c2fb`) и `https://labs.tmvshot.app/` (`de:/var/www/labs-tmvshot/`). Обновлены и проверены глазами баннеры X (`assets/social/x-banner-1500x500.png`) и LinkedIn (`assets/social/linkedin-banner-1584x396.png`) с новым логотипом `TMV` и URL `labs.tmvshot.app`.
@@ -42,8 +44,8 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. После просмотра 3 RU видео-демо и превью блога владельцем и команды «выкатывай» выкатить изменения `polish/site-v` на `tmvlabs.ru` (`main`) и `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/` из `dist-en/`).
-2. Расширять SEO/GEO-блог новыми экспертными статьями по пайплайну `docs/SEO-BLOG-WORKFLOW.md` и добавлять кейсы/темы.
+1. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`, альтернативы в `/Users/tmv1301/.gemini/antigravity/brain/babc02e4-8bf6-41d7-b836-736e058252fc/scratch/candidates/`) и после команды «выкатывай» выкатить `polish/site-v` на `tmvlabs.ru` (`main`) и `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/` из `dist-en/`).
+2. Вести расширение SEO/GEO-блога через Яндекс.Вордстат в проекте `proservice-articles` (`docs/SEO-BLOG-WORKFLOW.md`).
 3. Продолжать докручивать тексты/конверсию бота и форм по первым реальным заявкам.
 
 ## Зафиксированные решения владельца
