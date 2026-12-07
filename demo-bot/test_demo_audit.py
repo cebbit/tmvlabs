@@ -153,3 +153,119 @@ def test_invalid_inputs_and_source_copy():
         text = source.read_text()
         assert "\u2014" not in text
         assert "tmv" + "1301" not in text
+
+
+def test_event_log_disabled_by_default(monkeypatch, tmp_path):
+    import event_log
+
+    monkeypatch.delenv(event_log.ENV_LOG_DB_PATH, raising=False)
+    event_log.reset_event_logger()
+    assert event_log.record_event(101, "user", "start lang=ru", {"step": "start"}) is False
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_event_log_append_only_funnel_and_isolation(monkeypatch, tmp_path):
+    import sqlite3
+    import event_log
+
+    db_path = tmp_path / "demo_events.sqlite3"
+    monkeypatch.setenv(event_log.ENV_LOG_DB_PATH, str(db_path))
+    event_log.reset_event_logger()
+
+    class FakeMsg:
+        def __init__(self, user_id, text="/start ru"):
+            self.text = text
+            self.from_user = SimpleNamespace(id=user_id, language_code="ru", full_name="Test", username="tester")
+            self.answered = []
+            self.edited = []
+            self.reply_markup = None
+
+        async def answer(self, text, reply_markup=None):
+            self.answered.append((text, reply_markup))
+
+        async def edit_text(self, text, reply_markup=None, disable_web_page_preview=False):
+            self.edited.append((text, reply_markup))
+
+        async def edit_reply_markup(self, reply_markup=None):
+            self.reply_markup = reply_markup
+
+    class FakeCb:
+        def __init__(self, user_id, data):
+            self.data = data
+            self.from_user = SimpleNamespace(id=user_id, language_code="ru", full_name="Test", username="tester")
+            self.message = FakeMsg(user_id)
+            self.alert = None
+
+        async def answer(self, text=None, show_alert=False):
+            self.alert = (text, show_alert)
+
+    async def pulse_ok(card):
+        return True
+
+    monkeypatch.setattr(demo_bot, "_deliver_pulse", pulse_ok)
+
+    try:
+        # User 101 passes full funnel; user 202 starts in EN
+        asyncio.run(demo_bot.on_start(FakeMsg(101, "/start ru")))
+        asyncio.run(demo_bot.on_callback(FakeCb(101, "n:ru:shop"), SimpleNamespace()))
+        asyncio.run(demo_bot.on_callback(FakeCb(101, "p:ru:shop:night"), SimpleNamespace()))
+        asyncio.run(demo_bot.on_callback(FakeCb(101, "v:ru:shop:night:mid"), SimpleNamespace()))
+        asyncio.run(demo_bot.on_callback(FakeCb(101, "lead:ru:shop:night:mid"), SimpleNamespace()))
+        asyncio.run(demo_bot.on_start(FakeMsg(202, "/start en")))
+
+        assert db_path.exists()
+        store = event_log._get_store()
+        from raw_log_memory import AgentMemoryToolkit
+
+        tk101 = AgentMemoryToolkit(store, bound_entity_id="tg:101")
+        recent_101 = tk101.get_recent(limit=10)
+        assert len(recent_101) == 5
+        assert [ev.meta["step"] for ev in recent_101] == ["start", "niche", "pain", "result", "lead"]
+        assert recent_101[-1].meta["delivered"] is True
+        assert all(ev.entity_id == "tg:101" for ev in recent_101)
+        assert tk101.search_log(query="lead_delivered")[0].event.id == recent_101[-1].id
+
+        tk202 = AgentMemoryToolkit(store, bound_entity_id="tg:202")
+        recent_202 = tk202.get_recent(limit=10)
+        assert len(recent_202) == 1
+        assert recent_202[0].meta == {"step": "start", "lang": "en"}
+
+        # Missing user_id must be skipped instead of merging into a shared bucket
+        assert event_log.record_event(None, "user", "anon_step", {"step": "anon"}) is False
+
+        # Secret keys must be stripped before writing
+        assert event_log.record_event(101, "event", "meta_check", {"step": "test", "bot_token": "SECRET"}) is True
+        latest = tk101.get_recent(limit=1)[0]
+        assert "bot_token" not in latest.meta
+
+        # Append-only trigger blocks direct SQL UPDATE/DELETE
+        with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+            store._conn.execute("DELETE FROM memory_events WHERE id = 1")
+    finally:
+        event_log.reset_event_logger()
+
+
+def test_event_log_failure_never_breaks_bot_handlers(monkeypatch):
+    import event_log
+
+    class BrokenStore:
+        def append_event(self, **kwargs):
+            raise RuntimeError("read-only filesystem")
+
+    monkeypatch.setattr(event_log, "_get_store", lambda: BrokenStore())
+
+    class FakeMsg:
+        text = "/start ru"
+        from_user = SimpleNamespace(id=303, language_code="ru")
+
+        def __init__(self):
+            self.sent = []
+
+        async def answer(self, text, reply_markup=None):
+            self.sent.append(text)
+
+    msg = FakeMsg()
+    asyncio.run(demo_bot.on_start(msg))
+    assert len(msg.sent) == 1
+    assert "TMV Labs" in msg.sent[0]
+

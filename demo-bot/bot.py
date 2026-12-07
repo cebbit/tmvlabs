@@ -14,6 +14,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import BotCommand, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from audit_engine import build_audit, format_telegram_report, get_niches, get_pains, get_volumes
+from event_log import record_event
 
 router = Router()
 logger = logging.getLogger(__name__)
@@ -73,6 +74,8 @@ def _step(lang: str, number: int) -> str:
 
 
 async def _start(message: Message, lang: str) -> None:
+    user_id = getattr(message.from_user, "id", None)
+    record_event(user_id, "user", f"start lang={lang}", {"step": "start", "lang": lang})
     intro = ("<b>Демо-аудит автоматизации за 30 секунд (TMV Labs)</b>\n\nОтветь на 3 вопроса кнопками: покажу подходящий формат, оценку экономии времени и бюджет.\n\n" if lang == "ru" else "<b>30-second workflow audit (TMV Labs)</b>\n\nPick three answers to get a suggested solution, an illustrative time-saving estimate, and a starting budget.\n\n")
     await message.answer(intro + _step(lang, 1), reply_markup=kb_niches(lang))
 
@@ -117,26 +120,37 @@ async def _deliver_pulse(card: str) -> bool:
 async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
     data = cb.data or ""
     parts = data.split(":")
+    user_id = getattr(cb.from_user, "id", None)
     try:
         if data == "noop":
             await cb.answer()
             return
         if len(parts) == 2 and parts[0] == "lang" and parts[1] in ("ru", "en"):
             lang = parts[1]
+            record_event(user_id, "user", f"switch_lang lang={lang}", {"step": "lang", "lang": lang})
             await cb.message.edit_text(_step(lang, 1), reply_markup=kb_niches(lang))
         elif len(parts) == 3 and parts[0] == "back" and parts[1] in ("ru", "en") and parts[2] == "n":
             lang = parts[1]
+            record_event(user_id, "user", f"restart lang={lang}", {"step": "back", "lang": lang})
             await cb.message.edit_text(_step(lang, 1), reply_markup=kb_niches(lang))
         elif len(parts) == 3 and parts[0] == "n" and parts[1] in ("ru", "en") and parts[2] in dict(get_niches(parts[1])):
             lang, niche = parts[1:]
+            record_event(user_id, "user", f"niche={niche} lang={lang}", {"step": "niche", "lang": lang, "niche": niche})
             await cb.message.edit_text(_step(lang, 2), reply_markup=kb_pains(lang, niche))
         elif len(parts) == 4 and parts[0] == "p" and parts[1] in ("ru", "en") and parts[2] in dict(get_niches(parts[1])) and parts[3] in dict(get_pains(parts[1])):
             lang, niche, pain = parts[1:]
+            record_event(user_id, "user", f"niche={niche} pain={pain} lang={lang}", {"step": "pain", "lang": lang, "niche": niche, "pain": pain})
             await cb.message.edit_text(_step(lang, 3), reply_markup=kb_volumes(lang, niche, pain))
         elif len(parts) == 5 and parts[0] in ("v", "lead") and parts[1] in ("ru", "en"):
             lang, niche, pain, volume = parts[1:]
             res = build_audit(niche, pain, volume, lang)
             if parts[0] == "v":
+                record_event(
+                    user_id,
+                    "event",
+                    f"audit_shown niche={niche} pain={pain} volume={volume} lang={lang}",
+                    {"step": "result", "lang": lang, "niche": niche, "pain": pain, "volume": volume, "saved_hours_month": res.saved_hours_month},
+                )
                 await cb.message.edit_text(format_telegram_report(res), reply_markup=kb_result(lang, niche, pain, volume, res.tg_url), disable_web_page_preview=True)
             else:
                 user = cb.from_user
@@ -151,6 +165,12 @@ async def on_callback(cb: CallbackQuery, bot: Bot) -> None:
                         delivered = True
                     except Exception:
                         logger.error("Fallback lead delivery failed")
+                record_event(
+                    user_id,
+                    "event",
+                    f"lead_{'delivered' if delivered else 'failed'} niche={niche} pain={pain} volume={volume} lang={lang}",
+                    {"step": "lead", "lang": lang, "niche": niche, "pain": pain, "volume": volume, "delivered": delivered},
+                )
                 if delivered:
                     await cb.message.edit_reply_markup(reply_markup=kb_result(lang, niche, pain, volume, res.tg_url, sent=True))
                     await cb.answer("Расчёт передан Максиму" if lang == "ru" else "Estimate sent to Maxim", show_alert=True)
