@@ -143,12 +143,12 @@ export const ALL_BOTS = [
 
 export const CASES = [
   { name: 'TMV Hub', kind: 'CRM-система', task: 'Ремонты, клиенты и касса сервиса жили в тетради и мессенджерах.', did: 'CRM под процесс сервиса: приём, статусы, запчасти, деньги.', res: 'Прибыль, заказы и склад сервиса в одном окне', shot: './assets/shots/tmvhub.jpg', video: './assets/videos/ru-tmv-hub.mp4' },
-  { name: 'Бот продаж ПроГаджет', kind: 'ИИ-бот и прайсы', task: 'Цены поставщика менялись чаще, чем успевали руками.', did: 'Бот берёт прайс, ставит наценку и обновляет витрину 3 раза в день.', res: 'Витрина без ручной работы', shot: './assets/shots/progadget-bot.jpg' },
+  { name: 'Демо-бот и квиз в Telegram', kind: 'Бот заявок', task: 'Клиенту нужен быстрый способ описать свою задачу.', did: 'Демо-бот TMV Labs задаёт 3 вопроса о нише, проблеме и потоке обращений.', res: 'Персональный план автоматизации прямо в Telegram', shot: './assets/shots/progadget-bot.jpg', video: './assets/videos/ru-progadget-bot.mp4' },
   { name: 'Авито-автоматизация', kind: 'ИИ-бот 24/7', task: 'Объявления расходились с сайтом, вопросы ночью оставались без ответа.', did: 'Сверка объявлений и цен с сайтом, ИИ-ответы клиентам.', res: 'Актуальные цены и ответы 24/7 без ручной сверки', shot: './assets/shots/ai-sales-agent-ru.jpg', video: './assets/videos/ru-ai-bot.mp4' },
   { name: 'Valyx', kind: 'Аналитика WB', task: 'Продавец Wildberries видел выручку, но не прибыль.', did: 'Аналитика прибыли после комиссий, эквайринга и расходов.', res: 'Чистая прибыль по каждому каналу', shot: './assets/shots/valyx-real.jpg', video: './assets/videos/ru-valyx.mp4' },
   { name: 'Гаджет Про', kind: 'Сайт и боты', task: 'Магазину техники нужны продажи в мессенджерах и опт без ручной рассылки.', did: 'Боты в Telegram и MAX, опт-фид, автопостинг.', res: 'Сайт и витрина магазина техники', shot: './assets/shots/gadget-pro.jpg' },
   { name: 'Аксинья Про', kind: 'Сайт уроков', task: 'Онлайн-урокам нужен свой сайт.', did: 'Сайт онлайн-уроков aksinyapro.ru.', res: 'Живой сайт онлайн-уроков', shot: './assets/shots/aksinya.jpg' },
-  { name: 'Сайты ПроГаджет и ProService (TMV Repair)', kind: 'Сайты и SEO', task: 'Клиенты искали сервис в поиске и на картах.', did: 'Сайты магазина и сервиса proserviceul.ru со статьями для Яндекса.', res: 'Клиенты из поиска, а не только из рекламы', shot: './assets/shots/tmv-repair.jpg' },
+  { name: 'Сайты ПроГаджет и ProService (TMV Repair)', kind: 'Сайты и SEO', task: 'Клиенты искали сервис в поиске и на картах.', did: 'Сайты магазина и сервиса proserviceul.ru со статьями для Яндекса.', res: 'Клиенты из поиска, а не только из рекламы', shot: './assets/shots/progadget-site.jpg' },
   { name: 'Контент-конвейер', kind: 'Контент-бот', task: 'Ролики снимались, но выходили нерегулярно.', did: 'Записал видео за 15 минут, система публикует везде по расписанию.', res: 'Telegram, MAX, Instagram, YouTube, ВК', shot: './assets/shots/content-hub.jpg' },
 ];
 
@@ -267,8 +267,8 @@ export const CONTENT = {
       },
       {
         id: 'bot-ru',
-        shot: 'assets/shots/tmv-repair.jpg',
-        alt: 'Сайт и сервис ПроГаджет и ProService',
+        shot: 'assets/shots/progadget-bot.jpg',
+        alt: 'Живой ИИ-бот и автоматизация TMV Labs',
         tone: 'green',
         leadBefore: 'Сайты и ИИ-боты отвечают клиентам ночью и ',
         leadMark: 'приводят заявки из поиска и карт',
