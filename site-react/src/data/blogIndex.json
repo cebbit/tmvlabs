@@ -71,6 +71,60 @@
       "author": "Максим Тищенко"
     },
     {
+      "slug": "geo-optimizaciya-sajta-dlya-nejrosetej",
+      "altSlug": "geo-optimization-ai-search-websites",
+      "title": "GEO-оптимизация сайта для нейросетей: как подготовить структуру, разметку и llms.txt",
+      "tldr": "Чтобы сайт попадал в ответы ChatGPT, Perplexity, Google AI Overviews и Алисы AI, нужны статический HTML без зависимости от JS, answer-first блок TL;DR на 35-65 слов, разметка JSON-LD, чистые canonical и взаимный hreflang, sitemap.xml и llms.txt. Это базовая SEO-гигиена плюс машиночитаемая структура, без гарантий цитирования.",
+      "description": "Как подготовить сайт к ответам ChatGPT, Perplexity, Google AI Overviews и Алисы AI: статический HTML, TL;DR, JSON-LD, canonical, hreflang и llms.txt.",
+      "category": "SEO и GEO",
+      "tags": [
+        "GEO",
+        "продвижение сайта в нейросетях",
+        "SEO",
+        "llms.txt",
+        "Schema.org"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "kontent-zavod-avtoposting-soglasovanie-telegram",
+      "altSlug": "content-pipeline-telegram-approval-autoposting",
+      "title": "Контент-завод для бизнеса: автопостинг в 5 площадок с согласованием в Telegram",
+      "tldr": "Контент-завод - это конвейер, где владелец сдаёт один исходник, система собирает черновики под форматы площадок, присылает карточку на согласование одной кнопкой в Telegram и после одобрения публикует по расписанию сразу в Telegram, MAX, Instagram, YouTube и ВК. Объём и цена фиксируются до старта на разборе.",
+      "description": "Как работает контент-завод: один исходник за 15 минут, черновики под форматы, согласование кнопкой в Telegram и автопостинг в 5 площадок.",
+      "category": "Автоматизация",
+      "tags": [
+        "контент-завод",
+        "автопостинг",
+        "Telegram",
+        "Telegram-бот",
+        "ИИ-контент"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "sozdanie-sajta-dlya-malogo-biznesa",
+      "altSlug": "lead-generation-website-small-business",
+      "title": "Создание сайта для малого бизнеса: как сделать инструмент заявок, а не мёртвую визитку",
+      "tldr": "Рабочий сайт для малого бизнеса - это не визитка, а точка приёма заявок: ясный оффер, форма или квиз, мгновенные заявки в Telegram и CRM, Яндекс Метрика и статьи для поиска. Сайт-визитка в TMV Labs стоит от 15 000 ₽ (3-5 дней), лендинг с приёмом заявок - от 30 000 ₽ (5-10 дней). Состав и цена фиксируются до старта.",
+      "description": "Чем рабочий сайт с заявками, аналитикой и связкой с CRM отличается от пустой визитки: состав, цены от 15 000 ₽, сроки от 3 дней и чеклист до старта.",
+      "category": "Сайты",
+      "tags": [
+        "создание сайта",
+        "сайт для бизнеса",
+        "лендинг",
+        "сайт-визитка",
+        "заявки из поиска"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
       "slug": "yunit-ekonomika-wildberries-chistaya-pribyl",
       "altSlug": "marketplace-unit-economics-net-profit-analytics",
       "title": "Юнит-экономика Wildberries: как видеть чистую прибыль по товарам, а не выручку",
@@ -126,6 +180,24 @@
       "author": "Maxim Tishchenko"
     },
     {
+      "slug": "content-pipeline-telegram-approval-autoposting",
+      "altSlug": "kontent-zavod-avtoposting-soglasovanie-telegram",
+      "title": "Automated Content Pipeline: One-Tap Telegram Approval and Multi-Platform Publishing",
+      "tldr": "An automated content pipeline turns one source clip into scheduled posts across 5 platforms: the system drafts platform-specific copy, sends a one-tap approval card in Telegram, and publishes on schedule to YouTube Shorts, Instagram Reels, Telegram, LinkedIn, and X. Exact scope and price are fixed upfront on a 15-minute call.",
+      "description": "How an automated content pipeline works: record one clip in 15 minutes, approve drafts with one tap in Telegram, and publish across 5 platforms on schedule.",
+      "category": "Automation",
+      "tags": [
+        "content pipeline",
+        "auto-posting",
+        "Telegram bot",
+        "AI content",
+        "social media automation"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
+    {
       "slug": "custom-crm-repair-shop",
       "altSlug": "crm-dlya-servisnogo-centra",
       "title": "Custom CRM for a Repair Shop: Spreadsheets vs Off-the-Shelf SaaS vs Tailored Ops System",
@@ -140,6 +212,42 @@
       ],
       "publishedAt": "2026-12-07",
       "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "geo-optimization-ai-search-websites",
+      "altSlug": "geo-optimizaciya-sajta-dlya-nejrosetej",
+      "title": "GEO Optimization for AI Search: Practical Architecture, Schema, and llms.txt",
+      "tldr": "To earn citations in ChatGPT, Perplexity, and Google AI Overviews, a page needs static HTML with no JS crawler wall, a 35-65 word answer-first TL;DR, full JSON-LD, clean canonical and reciprocal hreflang, sitemap.xml, and llms.txt. It is solid SEO hygiene plus machine-readable structure, with no citation guarantees.",
+      "description": "How to prepare a website for ChatGPT, Perplexity, and Google AI Overviews: static HTML, answer-first TL;DR, JSON-LD, clean canonical, hreflang, and llms.txt.",
+      "category": "SEO & GEO",
+      "tags": [
+        "GEO optimization",
+        "AI search",
+        "llms.txt",
+        "JSON-LD",
+        "technical SEO"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "lead-generation-website-small-business",
+      "altSlug": "sozdanie-sajta-dlya-malogo-biznesa",
+      "title": "Lead-Generation Website for Small Business: Architecture That Captures Clients, Not Just Views",
+      "tldr": "A lead-generation website for a small business needs more than a static company overview: a sharp offer, forms or a quiz, instant Telegram alerts, CRM routing, and analytics. At TMV Labs a Business Website starts from $800 (3-5 days) and a Lead-Gen Landing + CRM from $1,200 (5-10 days). Scope and price are fixed upfront.",
+      "description": "What separates a lead-generation website from a static brochure: forms, Telegram and CRM routing, analytics. Business sites from $800 in 3-5 days.",
+      "category": "Websites",
+      "tags": [
+        "business website",
+        "lead generation",
+        "landing page",
+        "small business",
+        "CRM integration"
+      ],
+      "publishedAt": "2026-12-07",
+      "readingTime": 7,
       "author": "Maxim Tishchenko"
     },
     {
