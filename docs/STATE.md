@@ -24,6 +24,7 @@
 
 - Запущен двуязычный Telegram демо-бот `@tmvlabs_demo_bot` (`de:tmvlabs-demo-bot.service`, `aiogram 3.31.0`, RU+EN 150 комбинаций, доставка лидов в Пульс, команды `/start`, `/ru`, `/en` и RU/EN описания в Bot API).
 - В блок `DemoAudit` на `tmvlabs.ru`, `tmvlabs.ru/en/` (`main` `178dfea`) и `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/`) добавлена кнопка «Открыть в Telegram-боте» / «Try in Telegram bot» (`?start=ru` и `?start=en`), проверено в живом Chrome (`consoleErrors=0`).
+- В `demo-videos/` заменён домен в аутро с `tmvlabs.ru/en` на `labs.tmvshot.app` (во всех 3 HTML-шаблонах), перерендерены `en-tmv-hub.mp4` и `en-valyx.mp4`, проверены финальные кадры глазами и выкачены на `labs.tmvshot.app` (бэкап `de:/tmp/tmvlabs-videos-backup-20261207/`). Опубликованный в X/LinkedIn `en-ai-bot.mp4` не тронут.
 
 ## Сделано 06.12.2026
 - Внедрён, проверен глазами в Chrome (`consoleErrors=0`, HTTP 200 по всем иконкам) и выкачен финальный логотип `TMV` + веб-иконки на все три живых площадки: `https://tmvlabs.ru/`, `https://tmvlabs.ru/en/` (`main` `170c2fb`) и `https://labs.tmvshot.app/` (`de:/var/www/labs-tmvshot/`). Обновлены и проверены глазами баннеры X (`assets/social/x-banner-1500x500.png`) и LinkedIn (`assets/social/linkedin-banner-1584x396.png`) с новым логотипом `TMV` и URL `labs.tmvshot.app`.
