@@ -24,6 +24,7 @@
   - LinkedIn (`maxim-tishchenko-ai`): пост с видео `https://www.linkedin.com/feed/update/urn:li:activity:7536088034941886467/` (абзацы, видео 0:22, ссылки на бота и `labs.tmvshot.app`, хэштеги `#CustomCRM #SaaS #Founders`).
 - Следующий ролик в очереди на публикацию в X и LinkedIn: **Valyx** (`demo-videos/out/02-valyx.mp4`, пакет в `~/Documents/TMV Labs Content/02-ready/03-valyx/`).
 - Создана постоянная папка контент-конвейера `~/Documents/TMV Labs Content` (`AGENTS.md`, `STATE.md`, `QUEUE.md`, `PUBLISHED.md`, `01-plan/`, `02-ready/`, `03-published/`, `04-assets/`), зафиксированы оба вышедших выпуска (`01 AI Sales Agent` и `02 TMV Hub`).
+- В `~/Documents/TMV Labs Content/02-ready/` заготовлены 2 черновика (`status: draft`, ничего не публиковалось): `03-valyx` (`02-valyx.mp4` + `post.md` + `manifest.json`) и `04-positioning` (`labs-hero.png` + `post.md` в настоящем времени + `manifest.json`).
 
 ## Сделано 07.12.2026
 - Опубликован первый ролик серии (01 AI Sales Agent, `demo-videos/out/03-ai-bot.mp4`, 20.9 сек) в X (`https://x.com/cebbit/status/2129840713202372834`, реплай `https://x.com/cebbit/status/2129840715807277383`) и LinkedIn (`https://www.linkedin.com/feed/update/urn:li:activity:7535606640260280320/`).
@@ -59,9 +60,10 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`, альтернативы в `/Users/tmv1301/.gemini/antigravity/brain/babc02e4-8bf6-41d7-b836-736e058252fc/scratch/candidates/`), при смене пересобрать и выкатить.
-2. Вести расширение SEO/GEO-блога через Яндекс.Вордстат в проекте `proservice-articles` (`docs/SEO-BLOG-WORKFLOW.md`) в ритме 1-2 хорошие статьи (пары RU+EN) в неделю (правило владельца от 07.12.2026).
-3. Продолжать докручивать тексты/конверсию бота и форм по первым реальным заявкам.
+1. Согласовать с владельцем и после явного «да» опубликовать в X и LinkedIn выпуски `03-valyx` (ориентир 09-10.12) и `04-positioning` (ориентир 11-12.12, уточнить формат визуала: скрин сайта, живые фото или нарезка видео).
+2. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`, альтернативы в `/Users/tmv1301/.gemini/antigravity/brain/babc02e4-8bf6-41d7-b836-736e058252fc/scratch/candidates/`), при смене пересобрать и выкатить.
+3. Вести расширение SEO/GEO-блога через Яндекс.Вордстат в проекте `proservice-articles` (`docs/SEO-BLOG-WORKFLOW.md`) в ритме 1-2 хорошие статьи (пары RU+EN) в неделю (правило владельца от 07.12.2026).
+4. Продолжать докручивать тексты/конверсию бота и форм по первым реальным заявкам.
 
 ## Зафиксированные решения владельца
 - 07.12.2026 (ритм блога): после выката Партии 2 (8 пар RU+EN) выпускать далее по 1-2 хорошие статьи в неделю.
