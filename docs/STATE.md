@@ -1,5 +1,5 @@
 # STATE: tmvlabs.ru
-Обновлено: 07.12.2026
+Обновлено: 08.12.2026
 
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
@@ -16,6 +16,12 @@
 - Первый экран (`PondexHeroStage` + `EngineeringFieldCanvas`): топографическое инженерное поле и плавный автоперелив 4 сцен-стендов каждые 5.5 с (`СТЕНД` в RU / `STAGE` в EN).
 - Контент и разделы: 8 живых кейсов (3 RU+EN озвученных видео-демо с меткой `▷ ДЕМО` / `▷ DEMO` + 5 скриншотов и модалки кейсов), индекс систем и ботов, блок цен, «Демо-аудит за 30 секунд» (`DemoAudit.jsx`), блок доверия ПроГаджет, превью и статический SEO/GEO-блог (`/blog/` и `/en/blog/`), финал со связью в `@cebbit`.
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
+
+## Сделано 08.12.2026
+- Опубликован и проверен живьём второй ролик серии (TMV Hub, `demo-videos/out/01-tmv-hub.mp4`, 22 сек, аутро `labs.tmvshot.app` + `@cebbit`) на обеих англоязычных площадках:
+  - X (`@cebbit`): основной пост `https://x.com/cebbit/status/2130322361719112109` и реплай со ссылками на `@tmvlabs_demo_bot?start=en` и `https://labs.tmvshot.app/` (`https://x.com/cebbit/status/2130322698329035231`); проверено, что абзацы не склеены, видео проигрывается, лишних `t.co`-ссылок нет (предыдущие склеенные черновики удалены).
+  - LinkedIn (`maxim-tishchenko-ai`): пост с видео `https://www.linkedin.com/feed/update/urn:li:activity:7536088034941886467/` (абзацы, видео 0:22, ссылки на бота и `labs.tmvshot.app`, хэштеги `#CustomCRM #SaaS #Founders`).
+- Следующий ролик в очереди на публикацию в X и LinkedIn: **Valyx** (`demo-videos/out/02-valyx.mp4`).
 
 ## Сделано 07.12.2026
 - Подключена реальная отправка формы «Быстрый старт» / «Fast start» на RU и EN версиях (`https://tmvlabs.ru/`, `https://tmvlabs.ru/en/`, `https://labs.tmvshot.app/`) с доставкой в Telegram-бот Пульс.
