@@ -8,6 +8,7 @@
 - Приёмник заявок: `tmvlabs-leads.service` на `de` (`User=pulse`, `127.0.0.1:8795`, `POST https://labs.tmvshot.app/api/lead`, `GET /api/lead/health`, CORS для `tmvlabs.ru`, `www.tmvlabs.ru`, `labs.tmvshot.app`, лог `/srv/tmvlabs-leads/leads.jsonl`, доставка в Пульс через `/opt/pulse-bot/.env`).
 - Демо-бот: `@tmvlabs_demo_bot` («TmvLabs bot», id `9009407347`) работает на `de` как `tmvlabs-demo-bot.service` (`User=pulse`, `/opt/tmvlabs-demo-bot/`, `MemoryMax=320M`, RU+EN квиз за 30 секунд, доставка лидов в Пульс с fallback на `OWNER_CHAT_ID`).
 - Контакты везде единые: Telegram `@cebbit` (включая `site-react/` и `demo/index.html`).
+- Контент-конвейер X + LinkedIn: `/Users/tmv1301/Documents/TMV Labs Content` (отдельная рабочая папка без git; код, сайт и рендер видео остаются здесь в `tmvlabs`).
 
 ## Стек и дизайн (Swiss Topo Editorial)
 - Сборка: `site-react/` на Vite 6 + React 19 + Tailwind CSS v4 + Lenis + Lucide.
@@ -21,9 +22,11 @@
 - Опубликован и проверен живьём второй ролик серии (TMV Hub, `demo-videos/out/01-tmv-hub.mp4`, 22 сек, аутро `labs.tmvshot.app` + `@cebbit`) на обеих англоязычных площадках:
   - X (`@cebbit`): основной пост `https://x.com/cebbit/status/2130322361719112109` и реплай со ссылками на `@tmvlabs_demo_bot?start=en` и `https://labs.tmvshot.app/` (`https://x.com/cebbit/status/2130322698329035231`); проверено, что абзацы не склеены, видео проигрывается, лишних `t.co`-ссылок нет (предыдущие склеенные черновики удалены).
   - LinkedIn (`maxim-tishchenko-ai`): пост с видео `https://www.linkedin.com/feed/update/urn:li:activity:7536088034941886467/` (абзацы, видео 0:22, ссылки на бота и `labs.tmvshot.app`, хэштеги `#CustomCRM #SaaS #Founders`).
-- Следующий ролик в очереди на публикацию в X и LinkedIn: **Valyx** (`demo-videos/out/02-valyx.mp4`).
+- Следующий ролик в очереди на публикацию в X и LinkedIn: **Valyx** (`demo-videos/out/02-valyx.mp4`, пакет в `~/Documents/TMV Labs Content/02-ready/03-valyx/`).
+- Создана постоянная папка контент-конвейера `~/Documents/TMV Labs Content` (`AGENTS.md`, `STATE.md`, `QUEUE.md`, `PUBLISHED.md`, `01-plan/`, `02-ready/`, `03-published/`, `04-assets/`), зафиксированы оба вышедших выпуска (`01 AI Sales Agent` и `02 TMV Hub`).
 
 ## Сделано 07.12.2026
+- Опубликован первый ролик серии (01 AI Sales Agent, `demo-videos/out/03-ai-bot.mp4`, 20.9 сек) в X (`https://x.com/cebbit/status/2129840713202372834`, реплай `https://x.com/cebbit/status/2129840715807277383`) и LinkedIn (`https://www.linkedin.com/feed/update/urn:li:activity:7535606640260280320/`).
 - Подключена реальная отправка формы «Быстрый старт» / «Fast start» на RU и EN версиях (`https://tmvlabs.ru/`, `https://tmvlabs.ru/en/`, `https://labs.tmvshot.app/`) с доставкой в Telegram-бот Пульс.
 - На `de` развёрнут `lead-receiver/server.py` как systemd-сервис `tmvlabs-leads.service` (`127.0.0.1:8795`) и настроен Caddy-маршрут `/api/lead*` в `/etc/caddy/conf.d/labs-tmvshot.caddy` (бэкап в `/tmp/tmvlabs-backup-20261207/`). Проверены healthcheck, CORS preflight (`204` для `tmvlabs.ru`, `403` для посторонних), 15/15 unit-тестов.
 - Фронт пересобран и выкачен на `labs.tmvshot.app` (`de:/var/www/labs-tmvshot/`) и `tmvlabs.ru` (`main` `ceb5dde`). Живьём в Chrome отправлены тестовые заявки `[TEST EN]` с `labs.tmvshot.app` и `[ТЕСТ RU]` с `tmvlabs.ru`, обе записаны в `/srv/tmvlabs-leads/leads.jsonl` с `delivered: true` и подтверждены в UI.
