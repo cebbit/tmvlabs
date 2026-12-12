@@ -1,5 +1,5 @@
 # STATE: tmvlabs.ru
-Обновлено: 08.12.2026
+Обновлено: 12.12.2026
 
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
@@ -18,11 +18,14 @@
 - Контент и разделы: 8 живых кейсов (3 RU+EN озвученных видео-демо с меткой `▷ ДЕМО` / `▷ DEMO` + 5 скриншотов и модалки кейсов), индекс систем и ботов, блок цен, «Демо-аудит за 30 секунд» (`DemoAudit.jsx`), блок доверия ПроГаджет, превью и статический SEO/GEO-блог (`/blog/` и `/en/blog/`), финал со связью в `@cebbit`.
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
 
+## Сделано 12.12.2026
+- Вышел 03 Valyx (3/12). Проверены оба плеера, 24,4 с, readyState 4.
+- [X](https://x.com/cebbit/status/2131640034566500615), [ответ](https://x.com/cebbit/status/2131640287546249653), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7537406374348001280/).
+
 ## Сделано 08.12.2026
 - Опубликован и проверен живьём второй ролик серии (TMV Hub, `demo-videos/out/01-tmv-hub.mp4`, 22 сек, аутро `labs.tmvshot.app` + `@cebbit`) на обеих англоязычных площадках:
   - X (`@cebbit`): основной пост `https://x.com/cebbit/status/2130322361719112109` и реплай со ссылками на `@tmvlabs_demo_bot?start=en` и `https://labs.tmvshot.app/` (`https://x.com/cebbit/status/2130322698329035231`); проверено, что абзацы не склеены, видео проигрывается, лишних `t.co`-ссылок нет (предыдущие склеенные черновики удалены).
   - LinkedIn (`maxim-tishchenko-ai`): пост с видео `https://www.linkedin.com/feed/update/urn:li:activity:7536088034941886467/` (абзацы, видео 0:22, ссылки на бота и `labs.tmvshot.app`, хэштеги `#CustomCRM #SaaS #Founders`).
-- Следующий ролик в очереди на публикацию в X и LinkedIn: **Valyx** (`demo-videos/out/02-valyx.mp4`, пакет в `~/Documents/TMV Labs Content/02-ready/03-valyx/`).
 - Создана постоянная папка контент-конвейера `~/Documents/TMV Labs Content` (`AGENTS.md`, `STATE.md`, `QUEUE.md`, `PUBLISHED.md`, `01-plan/`, `02-ready/`, `03-published/`, `04-assets/`), зафиксированы оба вышедших выпуска (`01 AI Sales Agent` и `02 TMV Hub`).
 - В `~/Documents/TMV Labs Content/02-ready/` заготовлены 2 черновика (`status: draft`, ничего не публиковалось): `03-valyx` (`02-valyx.mp4` + `post.md` + `manifest.json`) и `04-positioning` (`labs-hero.png` + `post.md` в настоящем времени + `manifest.json`).
 
@@ -60,7 +63,7 @@
 - Переключены все ссылки в X (`@cebbit`: Website + обновлённый закреплённый пост) и LinkedIn (`maxim-tishchenko-ai`: About + Featured) с `tmvlabs.ru/en/` на `https://labs.tmvshot.app/` (0 упоминаний `tmvlabs.ru`).
 
 ## Что осталось (следующие шаги)
-1. Согласовать с владельцем и после явного «да» опубликовать в X и LinkedIn выпуски `03-valyx` (ориентир 09-10.12) и `04-positioning` (ориентир 11-12.12, уточнить формат визуала: скрин сайта, живые фото или нарезка видео).
+1. Согласовать следующий пост 04-positioning со скриншотом. Готовых видео в очереди больше нет.
 2. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`, альтернативы в `/Users/tmv1301/.gemini/antigravity/brain/babc02e4-8bf6-41d7-b836-736e058252fc/scratch/candidates/`), при смене пересобрать и выкатить.
 3. Вести расширение SEO/GEO-блога через Яндекс.Вордстат в проекте `proservice-articles` (`docs/SEO-BLOG-WORKFLOW.md`) в ритме 1-2 хорошие статьи (пары RU+EN) в неделю (правило владельца от 07.12.2026).
 4. Продолжать докручивать тексты/конверсию бота и форм по первым реальным заявкам.
