@@ -2,17 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tmvlabs.ru/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/avtomatizaciya-malogo-biznesa-s-chego-nachat/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/avtomatizaciya-malogo-biznesa-s-chego-nachat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/small-business-automation-where-to-start/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/small-business-automation-where-to-start/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/sajt-dlya-servisnogo-centra-zayavki/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/sajt-dlya-servisnogo-centra-zayavki/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/repair-shop-website-lead-generation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/repair-shop-website-lead-generation/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/ai-bot-dlya-avito-24-7/</loc>
@@ -23,7 +37,7 @@
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/avtoobnovlenie-cen-iz-prajsa-postavshchika/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/avtoobnovlenie-cen-iz-prajsa-postavshchika/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/supplier-price-sheet-sync-automation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/supplier-price-sheet-sync-automation/" />
@@ -37,7 +51,7 @@
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/crm-dlya-servisnogo-centra/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/custom-crm-repair-shop/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/custom-crm-repair-shop/" />
@@ -51,14 +65,14 @@
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/kontent-zavod-avtoposting-soglasovanie-telegram/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/kontent-zavod-avtoposting-soglasovanie-telegram/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/content-pipeline-telegram-approval-autoposting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/content-pipeline-telegram-approval-autoposting/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/sozdanie-sajta-dlya-malogo-biznesa/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/sozdanie-sajta-dlya-malogo-biznesa/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/lead-generation-website-small-business/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/lead-generation-website-small-business/" />

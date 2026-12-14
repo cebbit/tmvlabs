@@ -2,6 +2,38 @@
   "generatedAt": "2026-12-14",
   "ru": [
     {
+      "slug": "avtomatizaciya-malogo-biznesa-s-chego-nachat",
+      "altSlug": "small-business-automation-where-to-start",
+      "title": "Автоматизация малого бизнеса. С чего начать и что проверить за 30 дней",
+      "tldr": "Начните автоматизацию малого бизнеса с одной операции, которую сотрудник может показать на вчерашнем заказе. Запишите, откуда он берёт данные, как принимает решение и кому передаёт результат. Если правило понятно, дайте программе подготовить черновик и сравните его с ручной работой до первого запуска.",
+      "description": "Как найти повторяющуюся работу, посчитать окупаемость и выбрать между таблицей, ботом и CRM. План на 30 дней с примерами из магазина и мастерской.",
+      "category": "Автоматизация",
+      "tags": [
+        "Автоматизация",
+        "CRM",
+        "Чат-боты"
+      ],
+      "publishedAt": "2026-12-14",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "sajt-dlya-servisnogo-centra-zayavki",
+      "altSlug": "repair-shop-website-lead-generation",
+      "title": "Сайт для сервисного центра. Как довести клиента из поиска до приёмки",
+      "tldr": "Сайт для сервисного центра должен помочь человеку узнать свою неисправность, понять порядок цен и договориться о следующем шаге. Ведите посетителя из поиска на страницу нужной услуги, передавайте описание поломки приёмщику вместе с заявкой, а для уже сданной техники сделайте отдельную проверку статуса ремонта.",
+      "description": "Как связать страницы услуг, цены из CRM и заявку на ремонт. Пример ProService, форма для клиента и чеклист проверки сайта вместе с приёмщиком.",
+      "category": "Сайты и SEO",
+      "tags": [
+        "ProService",
+        "CRM",
+        "SEO"
+      ],
+      "publishedAt": "2026-12-14",
+      "readingTime": 6,
+      "author": "Максим Тищенко"
+    },
+    {
       "slug": "ai-bot-dlya-avito-24-7",
       "altSlug": "ai-sales-agent-classifieds-24-7",
       "title": "ИИ-бот для Авито 24/7: как отвечать за секунды и не терять ночные заявки",
@@ -144,6 +176,38 @@
     }
   ],
   "en": [
+    {
+      "slug": "repair-shop-website-lead-generation",
+      "altSlug": "sajt-dlya-servisnogo-centra-zayavki",
+      "title": "Repair Shop Website Lead Generation From Search to Check-In",
+      "tldr": "A repair shop website should help a customer recognize the problem, understand what a quote covers and arrange a visit. Send search visitors to the relevant service page, carry their description into the front desk queue and give existing customers a separate way to check repair status.",
+      "description": "Plan service pages, explain repair quotes and route inquiries to your front desk. See how ProService handles prices and test your site with a launch checklist.",
+      "category": "Websites & SEO",
+      "tags": [
+        "ProService",
+        "CRM",
+        "SEO"
+      ],
+      "publishedAt": "2026-12-14",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "small-business-automation-where-to-start",
+      "altSlug": "avtomatizaciya-malogo-biznesa-s-chego-nachat",
+      "title": "Where to Start With Small Business Automation in the First 30 Days",
+      "tldr": "Start small business automation by watching someone finish a real order. Pick one repeated decision with a reliable source of information, a clear rule and an easy way to check the result. Have the software draft the next action while an employee still has the final say.",
+      "description": "Pick a workflow, estimate payback and test it over 30 days. See when a spreadsheet is enough and when a bot or custom CRM can help your team.",
+      "category": "Automation",
+      "tags": [
+        "Automation",
+        "CRM",
+        "Chatbots"
+      ],
+      "publishedAt": "2026-12-14",
+      "readingTime": 6,
+      "author": "Maxim Tishchenko"
+    },
     {
       "slug": "ai-chatbot-for-business-telegram-messengers",
       "altSlug": "chat-bot-dlya-biznesa-telegram-max",

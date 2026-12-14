@@ -6,7 +6,7 @@ title: "Custom CRM for a Repair Shop: Spreadsheets vs Off-the-Shelf SaaS vs Tail
 metaTitle: "Custom CRM for Repair Shops & Local Services | TMV Labs"
 description: "When spreadsheets break, when generic SaaS CRM fits, and when a custom repair shop CRM pays off. Practical lessons from running TMV Hub daily in our own service business."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-14"
 category: "Custom CRM"
 tags: ["Custom CRM", "Repair Shop", "TMV Hub", "Operations"]
 readingTime: 6
@@ -89,5 +89,7 @@ The fastest way to make staff hate a new CRM is trying to migrate two years of m
 2. **Start with new tickets only.** Close existing jobs in the old sheet while every new drop-off enters the CRM starting Monday morning.
 3. **Turn on customer status lookup early.** Staff immediately feel relief when routine status calls drop.
 4. **Connect parts, profit, and inbound bots.** Once intake runs smoothly for a week, turn on part deductions, profit reporting, and automatic Telegram and [lead-generation website](../lead-generation-website-small-business/) intake so web forms land directly as tracked work orders.
+
+A customer may ask several questions before bringing in a device. See how a [repair shop website](../repair-shop-website-lead-generation/) can pass that history to the desk without opening a work order for every message.
 
 Want a concrete scope and timeline for your own service business? Try our [30-second interactive demo audit](../../#demo-audit) on the site or launch it directly inside the [TMV Labs Telegram demo bot](https://t.me/tmvlabs_demo_bot?start=en).

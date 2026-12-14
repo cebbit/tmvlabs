@@ -6,7 +6,7 @@ title: "Lead-Generation Website for Small Business: Architecture That Captures C
 metaTitle: "Lead-Generation Website for Small Business: Cost & Scope | TMV Labs"
 description: "What separates a lead-generation website from a static brochure: forms, Telegram and CRM routing, analytics. Business sites from $800 in 3-5 days."
 publishedAt: "2026-12-07"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-14"
 category: "Websites"
 tags: ["business website", "lead generation", "landing page", "small business", "CRM integration"]
 readingTime: 7
@@ -99,5 +99,7 @@ With those five inputs ready, a 15-minute review is enough to map the layout and
 It pays to be upfront about limits. Shipping a site never guarantees a number-one search ranking: visibility depends on market competition, site architecture, and consistent content work, which is why ongoing SEO or GEO content is scoped separately on the review call rather than promised as a free bonus. A website will not rescue an unclear offer, and it will not compensate for slow follow-up if leads wait a day for a reply.
 
 Two practical details also matter long term. First, buyers increasingly ask AI assistants for vendor recommendations, so page structure should follow clean [GEO optimization for AI search](../geo-optimization-ai-search-websites/) from day one. Second, any active site needs periodic updates and backups, which is why TMV Labs hands over 100% ownership of the domain, server, code, and accounts and provides ongoing support only when needed.
+
+A single form can mix quote requests with pickup questions. Our [repair shop website guide](../repair-shop-website-lead-generation/) shows how to separate those visits and track inquiries through check-in.
 
 Getting started takes a 15-minute review on Telegram at [@cebbit](https://t.me/cebbit): we lock scope, timeline, and price upfront, ship a prototype from 3 days, and register everything in your name. You can also start with [@tmvlabs_demo_bot](https://t.me/tmvlabs_demo_bot), which asks 3 quick questions about your niche, task, and inquiry flow so the call begins with context.
