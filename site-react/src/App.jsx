@@ -82,7 +82,8 @@ function handleMagneticLeave(e) {
 }
 
 export default function App() {
-  const [lang] = useState(getInitialLang);
+  const [initialLang] = useState(getInitialLang);
+  const lang = __EN_ONLY__ ? 'en' : initialLang;
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [botCat, setBotCat] = useState('all');
@@ -249,6 +250,7 @@ export default function App() {
     setFormMsg('');
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
+    let shouldTrackForm = false;
     try {
       const response = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
@@ -262,16 +264,19 @@ export default function App() {
         return;
       }
       const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error('Lead delivery failed');
+      if (!response.ok || result?.ok !== true) throw new Error('Lead delivery failed');
       form.reset();
       setFormState('success');
       setFormMsg(copy.formSuccess);
+      shouldTrackForm = result?.ok === true && Boolean(result?.id) && !result?.duplicate;
     } catch {
       setFormState('error');
       setFormMsg(copy.formError);
+      return;
     } finally {
       window.clearTimeout(timeout);
     }
+    if (shouldTrackForm) window.reachGoal?.('form');
   };
 
   return (

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { isUtf8 } from 'node:buffer';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -205,12 +206,46 @@ function extractElementIds(html) {
   return ids;
 }
 
+const googleFile = 'googlee9a8409fe8cb08ff.html';
+const yandexFile = 'yandex_782f4a20fd85fde7.html';
+
+function checkBundleContents(bundleName, bundleDir) {
+  const en = bundleName === 'dist-en';
+  const expected = new Map([[googleFile, 'google-site-verification: googlee9a8409fe8cb08ff.html']]);
+  if (!en) {
+    expected.set(yandexFile, '<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>Verification: 782f4a20fd85fde7</body></html>');
+  }
+  for (const [name, content] of expected) {
+    const file = path.join(bundleDir, name);
+    if (!fs.existsSync(file) || !fs.readFileSync(file).equals(Buffer.from(content))) {
+      fail('verification', `${bundleName}/${name}: missing or incorrect bytes`);
+    }
+  }
+
+  const forbidden = en ? ['115068171', 'mc.yandex.ru', yandexFile] : ['G-1N39KVF7VY', 'googletagmanager.com'];
+  for (const file of walkFiles(bundleDir)) {
+    const rel = path.relative(bundleDir, file);
+    const bytes = fs.readFileSync(file);
+    for (const token of forbidden) {
+      if (rel.includes(token) || bytes.includes(token)) fail('analytics', `${bundleName}/${rel}: forbidden ${token}`);
+    }
+    if (!en) continue;
+    if (rel.split(path.sep).some(part => /^ru-/i.test(part))) fail('assets', `RU asset in dist-en/${rel}`);
+    if (/\p{Script=Cyrillic}/u.test(rel) || (isUtf8(bytes) && /\p{Script=Cyrillic}/u.test(bytes.toString()))) {
+      fail('locale', `Cyrillic in dist-en/${rel}`);
+    }
+  }
+  return expected;
+}
+
 function checkBundleHtml(bundleName, bundleDir) {
   if (!fs.existsSync(bundleDir)) {
     fail('bundle', `Missing bundle directory: ${bundleDir}`);
     return { canonicalMap: new Map(), articleSlugs: { ru: [], en: [] } };
   }
-  const htmlFiles = walkFiles(bundleDir, new Set(['.html']));
+  const verification = checkBundleContents(bundleName, bundleDir);
+  const htmlFiles = walkFiles(bundleDir, new Set(['.html']))
+    .filter(file => !verification.has(path.relative(bundleDir, file)));
   if (htmlFiles.length === 0) {
     fail('bundle', `No HTML files found in ${bundleName}`);
   }
@@ -224,6 +259,12 @@ function checkBundleHtml(bundleName, bundleDir) {
     const label = `${bundleName}/${relPath}`;
     const html = fs.readFileSync(filePath, 'utf8');
     const info = classifyHtmlPage(bundleName, relPath);
+    const required = bundleName === 'dist'
+      ? ['src="https://mc.yandex.ru/metrika/tag.js?id=115068171"', "ym(115068171, 'init',", "ym(115068171, 'reachGoal', name)"]
+      : ['src="https://www.googletagmanager.com/gtag/js?id=G-1N39KVF7VY"', "gtag('config', 'G-1N39KVF7VY')", "gtag('event', name)"];
+    for (const marker of [...required, "addEventListener('click'", "reachGoal('demo_bot')", "reachGoal('telegram')"]) {
+      if (!html.includes(marker)) fail('analytics', `${label}: missing ${marker}`);
+    }
 
     if (info.kind === 'article') {
       articleSlugs[info.lang].push(info.slug);

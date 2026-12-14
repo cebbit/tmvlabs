@@ -171,8 +171,9 @@ function computeAudit(nicheId, painId, volumeId) {
   };
 }
 
-export function DemoAudit({ lang = 'ru' }) {
-  const ui = AUDIT_UI[lang];
+export function DemoAudit({ lang: pageLang = 'ru' }) {
+  const lang = __EN_ONLY__ ? 'en' : pageLang;
+  const ui = __EN_ONLY__ ? AUDIT_UI.en : AUDIT_UI[lang];
   const niches = lang === 'en' ? EN_NICHES : NICHES;
   const pains = lang === 'en' ? EN_PAINS : PAINS;
   const volumes = lang === 'en' ? EN_VOLUMES : VOLUMES;
