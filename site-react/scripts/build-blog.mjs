@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { withAnalytics } from './analytics.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -2098,7 +2099,7 @@ ${enList}
     .map((p) => `- [${p.title}](${canonicalArticleUrl('en', p.slug)}): ${p.tldr}`)
     .join('\n');
   const ruList = articles.ru
-    .map((p) => `- [${p.title}](${canonicalArticleUrl('ru', p.slug)}): ${p.tldr}`)
+    .map((p) => `- [${p.slug}](${canonicalArticleUrl('ru', p.slug)})`)
     .join('\n');
   return `# TMV Labs
 
@@ -2150,15 +2151,16 @@ function copyFilteredAssets(srcDir, dstDir) {
 }
 
 function emitBlogTree({ targetDir, lang, posts, rootPrefixForIndex, rootPrefixForArticle }) {
+  const standaloneEn = targetDir === path.join(DIST_EN_DIR, 'blog');
   writeFileEnsure(
     path.join(targetDir, 'index.html'),
-    renderBlogIndexPage({ lang, posts, rootPrefix: rootPrefixForIndex })
+    withAnalytics(renderBlogIndexPage({ lang, posts, rootPrefix: rootPrefixForIndex }), standaloneEn)
   );
   for (const post of posts) {
     const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
     writeFileEnsure(
       path.join(targetDir, post.slug, 'index.html'),
-      renderArticlePage({ lang, post, relatedPosts: related, rootPrefix: rootPrefixForArticle })
+      withAnalytics(renderArticlePage({ lang, post, relatedPosts: related, rootPrefix: rootPrefixForArticle }), standaloneEn)
     );
   }
 }
@@ -2204,12 +2206,17 @@ function runIndexOnly(articles) {
   console.log(`[build-blog] wrote ${INDEX_OUT} (${payload.ru.length} RU, ${payload.en.length} EN)`);
 }
 
-function runEmitDist(articles) {
+async function runEmitDist(articles) {
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html')) || !fs.existsSync(path.join(DIST_DIR, 'en', 'index.html'))) {
     throw new Error('Vite build output missing in dist/. Run vite build before --emit-dist.');
   }
 
   const blogCss = buildBlogCss();
+
+  writeFileEnsure(path.join(DIST_DIR, 'yandex_782f4a20fd85fde7.html'),
+    '<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>Verification: 782f4a20fd85fde7</body></html>');
+  const google = 'googlee9a8409fe8cb08ff.html';
+  writeFileEnsure(path.join(DIST_DIR, google), `google-site-verification: ${google}`);
 
   // 1. Emit into dist/ (tmvlabs.ru + /en/ mirror)
   writeFileEnsure(path.join(DIST_DIR, 'blog.css'), blogCss);
@@ -2233,8 +2240,8 @@ function runEmitDist(articles) {
   writeFileEnsure(path.join(DIST_DIR, 'llms.txt'), buildLlmsTxt('ru', articles));
 
   // 2. Emit standalone dist-en/ bundle for https://labs.tmvshot.app/
-  fs.rmSync(DIST_EN_DIR, { recursive: true, force: true });
-  fs.mkdirSync(DIST_EN_DIR, { recursive: true });
+  const { build } = await import('vite');
+  await build({ mode: 'standalone-en' });
 
   const staticRootFiles = [
     'apple-touch-icon.png',
@@ -2245,6 +2252,7 @@ function runEmitDist(articles) {
     'icon-192.png',
     'icon-512.png',
     'site.webmanifest',
+    google,
   ];
   for (const name of staticRootFiles) {
     const src = path.join(DIST_DIR, name);
@@ -2253,9 +2261,12 @@ function runEmitDist(articles) {
     }
   }
 
-  copyFilteredAssets(path.join(DIST_DIR, 'assets'), path.join(DIST_EN_DIR, 'assets'));
+  copyFilteredAssets(path.join(SITE_DIR, 'public', 'assets'), path.join(DIST_EN_DIR, 'assets'));
 
-  const enDistHtml = fs.readFileSync(path.join(DIST_DIR, 'en', 'index.html'), 'utf8');
+  const enEntry = path.join(DIST_EN_DIR, 'en', 'index.html');
+  const enDistHtml = fs.readFileSync(enEntry, 'utf8');
+  fs.unlinkSync(enEntry);
+  fs.rmdirSync(path.dirname(enEntry));
   writeFileEnsure(path.join(DIST_EN_DIR, 'index.html'), buildDistEnIndexHtml(enDistHtml));
   writeFileEnsure(path.join(DIST_EN_DIR, 'blog.css'), blogCss);
   emitBlogTree({
@@ -2273,7 +2284,7 @@ function runEmitDist(articles) {
   console.log(`[build-blog] emitted dist/ (${articles.ru.length} RU + ${articles.en.length} EN mirror) and dist-en/ (${articles.en.length} EN)`);
 }
 
-function main() {
+async function main() {
   const args = new Set(process.argv.slice(2));
   const articles = loadArticles();
 
@@ -2282,12 +2293,12 @@ function main() {
     return;
   }
   if (args.has('--emit-dist')) {
-    runEmitDist(articles);
+    await runEmitDist(articles);
     return;
   }
 
   runIndexOnly(articles);
-  runEmitDist(articles);
+  await runEmitDist(articles);
 }
 
-main();
+await main();
