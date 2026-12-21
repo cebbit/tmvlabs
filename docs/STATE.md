@@ -1,5 +1,5 @@
 # STATE: tmvlabs.ru
-Обновлено: 15.12.2026
+Обновлено: 21.12.2026
 
 ## Сейчас
 - Проект: продуктовый сайт TMV Labs (`https://tmvlabs.ru/` RU, `https://tmvlabs.ru/en/` EN, международный EN-домен `https://labs.tmvshot.app/`).
@@ -17,6 +17,15 @@
 - Первый экран (`PondexHeroStage` + `EngineeringFieldCanvas`): топографическое инженерное поле и плавный автоперелив 4 сцен-стендов каждые 5.5 с (`СТЕНД` в RU / `STAGE` в EN).
 - Контент и разделы: 8 живых кейсов (3 RU+EN озвученных видео-демо с меткой `▷ ДЕМО` / `▷ DEMO` + 5 скриншотов и модалки кейсов), индекс систем и ботов, блок цен, «Демо-аудит за 30 секунд» (`DemoAudit.jsx`), блок доверия ПроГаджет, превью и статический SEO/GEO-блог (`/blog/` и `/en/blog/`), финал со связью в `@cebbit`.
 - Двуязычность: `/` (RU) и `/en/` (EN) разведены по разным URL без кнопки `RU/EN` в шапке.
+
+## Сделано 22.12.2026
+- Вышел 07 Door Showroom System (6/12, 45 с, 1080×1350). [X](https://x.com/cebbit/status/2135095600630620422), [ответ](https://x.com/cebbit/status/2135096110792487217), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7540861983009468416/).
+
+## Сделано 21.12.2026
+- Пересобран и проверен `demo-videos/out/07-dvernik.mp4` (MD5 `d4e79ea2b49ec86eff29b1ab882f4cd7`). Телефоны скрыты на всех экранах. Источники для рендера по приоритету: `--assets-dir`, `DVERNIK_ASSETS_DIR`, `demo-videos/dvernik/assets`.
+
+## Сделано 18.12.2026
+- 06 One computer. Three countries. (5/12). Оба плеера проверены, 48 с. [X](https://x.com/cebbit/status/2133932759043440991), [ответ](https://x.com/cebbit/status/2133932858435588543), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7539698646305472512/).
 
 ## Сделано 15.12.2026
 - Вышел 05 Router Panel (4/12, вне плана). Проверены оба плеера, 24,9 с, readyState 4.
@@ -46,7 +55,7 @@
 - Собран статический SEO/GEO-блог RU+EN (`content/blog/`, `site-react/scripts/build-blog.mjs`, `docs/SEO-BLOG-WORKFLOW.md`): по 2 статьи RU и EN, превью-блок на главной, `robots.txt`, `sitemap.xml`, `rss.xml`, `llms.txt`, JSON-LD, hreflang и раздельные бандлы `dist/` и `dist-en/`.
 - Добавлен автоаудит `npm run verify:seo` (`site-react/scripts/verify-seo.mjs`, PASS 0 errors + мутационный тест 7/7) и пройден полный Playwright + визуальный QC desktop/mobile (устранён белый кадр `Aksinya Pro` и 0px padding `.article-shell` на статьях, все 16 карточек и статьи проверены глазами). Готово в `polish/site-v`, прод не тронут до «выкатывай».
 - Пересобраны RU видео-демо и постер демо-бота (`site-react/public/assets/videos/ru-progadget-bot.mp4` 1920x1080 11.27с + `site-react/public/assets/shots/progadget-bot.jpg` 1600x1000) в стиле Swiss Topo Editorial без английских блоков и обрезки, обновлён кейс №7 (`progadget-site.jpg`, экран ProService без кирпичного здания), пройдена приёмка в Chrome desktop `1440x900` и mobile `390x844` (0 ошибок консоли, `overflowX=false`, Hero Slide 2 без наезда на чат), запушено в `polish/site-v` (`e45ec60`).
-- Задача на SEO/GEO-продвижение и написание статей через Яндекс.Вордстат для обоих сайтов (`tmvlabs.ru` и `labs.tmvshot.app`) передана в проект `proservice-articles` (чат `2ee2eec9-3c47-4db7-a4cb-07341894bc7a`).
+- Задача на SEO/GEO-продвижение и написание статей через Яндекс.Вордстат для обоих сайтов (`tmvlabs.ru` и `labs.tmvshot.app`) передана в проект `proservice-articles`.
 - В отдельной feature-ветке `feat/raw-log-fts-memory` (изолированный worktree, без правок сайта и прода) создан переиспользуемый B2B-шаблон памяти агентов `templates/raw-log-memory/` (сырой append-only лог, 0 LLM-вызовов на запись, SQLite FTS5 + подстрочный/опечаточный fallback, эталонный Postgres-адаптер `tsvector + pg_trgm`, 3 read-only инструмента `search_log`/`get_recent`/`get_context` + лёгкая карточка сущности), ТЗ `docs/tz-raw-log-fts-memory.md`, изолированное opt-in логирование в `demo-bot/` и черновик кейса `content/cases/raw-log-fts-agent-memory-draft.md` с плейсхолдерами под будущие реальные замеры прода. Пройден blind-review через Kimi CLI (`PASS`), тесты pytest зелёные (14/14 + 22/22).
 - Слита ветка `feat/raw-log-fts-memory` в `polish/site-v` (fast-forward), в `site-react/scripts/build-blog.mjs` устранён перенос `ru-progadget-bot.mp4` и всех `ru-*.mp4` в `dist-en/`, пройдена полная релизная сборка и проверки (51/51 pytest, `verify:seo` 0 errors, локальный HTTP smoke 14/14 `dist/` + 8/8 `dist-en/`). Прод (`main` `178dfea`, `labs.tmvshot.app`, `de:tmvlabs-demo-bot.service`) не тронут и ждёт явного «выкатывай».
 - Экспортирована Партия 1 SEO/GEO-блога из `proservice-articles` (`content/blog/{ru,en}/`): 3 новые пары статей RU+EN (`chat-bot-dlya-biznesa-telegram-max` / `ai-chatbot-for-business-telegram-messengers`, `yunit-ekonomika-wildberries-chistaya-pribyl` / `marketplace-unit-economics-net-profit-analytics`, `avtoobnovlenie-cen-iz-prajsa-postavshchika` / `supplier-price-sheet-sync-automation`) + входящая перелинковка в 2 существующие пары (итого 5 пар RU+EN, 0 сирот, 0 `U+2014`). Пересобраны `dist/` и `dist-en/`, `npm run verify:seo` PASS (21 HTML, 54 JSON-LD, 28 взаимных hreflang, 0 ошибок), пройден визуальный QC в Chrome (1440px + 390px, 0 ошибок консоли, 16/16 локальных URL HTTP 200). Прод не тронут до команды «выкатывай».
@@ -68,7 +77,7 @@
 
 ## Что осталось (следующие шаги)
 1. Согласовать следующий пост 04-positioning со скриншотом. Готовых видео в очереди больше нет.
-2. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`, альтернативы в `/Users/tmv1301/.gemini/antigravity/brain/babc02e4-8bf6-41d7-b836-736e058252fc/scratch/candidates/`), при смене пересобрать и выкатить.
+2. Подтвердить выбор экрана для кейса №7 (сейчас `3-proservice-services.png`), при смене пересобрать и выкатить.
 3. Вести расширение SEO/GEO-блога через Яндекс.Вордстат в проекте `proservice-articles` (`docs/SEO-BLOG-WORKFLOW.md`) в ритме 1-2 хорошие статьи (пары RU+EN) в неделю (правило владельца от 07.12.2026).
 4. Продолжать докручивать тексты/конверсию бота и форм по первым реальным заявкам.
 
