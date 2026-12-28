@@ -2,17 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tmvlabs.ru/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/ugc-kontent-zavod-prava-i-priemka/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/ugc-kontent-zavod-prava-i-priemka/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/ugc-creator-rights-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/ugc-creator-rights-review/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/avtomatizaciya-malogo-biznesa-s-chego-nachat/</loc>

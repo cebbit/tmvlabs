@@ -7,6 +7,22 @@
     <language>ru-ru</language>
     <atom:link href="https://tmvlabs.ru/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Разбор: Все, что вы хотели знать о MCP</title>
+      <link>https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+      <description>MCP - это попытка сделать единый стандарт для связи LLM с внешними данными и функциями. Для бизнеса это не про модный термин, а про меньше кастомных интеграций, ниже риск зоопарка коннекторов и быстрее запуск AI-сценариев, если заранее проверить безопасность, права доступа и реальные задачи.</description>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>Как принять UGC у автора и учесть разрешения на публикацию</title>
+      <link>https://tmvlabs.ru/blog/ugc-kontent-zavod-prava-i-priemka/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/ugc-kontent-zavod-prava-i-priemka/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+      <description>UGC нельзя принимать как один файл из чата. Вместе с роликом или фото нужно зафиксировать автора, каналы публикации, срок, ограничения, статус приёмки и сам факт согласия. Практичный минимум: один шаблон брифа, одна карточка разрешения и единый реестр материалов, где это не теряется.</description>
+      <category>Автоматизация</category>
+    </item>
+    <item>
       <title>Автоматизация малого бизнеса. С чего начать и что проверить за 30 дней</title>
       <link>https://tmvlabs.ru/blog/avtomatizaciya-malogo-biznesa-s-chego-nachat/</link>
       <guid isPermaLink="true">https://tmvlabs.ru/blog/avtomatizaciya-malogo-biznesa-s-chego-nachat/</guid>
