@@ -1,6 +1,43 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-28",
   "ru": [
+    {
+      "slug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
+      "altSlug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
+      "title": "Разбор: Все, что вы хотели знать о MCP",
+      "tldr": "MCP - это попытка сделать единый стандарт для связи LLM с внешними данными и функциями. Для бизнеса это не про модный термин, а про меньше кастомных интеграций, ниже риск зоопарка коннекторов и быстрее запуск AI-сценариев, если заранее проверить безопасность, права доступа и реальные задачи.",
+      "description": "MCP обещает единый стандарт для подключения LLM к данным и инструментам. Коротко объясняем, что произошло, где практическая польза для бизнеса и что проверить перед внедрением.",
+      "category": "AI",
+      "tags": [
+        "MCP",
+        "LLM",
+        "AI integrations",
+        "Anthropic",
+        "automation"
+      ],
+      "publishedAt": "2026-12-28",
+      "readingTime": 4,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "ugc-kontent-zavod-prava-i-priemka",
+      "altSlug": "ugc-creator-rights-review",
+      "title": "Как принять UGC у автора и учесть разрешения на публикацию",
+      "tldr": "UGC нельзя принимать как один файл из чата. Вместе с роликом или фото нужно зафиксировать автора, каналы публикации, срок, ограничения, статус приёмки и сам факт согласия. Практичный минимум: один шаблон брифа, одна карточка разрешения и единый реестр материалов, где это не теряется.",
+      "description": "Практический порядок приёмки UGC: что фиксировать в брифе, как проверять права на публикацию, где хранить согласия и какие ограничения не пропускать.",
+      "category": "Автоматизация",
+      "tags": [
+        "UGC",
+        "контент",
+        "автоматизация",
+        "приёмка",
+        "права",
+        "маркетинг"
+      ],
+      "publishedAt": "2026-12-28",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
     {
       "slug": "avtomatizaciya-malogo-biznesa-s-chego-nachat",
       "altSlug": "small-business-automation-where-to-start",
@@ -176,6 +213,43 @@
     }
   ],
   "en": [
+    {
+      "slug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
+      "altSlug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
+      "title": "Analysis: Everything You Wanted to Know About MCP",
+      "tldr": "MCP is an attempt to create one standard way for LLMs to connect to external data and tools. For business, this is not just a new buzzword. It can mean fewer custom integrations, less connector sprawl, and faster AI rollout, if you first check security, permissions, and actual use cases.",
+      "description": "MCP aims to give LLMs one standard way to connect to tools and data. Here is what happened, why it matters for business, and what to check before adoption.",
+      "category": "AI",
+      "tags": [
+        "MCP",
+        "LLM",
+        "AI integrations",
+        "Anthropic",
+        "automation"
+      ],
+      "publishedAt": "2026-12-28",
+      "readingTime": 4,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "ugc-creator-rights-review",
+      "altSlug": "ugc-kontent-zavod-prava-i-priemka",
+      "title": "How to accept UGC from a creator and track publishing rights",
+      "tldr": "Do not accept UGC as a loose file in chat. Store the asset, creator, allowed channels, usage limits, review status, and approval record together. A practical minimum is simple: one brief template, one rights record, and one content library your team can actually search and trust.",
+      "description": "A practical workflow for UGC review: what to define in the brief, how to confirm publishing rights, where to store approvals, and which limits your team should not miss.",
+      "category": "Automation",
+      "tags": [
+        "UGC",
+        "content operations",
+        "automation",
+        "content review",
+        "rights",
+        "marketing"
+      ],
+      "publishedAt": "2026-12-28",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
     {
       "slug": "repair-shop-website-lead-generation",
       "altSlug": "sajt-dlya-servisnogo-centra-zayavki",

@@ -110,3 +110,5 @@ Have the vendor process an identical file twice. The second pass should propose 
 **Days 22 to 30.** Compare shifts with similar workloads. Include review and cleanup time. Find out what staff did with any extra capacity. If the evening shift now spends hours sorting exceptions, narrow the rule and repeat the trial.
 
 Bring two anonymized orders to a [TMV Labs demo audit](../../#demo-audit). Choose one routine order and one where an experienced employee broke the usual rule. The second example tells us where the software should stop and ask for help.
+
+Before you move to the next step: [Analysis: Everything You Wanted to Know About MCP](../news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/)

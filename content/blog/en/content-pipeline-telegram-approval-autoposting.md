@@ -115,3 +115,7 @@ A multi-platform build is also unnecessary if you only post twice a week in one 
 If finished posts sit in the owner’s inbox for days, [map the workflow before automating it](../small-business-automation-where-to-start/). Separate editing time from the wait for approval.
 
 To map a pipeline around your publishing rhythm, message [@cebbit](https://t.me/cebbit) on Telegram or start [@tmvlabs_demo_bot](https://t.me/tmvlabs_demo_bot), which asks 3 quick questions about your niche, task, and inquiry flow. The review takes 15 minutes, scope and price are fixed upfront, prototypes start from 3 days, and domain, server, code, and credentials stay 100% yours.
+
+Before you move to the next step: [Analysis: Everything You Wanted to Know About MCP](../news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/)
+
+Before you move to the next step: [How to accept UGC from a creator and track publishing rights](../ugc-creator-rights-review/)
