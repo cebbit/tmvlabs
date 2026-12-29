@@ -14,3 +14,7 @@ export function assetUrl(relPath) {
   const prefix = document.documentElement.dataset.basePrefix || '.';
   return `${prefix.replace(/\/$/, '')}/${relPath.replace(/^\.?\//, '')}`;
 }
+
+export function privacyPath(lang, standaloneEn) {
+  return lang === 'en' && !standaloneEn ? '/en/privacy/' : '/privacy/';
+}

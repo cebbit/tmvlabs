@@ -169,6 +169,11 @@ function collectSchemaNodes(blocks) {
 }
 
 function classifyHtmlPage(bundleName, relPath) {
+  const policy = /^(en\/)?privacy(?:\/index)?\.html$/.exec(relPath);
+  if (policy && (!policy[1] || bundleName === 'dist')) {
+    return { kind: 'privacy', lang: policy[1] || bundleName === 'dist-en' ? 'en' : 'ru',
+      mirror: Boolean(policy[1]), alias: relPath.endsWith('privacy.html') };
+  }
   if (bundleName === 'dist') {
     if (relPath === 'index.html') return { kind: 'home', lang: 'ru', mirror: false };
     if (relPath === 'en/index.html') return { kind: 'home', lang: 'en', mirror: true };
@@ -188,6 +193,7 @@ function classifyHtmlPage(bundleName, relPath) {
 }
 
 function expectedCanonical(info) {
+  if (info.kind === 'privacy') return `${info.lang === 'ru' ? RU_ORIGIN : EN_ORIGIN}/privacy/`;
   if (info.kind === 'home') return info.lang === 'ru' ? `${RU_ORIGIN}/` : `${EN_ORIGIN}/`;
   if (info.kind === 'blog-index') return info.lang === 'ru' ? `${RU_ORIGIN}/blog/` : `${EN_ORIGIN}/blog/`;
   if (info.kind === 'article') {
@@ -259,10 +265,19 @@ function checkBundleHtml(bundleName, bundleDir) {
     const label = `${bundleName}/${relPath}`;
     const html = fs.readFileSync(filePath, 'utf8');
     const info = classifyHtmlPage(bundleName, relPath);
+    if (info.kind === 'other') fail('page', `${label}: unexpected page`);
+    const policyHref = info.mirror ? '/en/privacy/' : '/privacy/';
+    if (!html.includes(`href="${policyHref}"`)) fail('link', `${label}: missing ${policyHref}`);
+    if (/<script[^>]+src=["'][^"']*(mc\.yandex\.ru|googletagmanager\.com)/i.test(html)) {
+      fail('analytics', `${label}: analytics script loads before consent`);
+    }
+    if (info.kind !== 'home' && !/<footer[\s\S]*?href="[^"]*privacy\/"[\s\S]*?data-cookie-settings[\s\S]*?<\/footer>/.test(html)) {
+      fail('privacy', `${label}: incomplete footer`);
+    }
     const required = bundleName === 'dist'
-      ? ['src="https://mc.yandex.ru/metrika/tag.js?id=115068171"', "ym(115068171, 'init',", "ym(115068171, 'reachGoal', name)"]
-      : ['src="https://www.googletagmanager.com/gtag/js?id=G-1N39KVF7VY"', "gtag('config', 'G-1N39KVF7VY')", "gtag('event', name)"];
-    for (const marker of [...required, "addEventListener('click'", "reachGoal('demo_bot')", "reachGoal('telegram')"]) {
+      ? ['https://mc.yandex.ru/metrika/tag.js?id=115068171', "ym(115068171, 'init',", "ym(115068171, 'reachGoal', name)"]
+      : ['https://www.googletagmanager.com/gtag/js?id=G-1N39KVF7VY', "gtag('config', 'G-1N39KVF7VY')", "gtag('event', name)"];
+    for (const marker of [...required, 'tmvlabs_cookie_consent_v1', "enabled = value === 'allow'", 'if (enabled) start()', "addEventListener('click'", "reachGoal('demo_bot')", "reachGoal('telegram')"]) {
       if (!html.includes(marker)) fail('analytics', `${label}: missing ${marker}`);
     }
 
@@ -275,7 +290,9 @@ function checkBundleHtml(bundleName, bundleDir) {
     const ldNodes = collectSchemaNodes(ldBlocks);
     const ldTypes = new Set(ldNodes.map((n) => n && n['@type']).filter(Boolean));
 
-    if (info.kind === 'home') {
+    if (info.kind === 'privacy') {
+      if (!ldTypes.has('WebPage')) fail('json-ld', `${label}: missing WebPage`);
+    } else if (info.kind === 'home') {
       for (const reqType of ['Organization', 'WebSite']) {
         if (!ldTypes.has(reqType)) fail('json-ld', `${label}: missing required @type ${reqType}`);
       }
@@ -332,8 +349,9 @@ function checkBundleHtml(bundleName, bundleDir) {
             fail('hreflang', `${label}: hreflang="${k}" is "${hreflangMap[k] || ''}", expected "${v}"`);
           }
         }
-      } else if (info.kind === 'blog-index') {
-        const exp = { ru: `${RU_ORIGIN}/blog/`, en: `${EN_ORIGIN}/blog/`, 'x-default': `${EN_ORIGIN}/blog/` };
+      } else if (info.kind === 'blog-index' || info.kind === 'privacy') {
+        const section = info.kind === 'privacy' ? 'privacy' : 'blog';
+        const exp = { ru: `${RU_ORIGIN}/${section}/`, en: `${EN_ORIGIN}/${section}/`, 'x-default': `${EN_ORIGIN}/${section}/` };
         for (const [k, v] of Object.entries(exp)) {
           if (hreflangMap[k] !== v) {
             fail('hreflang', `${label}: hreflang="${k}" is "${hreflangMap[k] || ''}", expected "${v}"`);
@@ -351,10 +369,9 @@ function checkBundleHtml(bundleName, bundleDir) {
         }
       }
 
-      if (!info.mirror) {
-        canonicalMap.set(gotCanonical, { label, info, hreflangMap });
-      } else {
-        canonicalMap.set(`mirror:${gotCanonical}`, { label, info, hreflangMap });
+      if (!info.alias) {
+        const key = info.mirror ? `mirror:${gotCanonical}` : gotCanonical;
+        canonicalMap.set(key, { label, info, hreflangMap });
       }
     }
 
@@ -410,7 +427,7 @@ function checkBundleHtml(bundleName, bundleDir) {
 
         if (val.startsWith('#')) {
           const targetId = val.slice(1);
-          if (info.kind === 'article' || info.kind === 'blog-index') {
+          if (info.kind === 'article' || info.kind === 'blog-index' || info.kind === 'privacy') {
             stats.anchorLinksChecked += 1;
             if (targetId && !idsOnPage.has(targetId)) {
               fail('anchor', `${label}: broken same-page anchor "#${targetId}"`);
@@ -487,7 +504,7 @@ function checkReciprocalHreflang(distMap, distEnMap) {
 
 function checkKeyAssetsAndBlogIndex(distSlugs, distEnSlugs) {
   const sharedRootAssets = [
-    'blog.css',
+    'blog.css', 'index.html', 'privacy/index.html', 'privacy.html',
     'favicon.ico',
     'favicon.svg',
     'favicon-16x16.png',
@@ -499,6 +516,7 @@ function checkKeyAssetsAndBlogIndex(distSlugs, distEnSlugs) {
   ];
 
   const distRequired = [
+    'en/index.html', 'en/privacy/index.html', 'en/privacy.html',
     ...sharedRootAssets,
     'assets/videos/ru-tmv-hub.mp4',
     'assets/videos/ru-valyx.mp4',
@@ -573,6 +591,8 @@ function checkKeyAssetsAndBlogIndex(distSlugs, distEnSlugs) {
   const builtDistEnMirror = [...distSlugs.en].sort();
   const builtDistEn = [...distEnSlugs.en].sort();
 
+  const pairs = (idx.ru || []).filter(ru => idx.en?.some(en => en.slug === ru.altSlug && en.altSlug === ru.slug));
+  if (pairs.length < 15) fail('blogIndex', `Expected at least 15 reciprocal pairs, found ${pairs.length}`);
   if (jsonRu.length === 0 || jsonEn.length === 0) {
     fail('blogIndex', `blogIndex.json must have RU (${jsonRu.length}) and EN (${jsonEn.length}) posts`);
   }
@@ -619,6 +639,7 @@ function checkCrawlFiles(bundleName, bundleDir, origin, lang, ownSlugs, allSlugs
     const expectedLocs = [
       `${origin}/`,
       `${origin}/blog/`,
+      `${origin}/privacy/`,
       ...ownSlugs.map((s) => `${origin}/blog/${s}/`),
     ];
     for (const loc of locs) {

@@ -1,27 +1,26 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 
 /**
  * Subtle interactive engineering drafting field for TMV Labs.
  * Precision grid + calibration ticks + soft parametric flow lines that
  * respond quietly to pointer position and scroll, keeping copy 100% legible.
  */
-export function EngineeringFieldCanvas({ onPointerCoord }) {
+export function EngineeringFieldCanvas({ onPointerCoord, active }) {
   const canvasRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(hover: none)').matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = 0;
-    let running = true;
+    let running = active;
     let lastCoordEmit = 0;
 
     const pointer = {
@@ -60,13 +59,6 @@ export function EngineeringFieldCanvas({ onPointerCoord }) {
 
     const onPointerLeave = () => {
       pointer.active = false;
-    };
-
-    const onVisibilityChange = () => {
-      running = !document.hidden;
-      if (running && !reducedMotion && !rafId) {
-        rafId = requestAnimationFrame(draw);
-      }
     };
 
     const draw = (time) => {
@@ -188,21 +180,22 @@ export function EngineeringFieldCanvas({ onPointerCoord }) {
         ctx.restore();
       }
 
-      if (!reducedMotion && running) {
+      if (running) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
+    if (!active) {
+      // One static background, with no pointer listeners or animation loop.
+      const paint = () => { resize(); draw(0); };
+      draw(0);
+      window.addEventListener('resize', paint, { passive: true });
+      return () => window.removeEventListener('resize', paint);
+    }
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    document.addEventListener('visibilitychange', onVisibilityChange);
-
-    if (reducedMotion) {
-      draw(0);
-    } else {
-      rafId = requestAnimationFrame(draw);
-    }
+    rafId = requestAnimationFrame(draw);
 
     return () => {
       running = false;
@@ -210,9 +203,8 @@ export function EngineeringFieldCanvas({ onPointerCoord }) {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [onPointerCoord]);
+  }, [onPointerCoord, active]);
 
   return (
     <div className="carto-topo-layer" aria-hidden="true">

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d0c" />
+    <title>Персональные данные и cookies | TMV Labs</title>
+    <meta name="description" content="Данные из формы нужны, чтобы ответить на обращение и рассчитать стоимость проекта. Отправить заявку можно и без аналитических cookies." />
+    <link rel="canonical" href="https://tmvlabs.ru/privacy/" />
+    <link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/privacy/" />
+    <link rel="alternate" type="application/rss+xml" title="Блог TMV Labs" href="https://tmvlabs.ru/rss.xml" />
+    <meta property="og:title" content="Персональные данные и cookies | TMV Labs" />
+    <meta property="og:description" content="Данные из формы нужны, чтобы ответить на обращение и рассчитать стоимость проекта. Отправить заявку можно и без аналитических cookies." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tmvlabs.ru/privacy/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://tmvlabs.ru/assets/shots/tmvhub.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/blog.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Персональные данные и cookies",
+  "url": "https://tmvlabs.ru/privacy/",
+  "inLanguage": "ru"
+}
+    </script>
+  <style>
+  .cookie-panel:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center;
+    padding:10px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
+  .cookie-panel p { margin:0; max-width:54ch }
+  .cookie-panel a { color:#c83e2b; font-weight:600; text-decoration:none }
+  .cookie-panel a:hover { color:#101917 }
+  .cookie-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+  .cookie-actions button { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
+    padding:8px 14px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
+  .cookie-actions [value="allow"] { background:#c83e2b; color:white }
+  .cookie-actions button:hover { background:#101917; color:white }
+  .cookie-actions button[aria-pressed="true"] { box-shadow:0 0 0 2px #fff,0 0 0 4px #101917 }
+  :is(a, button, input, textarea):focus-visible { outline:3px solid #c83e2b; outline-offset:3px; box-shadow:0 0 0 3px white }
+</style></head>
+  <body class="privacy-page"><section hidden id="cookie-panel" class="cookie-panel" role="region" aria-label="Настройки cookies">
+    <p>Сохраним выбор cookies. Разрешить аналитику, чтобы улучшать сайт? <a href="/privacy/" target="_blank" rel="noopener noreferrer">Политика</a></p>
+    <div class="cookie-actions">
+      <button type="button" value="essential">Только нужные</button>
+      <button type="button" value="allow">С аналитикой</button>
+    </div>
+  </section>
+  <script id="cookie-controls">
+  (() => {
+    const key = 'tmvlabs_cookie_consent_v1';
+    const panel = document.getElementById('cookie-panel');
+    const buttons = panel.querySelectorAll('button');
+    let opener = null;
+    let enabled = false;
+    let loaded = false;
+    function load(src) {
+      if (loaded) return;
+      loaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    }
+
+    window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    function start() {
+      ym(115068171, 'init', { clickmap: true, accurateTrackBounce: true, trackLinks: true });
+      load('https://mc.yandex.ru/metrika/tag.js?id=115068171');
+    }
+    function stop() { ym(115068171, 'destruct'); }
+    window.reachGoal = name => { if (enabled) ym(115068171, 'reachGoal', name); };
+    function close() {
+      panel.hidden = true;
+      opener?.focus();
+      opener = null;
+    }
+    function apply(value) {
+      const prior = enabled;
+      enabled = value === 'allow';
+      if (prior !== enabled) {
+        if (enabled) start();
+        else stop();
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === value));
+      if (enabled || value === 'essential') close();
+      else panel.hidden = false;
+    }
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    apply(saved);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        try { localStorage.setItem(key, button.value); } catch {}
+        apply(button.value);
+      });
+    }
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue);
+    });
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape' && (opener || panel.contains(event.target))) close();
+    });
+    document.addEventListener('click', event => {
+      const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+      const settings = target?.closest?.('[data-cookie-settings]');
+      if (settings) {
+        opener = settings;
+        document.body.appendChild(panel);
+        panel.hidden = false;
+        buttons[0].focus();
+        panel.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (!enabled) return;
+      const link = target?.closest?.('a[href]');
+      if (!link || !['https:', 'http:'].includes(link.protocol)) return;
+      if (!['t.me', 'telegram.me'].includes(link.hostname)) return;
+      const account = link.pathname.split('/')[1].toLowerCase();
+      if (account === 'tmvlabs_demo_bot') window.reachGoal('demo_bot');
+      else if (account) window.reachGoal('telegram');
+    }, true);
+  })();
+  </script>
+    <header class="site-header">
+      <div class="telemetry-bar">
+        <div class="wrap telemetry-inner">
+          <div class="telemetry-left">
+            <span><span class="telemetry-k">ЗАПУСК</span><strong class="telemetry-v">от 3 дней</strong></span><span><span class="telemetry-k">ЦЕНА</span><strong class="telemetry-v">фикс до старта</strong></span><span><span class="telemetry-k">ДОСТУПЫ</span><strong class="telemetry-v">оформлены на тебя</strong></span>
+          </div>
+          <div class="telemetry-right">
+            <span><span class="live-dot" aria-hidden="true"></span> ПРОДУКТОВАЯ СТУДИЯ · ПРОГАДЖЕТ</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a href="/" class="brand-link" aria-label="TMV Labs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-labs">LABS</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="/">Главная</a>
+          <a href="/#work">Кейсы</a>
+          <a href="/#demo-audit">Демо-аудит</a>
+          <a href="/blog/" class="">Блог</a>
+        </nav>
+        <div class="header-actions">
+          
+          <a href="/#contact" class="pill-btn">Связаться</a>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+    </header>
+    <main class="wrap policy prose">
+      <a class="policy-home" href="/">На главную TMV Labs</a>
+      <h1>Персональные данные и cookies</h1>
+      <p>Данные из формы нужны, чтобы ответить на обращение и рассчитать стоимость проекта. Отправить заявку можно и без аналитических cookies.</p>
+      <h2>Оператор персональных данных</h2>
+      <p>Индивидуальный предприниматель Тищенко Максим Викторович, студия TMV Labs.<br>ИНН 235621373087 · ОГРНИП 308235626100026</p>
+      <p><a href="https://tmvlabs.ru/">tmvlabs.ru</a> · <a href="https://labs.tmvshot.app/">labs.tmvshot.app</a></p>
+      <h2>Что попадает в заявку</h2>
+      <p>Вы указываете имя, контакт для ответа и описание задачи. Не присылайте пароли, документы или данные других людей.</p>
+      <p>При отправке сайт добавляет язык интерфейса и адрес страницы. Сервер фиксирует дату и время заявки, её номер, отметку о согласии, время получения согласия и версию текста. Для защиты от спама сервер ограничивает частоту запросов по IP и записывает в журнал хеш IP-адреса по алгоритму SHA-256.</p>
+      <h2>Как обрабатываем и храним данные</h2>
+      <p>Основание для работы с заявкой по Федеральному закону № 152-ФЗ «О персональных данных» составляет ваше согласие. Вы даёте его отдельно, когда ставите отметку в форме и отправляете заявку.</p>
+      <p>До отправки уведомления сервер отдельно сохраняет номер заявки, язык, отметку о согласии, её время и версию текста. Затем он сохраняет заявку в журнале вместе со статусом доставки и кодом ошибки при сбое. Уведомление с именем, контактом, задачей, языком и адресом страницы поступает в закрытый рабочий чат студии в Telegram. Для доставки этих сведений используется сервис Telegram.</p>
+      <p>Данные нужны до завершения переписки и расчёта или до отзыва согласия. Когда оснований для обработки больше нет, оператор прекращает её и удаляет данные из журнала и рабочего чата в сроки, предусмотренные законом.</p>
+      <h2>Как работают cookies</h2>
+      <p>Техническое хранилище доступно независимо от согласия на аналитику. Сайт запоминает выбор в localStorage этого браузера отдельно для каждого домена. Если очистить данные сайта, он спросит снова.</p>
+      <p>Только с вашего разрешения на tmvlabs.ru, включая английскую версию, подключается Яндекс.Метрика (115068171). На labs.tmvshot.app используется Google Analytics 4. Сервисы могут использовать cookies, сведения об устройстве, посещённых страницах и действиях, включая переходы в Telegram и отправку формы, чтобы оценить, как посетители пользуются сайтом.</p>
+      <p>Изменить выбор можно в разделе «Настройки cookies» внизу любой страницы. Отказ отключает дальнейший сбор аналитики. Уже сохранённые cookies можно удалить в настройках браузера.</p>
+      <h2>Ваши права и отзыв согласия</h2>
+      <p>Вы вправе узнать, какие данные обрабатывает оператор, получить к ним доступ, потребовать уточнения, блокирования или уничтожения данных по основаниям, предусмотренным 152-ФЗ. Действия оператора можно обжаловать в Роскомнадзоре или в суде.</p>
+      <p>Чтобы отозвать согласие или запросить удаление, напишите оператору по одному из контактов ниже. Укажите дату заявки и оставленный контакт. При необходимости оператор уточнит, как подтвердить вашу личность. После отзыва обработка может продолжаться только при наличии другого законного основания.</p>
+      <p><a href="mailto:cebbittmv@gmail.com">cebbittmv@gmail.com</a> · <a href="https://t.me/cebbit">@cebbit</a></p>
+    </main>
+    <div class="wrap">
+      <footer class="site-footer">
+        <a href="/" class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span>LABS · МАКСИМ</span>
+        </a>
+        <a href="/blog/">БЛОГ</a>
+        <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
+        <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
+        <span>© 2026</span>
+        <div class="footer-legal">
+          <span>Индивидуальный предприниматель Тищенко Максим Викторович<br>ИНН 235621373087 · ОГРНИП 308235626100026</span>
+          <a href="/privacy/">Политика обработки персональных данных</a>
+          <button type="button" data-cookie-settings>Настройки cookies</button>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('read-progress');
+        if (!bar) return;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+        }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

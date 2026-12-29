@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { useMotion } from '../motion';
 import { assetUrl } from '../i18n';
 
 function ViewfinderOverlay() {
@@ -13,20 +15,39 @@ function ViewfinderOverlay() {
   );
 }
 
-export function SpotlightMedia({ shot, video, alt, fallback }) {
+export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLabel, resumeLabel }) {
   const frameRef = useRef(null);
   const targetRef = useRef({ x: 50, y: 50 });
   const currentRef = useRef({ x: 50, y: 50 });
   const rafRef = useRef(0);
   const [lit, setLit] = useState(false);
 
-  useEffect(() => () => {
-    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
-  }, []);
+  const videoRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const active = useMotion(frameRef) && !paused && !suspended;
+
+  useLayoutEffect(() => {
+    const player = videoRef.current;
+    let cancelled = false;
+    if (active) {
+      player?.play().catch(() => {
+        if (!cancelled) setPaused(true);
+      });
+    } else {
+      player?.pause();
+      setLit(false);
+    }
+    return () => {
+      cancelled = true;
+      player?.pause();
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    };
+  }, [active, video]);
 
   const stepSpotlight = () => {
     const el = frameRef.current;
-    if (!el) {
+    if (!el || !active) {
       rafRef.current = 0;
       return;
     }
@@ -46,7 +67,7 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
 
   const readCoords = (e) => {
     const el = frameRef.current;
-    if (!el) return null;
+    if (!active || !el) return null;
     const rect = el.getBoundingClientRect();
     return {
       x: ((e.clientX - rect.left) / rect.width) * 100,
@@ -56,7 +77,8 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
 
   const handleEnter = (e) => {
     const pos = readCoords(e);
-    if (pos && frameRef.current) {
+    if (!pos) return;
+    if (frameRef.current) {
       targetRef.current = pos;
       currentRef.current = { ...pos };
       frameRef.current.style.setProperty('--mx', `${pos.x.toFixed(2)}%`);
@@ -121,26 +143,28 @@ export function SpotlightMedia({ shot, video, alt, fallback }) {
         className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[#14171a] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <video
+          ref={videoRef}
           src={videoSrc}
           poster={posterSrc}
-          autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          className="spotlight-bw"
-        />
-        <video
-          src={videoSrc}
-          poster={posterSrc}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
-          className="spotlight-color"
+          className="spotlight-video"
         />
+        <span aria-hidden="true" className="spotlight-shade" />
+        <button
+          type="button"
+          className="spotlight-toggle"
+          aria-label={paused ? resumeLabel : pauseLabel}
+          onClick={event => {
+            event.stopPropagation();
+            setPaused(value => !value);
+          }}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
         <ViewfinderOverlay />
       </div>
     );

@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useMotion, watchModalVideo } from './motion';
 import Lenis from 'lenis';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { CONTACTS, CONTENT } from './data/content';
 import blogIndex from './data/blogIndex.json';
-import { assetUrl, getInitialLang } from './i18n';
+import { assetUrl, getInitialLang, privacyPath } from './i18n';
 import { EngineeringFieldCanvas } from './components/EngineeringFieldCanvas';
 import { PondexHeroStage } from './components/PondexHeroStage';
 import { SpotlightMedia } from './components/SpotlightMedia';
@@ -18,46 +19,23 @@ const LEAD_ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || 'https://labs.tmvsho
 function AnimatedStat({ value, decimals, suffix }) {
   const ref = useRef(null);
   const [display, setDisplay] = useState(value);
-  const animatedRef = useRef(false);
-
-  useEffect(() => {
-    setDisplay(value);
-    animatedRef.current = false;
-  }, [value]);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !animatedRef.current) {
-            animatedRef.current = true;
-            const start = performance.now();
-            const duration = 1250;
-            const tick = (now) => {
-              const p = Math.min(1, (now - start) / duration);
-              const eased = 1 - Math.pow(1 - p, 3);
-              setDisplay(value * eased);
-              if (p < 1) {
-                requestAnimationFrame(tick);
-              } else {
-                setDisplay(value);
-              }
-            };
-            requestAnimationFrame(tick);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [value]);
+  const animatedRef = useRef(null);
+  const active = useMotion(ref);
+  useLayoutEffect(() => {
+    if (!active || animatedRef.current === value) {
+      setDisplay(value);
+      return;
+    }
+    animatedRef.current = value;
+    const start = performance.now();
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / 1250);
+      setDisplay(value * (1 - Math.pow(1 - progress, 3)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    let frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, active]);
 
   const formatted = decimals ? display.toFixed(decimals) : Math.round(display);
   return (
@@ -69,7 +47,7 @@ function AnimatedStat({ value, decimals, suffix }) {
 }
 
 function handleMagneticMove(e) {
-  if (window.matchMedia('(hover: none)').matches) return;
+  if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
   const el = e.currentTarget;
   const rect = el.getBoundingClientRect();
   const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
@@ -89,8 +67,13 @@ export default function App() {
   const [botCat, setBotCat] = useState('all');
   const [openBot, setOpenBot] = useState(null);
   const [selectedCase, setSelectedCase] = useState(null);
+  const heroRef = useRef(null);
+  const pageMotion = useMotion();
+  const heroMotion = useMotion(heroRef) && !selectedCase;
   const caseVideoRef = useRef(null);
   const [heroIdx, setHeroIdx] = useState(0);
+  const [consent, setConsent] = useState(false);
+  const privacyHref = privacyPath(lang, __EN_ONLY__);
   const [formMsg, setFormMsg] = useState('');
   const [formState, setFormState] = useState('idle');
   const contactRef = useRef(null);
@@ -131,30 +114,23 @@ export default function App() {
     document.querySelector('meta[property="og:image"]')?.setAttribute(
       'content', new URL(assetUrl(lang === 'en' ? 'assets/shots/en/tmvhub.jpg' : 'assets/shots/tmvhub.jpg'), window.location.href).href
     );
-    setFormMsg('');
-    setFormState('idle');
-    closeCase();
-    setOpenBot(null);
-  }, [lang, copy.title, closeCase]);
+  }, [lang, copy.title]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const video = caseVideoRef.current;
-    if (!selectedCase?.video || !video) return undefined;
-    video.muted = false;
-    video.play().catch(() => {
-      video.muted = true;
-      video.play().catch(() => {});
-    });
-    return () => {
-      video.pause();
-      video.currentTime = 0;
-    };
+    if (selectedCase?.video && video) return watchModalVideo(video);
   }, [selectedCase]);
 
+  useLayoutEffect(() => {
+    const sync = () => { document.documentElement.dataset.docHidden = String(document.hidden); };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+
   // Smooth Lenis scroll
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
+  useLayoutEffect(() => {
+    if (!pageMotion) return;
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
     let rafId;
     const raf = (time) => {
@@ -166,10 +142,10 @@ export default function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [pageMotion]);
 
   // Reading progress hairline in sticky header
-  useEffect(() => {
+  useLayoutEffect(() => {
     let rafId = 0;
     const updateProgress = () => {
       rafId = 0;
@@ -180,7 +156,9 @@ export default function App() {
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
     const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateProgress);
+      if (document.hidden) return;
+      if (!pageMotion) updateProgress();
+      else if (!rafId) rafId = requestAnimationFrame(updateProgress);
     };
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -190,12 +168,11 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pageMotion]);
 
   // Calm automatic dissolve cycle for Hero stage (first switch at 6.0s after mosaic reveal, then every 5.5s)
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || copy.heroSlides.length < 2) return undefined;
+  useLayoutEffect(() => {
+    if (!heroMotion || copy.heroSlides.length < 2) return undefined;
     let timerId = 0;
     const scheduleNext = (delayMs) => {
       timerId = window.setTimeout(() => {
@@ -205,7 +182,7 @@ export default function App() {
     };
     scheduleNext(6000);
     return () => window.clearTimeout(timerId);
-  }, [copy.heroSlides.length, lang]);
+  }, [copy.heroSlides.length, lang, heroMotion]);
 
   // Close overlays on Escape or outside click
   useEffect(() => {
@@ -233,6 +210,12 @@ export default function App() {
     e.preventDefault();
     if (formState === 'submitting') return;
     const form = e.currentTarget;
+    if (!consent || !form.elements.consent.checked) {
+      setFormState('error');
+      setFormMsg(copy.consentRequired);
+      form.elements.consent.focus();
+      return;
+    }
     const values = Object.fromEntries(new FormData(form));
     const name = values.name.trim();
     const contact = values.contact.trim();
@@ -249,13 +232,13 @@ export default function App() {
     setFormState('submitting');
     setFormMsg('');
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     let shouldTrackForm = false;
     try {
       const response = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, contact, task, lang, page: window.location.href, website: values.website || '' }),
+        body: JSON.stringify({ name, contact, task, consent, lang, page: window.location.origin + window.location.pathname, website: values.website || '' }),
         signal: controller.signal,
       });
       if (response.status === 429) {
@@ -263,15 +246,35 @@ export default function App() {
         setFormMsg(copy.formRateLimit);
         return;
       }
+      if (response.status === 504) {
+        setFormState('error');
+        setFormMsg(copy.formTimeout);
+        return;
+      }
       const result = await response.json();
-      if (!response.ok || result?.ok !== true) throw new Error('Lead delivery failed');
+      if (result?.error === 'form_blocked' || (values.website && result?.ok === true && !result.id && !result.duplicate)) {
+        form.elements.website.value = '';
+        setFormState('error');
+        setFormMsg(copy.formBlocked);
+        return;
+      }
+      if (result?.error === 'consent_required') {
+        setConsent(false);
+        setFormState('error');
+        setFormMsg(copy.consentRequired);
+        form.elements.consent.focus();
+        return;
+      }
+      const confirmed = typeof result?.id === 'string' && result.id.trim() !== '';
+      if (!response.ok || result?.ok !== true || (!confirmed && result.duplicate !== true)) throw new Error('Lead delivery failed');
       form.reset();
+      setConsent(false);
       setFormState('success');
       setFormMsg(copy.formSuccess);
-      shouldTrackForm = result?.ok === true && Boolean(result?.id) && !result?.duplicate;
-    } catch {
+      shouldTrackForm = confirmed && !result.duplicate;
+    } catch (error) {
       setFormState('error');
-      setFormMsg(copy.formError);
+      setFormMsg(error.name === 'AbortError' ? copy.formTimeout : copy.formError);
       return;
     } finally {
       window.clearTimeout(timeout);
@@ -281,7 +284,7 @@ export default function App() {
 
   return (
     <div className="carto-canvas min-h-screen text-[var(--ink)]">
-      <EngineeringFieldCanvas onPointerCoord={handlePointerCoord} />
+      <EngineeringFieldCanvas active={heroMotion} onPointerCoord={handlePointerCoord} />
       <div className="relative z-10">
       {/* STUDIO HEADER + LIVE TELEMETRY + SCROLL HAIRLINE */}
       <header className="sticky top-0 z-40 bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border)]">
@@ -414,7 +417,7 @@ export default function App() {
                   key={href}
                   href={href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 font-editorial text-[22px] text-[var(--ink)] border-b border-[var(--border-subtle)] last:border-b-0"
+                  className="py-2.5 font-editorial text-[22px] text-[var(--ink)] hover:text-[var(--accent)]"
                 >
                   {copy.nav[idx]}
                 </a>
@@ -425,7 +428,7 @@ export default function App() {
       </header>
 
       {/* 1. HERO - SLOW DIAGONAL PIECE-BY-PIECE ENTRANCE */}
-      <section id="top" className="overflow-x-clip px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
+      <section ref={heroRef} id="top" data-motion={heroMotion} className="overflow-x-clip px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
         <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
           <div className="min-w-0">
             <p
@@ -493,7 +496,7 @@ export default function App() {
             </div>
           </div>
 
-          <PondexHeroStage slides={copy.heroSlides} activeIndex={heroIdx % copy.heroSlides.length} />
+          <PondexHeroStage active={heroMotion} slides={copy.heroSlides} activeIndex={heroIdx % copy.heroSlides.length} />
         </div>
       </section>
 
@@ -542,19 +545,21 @@ export default function App() {
                 className="studio-slot bg-[var(--surface)]/65 hover:bg-[var(--surface)]"
               >
                 <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
-                <button
-                  type="button"
+                <div
                   onClick={() => setSelectedCase(c)}
                   className="group block w-full h-full p-5 sm:p-7 lg:p-8 text-left cursor-pointer"
                 >
                   <SpotlightMedia
+                    suspended={Boolean(selectedCase)}
+                    pauseLabel={copy.pause}
+                    resumeLabel={copy.resume}
                     shot={c.shot}
                     video={c.video}
                     alt={c.name}
                     fallback={{ tag: copy.fallback[0], title: copy.fallback[1], sub: copy.fallback[2] }}
                   />
 
-                  <div className="mt-4">
+                  <button type="button" className="mt-4 w-full cursor-pointer text-left" aria-haspopup="dialog">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{c.kind}</span>
@@ -572,15 +577,15 @@ export default function App() {
                     </div>
                     <div className="mt-1.5 font-editorial text-[26px] sm:text-[32px] font-normal tracking-[-0.02em] text-[var(--ink)]">
                       <span className="case-title">
-                        <span className="case-arrow text-[var(--accent)]" aria-hidden="true">→</span>
+                        <ArrowUpRight className="case-arrow text-[var(--accent)]" aria-hidden="true" />
                         <span className="case-title-text">{c.name}</span>
                       </span>
                     </div>
                     <p className="mt-1 text-[14px] leading-relaxed text-[var(--ink-soft)] max-w-[540px]">
                       {[c.task, c.did].filter(Boolean).join(' ')}
                     </p>
-                  </div>
-                </button>
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -684,9 +689,9 @@ export default function App() {
                       </p>
                       <a
                         href="#demo-audit"
-                        className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--accent)] hover:underline underline-offset-4"
+                        className="font-telemetry text-[11px] uppercase tracking-[0.08em] text-[var(--accent)] hover:text-[var(--ink)]"
                       >
-                        {lang === 'en' ? 'Estimate in 30-sec audit →' : 'Рассчитать в демо-аудите →'}
+                        {lang === 'en' ? 'Estimate in 30-sec audit' : 'Рассчитать в демо-аудите'}
                       </a>
                     </div>
                   )}
@@ -854,7 +859,7 @@ export default function App() {
                 </p>
                 <a
                   href="./blog/"
-                  className="inline-flex items-center gap-1.5 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)] hover:text-[var(--ink)]"
                 >
                   <span>{copy.blogAll}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -923,20 +928,21 @@ export default function App() {
               </a>
               <a
                 href={`mailto:${CONTACTS.email}`}
-                className="font-telemetry text-[12px] opacity-75 hover:opacity-100 underline underline-offset-4"
+                className="font-telemetry text-[12px] opacity-75 hover:opacity-100 hover:text-[var(--accent-on-dark)]"
               >
                 {CONTACTS.email}
               </a>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="grid gap-4">
-            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
+          <form onSubmit={handleSubmit} noValidate className="grid min-w-0 gap-4 ym-disable-keys">
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden data-lpignore="true" data-1p-ignore="true" />
             <input
               name="name"
               required
               maxLength={120}
               autoComplete="name"
+              readOnly={formState === 'submitting'}
               placeholder={copy.placeholders[0]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
             />
@@ -946,6 +952,7 @@ export default function App() {
               minLength={2}
               maxLength={160}
               autoComplete="tel"
+              readOnly={formState === 'submitting'}
               placeholder={copy.placeholders[1]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
             />
@@ -955,9 +962,28 @@ export default function App() {
               minLength={3}
               maxLength={2000}
               rows={3}
+              readOnly={formState === 'submitting'}
               placeholder={copy.placeholders[2]}
               className="w-full rounded-xl border border-[var(--dark-border)] bg-[var(--dark-surface)] px-4 py-3.5 text-[16px] text-[var(--dark-ink)] placeholder:opacity-45 outline-none focus:border-[var(--accent-on-dark)]"
             />
+            <div className="text-[14px] leading-relaxed">
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+                <input
+                  type="checkbox" name="consent" required autoComplete="off"
+                  checked={consent} onChange={(event) => {
+                    setConsent(event.target.checked);
+                    if (formMsg === copy.consentRequired) setFormMsg('');
+                  }}
+                  aria-describedby={formMsg === copy.consentRequired ? 'lead-status' : undefined}
+                  className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+                />
+                {copy.consent}
+              </label>
+              <a href={privacyHref} target="_blank" rel="noopener noreferrer"
+                className="ml-8 inline-flex min-h-11 items-center text-[var(--accent-on-dark)] hover:text-white">
+                {copy.privacy}
+              </a>
+            </div>
             <button
               type="submit"
               disabled={formState === 'submitting'}
@@ -968,7 +994,7 @@ export default function App() {
               {formState === 'submitting' ? copy.sending : copy.send}
             </button>
             {formMsg && (
-              <p className={`text-[13px] ${formState === 'success' ? 'text-emerald-300' : 'text-[var(--accent-on-dark)]'}`} role="status" aria-live="polite">
+              <p className={`text-[13px] ${formState === 'success' ? 'text-emerald-300' : 'text-[var(--accent-on-dark)]'}`} id="lead-status" role="status" aria-live="polite">
                 {formMsg}
               </p>
             )}
@@ -995,6 +1021,13 @@ export default function App() {
             </a>
           ))}
           <span>© 2026</span>
+          <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[13px] normal-case tracking-normal">
+            <span>{copy.operator}<br />{copy.registration}</span>
+            <a href={privacyHref} className="text-[var(--accent)] hover:text-[var(--ink)]">{copy.privacy}</a>
+            <button type="button" data-cookie-settings className="min-h-11 cursor-pointer text-[var(--accent)] hover:text-[var(--ink)]">
+              {copy.cookies}
+            </button>
+          </div>
         </footer>
       </section>
 
@@ -1032,7 +1065,6 @@ export default function App() {
                   ref={caseVideoRef}
                   src={assetUrl(selectedCase.video)}
                   poster={selectedCase.shot ? assetUrl(selectedCase.shot) : undefined}
-                  autoPlay
                   playsInline
                   controls
                   preload="metadata"

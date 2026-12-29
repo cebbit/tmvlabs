@@ -533,7 +533,6 @@ a {
 .tldr-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   border-radius: 14px;
   padding: 20px 22px;
   margin-bottom: 30px;
@@ -626,13 +625,11 @@ a {
   line-height: 1.4;
   color: var(--ink-soft);
   padding-left: 10px;
-  border-left: 2px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .toc-list a:hover {
   color: var(--accent);
-  border-left-color: var(--accent);
 }
 
 /* Prose */
@@ -686,14 +683,38 @@ a {
 
 .prose a {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: rgba(200, 62, 43, 0.35);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s ease;
+  font-weight: 600;
+  text-decoration: none;
 }
-
-.prose a:hover {
-  text-decoration-color: var(--accent);
+.prose a:hover, .footer-legal :is(a,button):hover { color: var(--ink); background: var(--accent-soft); }
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  text-transform: none;
+  letter-spacing: normal;
+  font: 13px/1.6 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.footer-legal :is(a,button) {
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  border: 0;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.policy { max-width: 810px; padding-block: clamp(28px,6vw,72px); overflow-wrap: anywhere; }
+.policy h1 { font: 400 clamp(34px,6vw,64px)/1.06 var(--font-display); letter-spacing: -0.03em; margin: 24px 0; }
+.policy-home { font: 13px/1.5 var(--font-mono); }
+@media (max-width: 440px) {
+  .privacy-page .header-inner { gap: 8px; flex-wrap: wrap; height: auto; padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 
 .prose code {
@@ -723,7 +744,6 @@ a {
 .prose blockquote {
   margin: 24px 0;
   padding: 14px 20px;
-  border-left: 3px solid var(--accent-2);
   background: var(--surface);
   border-radius: 0 12px 12px 0;
 }

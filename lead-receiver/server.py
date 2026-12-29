@@ -19,6 +19,8 @@ from pathlib import Path
 
 
 MAX_BODY = 8192
+TELEGRAM_TIMEOUT = 10
+DELIVERY_TIMEOUT = 12
 DEFAULT_ORIGINS = "https://tmvlabs.ru,https://www.tmvlabs.ru,https://labs.tmvshot.app"
 
 
@@ -65,7 +67,7 @@ def send_telegram(token, chat_id, message):
         "disable_web_page_preview": True,
     }).encode("utf-8")
     request = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=10) as response:
+    with urllib.request.urlopen(request, timeout=TELEGRAM_TIMEOUT) as response:
         result = json.load(response)
     if result.get("ok") is not True:
         raise ValueError("Telegram rejected the message")
@@ -76,6 +78,8 @@ def append_jsonl(path, record):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(record, ensure_ascii=False) + "\n")
+        file.flush()
+        os.fsync(file.fileno())
 
 
 class LeadService:
@@ -84,11 +88,13 @@ class LeadService:
         self.token = token
         self.chat_id = chat_id
         self.log_path = log_path
+        self.consent_path = Path(log_path).with_suffix(".consent.jsonl")
         self.allowed_origins = set(allowed_origins)
         self.sender = sender
         self.storage = storage
         self.clock = clock
         self.lock = threading.Lock()
+        self.storage_lock = threading.Lock()
         self.ip_requests = defaultdict(deque)
         self.global_requests = deque()
         self.duplicates = {}
@@ -145,15 +151,18 @@ class LeadService:
             inflight["event"].set()
 
     def submit(self, data, ip):
-        if isinstance(data.get("website"), str) and data["website"].strip():
-            return 200, {"ok": True}
+        if data.get("website", "") != "":
+            return 400, {"ok": False, "error": "form_blocked"}
+        if data.get("consent") is not True:
+            return 400, {"ok": False, "error": "consent_required"}
         if not self.token or not self.chat_id:
             return 503, {"ok": False, "error": "not_configured"}
         if self.ip_limited(ip):
             return 429, {"ok": False, "error": "rate_limited"}
 
         fields = []
-        lead = {}
+        lead = {"consent": True, "consent_at": datetime.now(timezone.utc).isoformat(),
+                "consent_version": "2026-12-29"}
         for field, minimum, maximum in (("name", 1, 120), ("contact", 2, 160), ("task", 3, 2000)):
             value = data.get(field)
             if not isinstance(value, str) or not minimum <= len(value.strip()) <= maximum:
@@ -171,43 +180,65 @@ class LeadService:
         if state == "duplicate":
             return 200, {"ok": True, "duplicate": True}
         if state == "wait":
-            inflight["event"].wait(timeout=15)
-            if inflight["delivered"]:
-                return 200, {"ok": True, "duplicate": True}
-            return 502, {"ok": False, "error": "delivery_failed"}
+            return self.wait_for_delivery(inflight)
 
         if self.global_limited():
             self.finish_delivery(key, inflight, False)
             return 429, {"ok": False, "error": "rate_limited"}
 
         lead_id = uuid.uuid4().hex
-        delivered = False
-        error = None
+        # A socket timeout does not bound DNS or a slow multi-read response.
+        # Keep the slot until the actual outcome, even if the HTTP caller times out.
+        worker = threading.Thread(target=self.deliver, args=(key, inflight, lead_id, lead, ip), daemon=True)
         try:
-            self.sender(self.token, self.chat_id, telegram_text(lead))
-            delivered = True
-        except Exception:
-            error = "telegram_delivery_failed"
-        finally:
-            self.finish_delivery(key, inflight, delivered)
+            worker.start()
+        except RuntimeError:
+            self.finish_delivery(key, inflight, False)
+            return 503, {"ok": False, "error": "delivery_failed"}
+        return self.wait_for_delivery(inflight, lead_id)
 
-        record = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "lead_id": lead_id,
-            **lead,
-            "ip_hash": hashlib.sha256(ip.encode("utf-8")).hexdigest(),
-            "delivered": delivered,
-            "error": error,
-        }
+    @staticmethod
+    def wait_for_delivery(inflight, lead_id=None):
+        if not inflight["event"].wait(timeout=DELIVERY_TIMEOUT):
+            return 504, {"ok": False, "error": "delivery_pending"}
+        if inflight.get("storage_failed"):
+            return 503, {"ok": False, "error": "storage_failed"}
+        if not inflight["delivered"]:
+            return 502, {"ok": False, "error": "delivery_failed"}
+        if lead_id is None:
+            return 200, {"ok": True, "duplicate": True}
+        return 200, {"ok": True, "id": lead_id}
+
+    def deliver(self, key, inflight, lead_id, lead, ip):
+        delivered = False
+        # Persist proof before the external side effect. Never duplicate contact or task
+        # in the receipt. The lead ID links it to the notification and final log entry.
+        receipt = {field: lead[field] for field in ("lang", "consent", "consent_at", "consent_version")}
+        receipt["lead_id"] = lead_id
         try:
-            with self.lock:
+            with self.storage_lock:
+                self.storage(self.consent_path, receipt)
+            try:
+                self.sender(self.token, self.chat_id, telegram_text(lead) + f"\nID: {lead_id}")
+                delivered = True
+            except Exception:
+                pass
+            record = {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "lead_id": lead_id,
+                **lead,
+                "ip_hash": hashlib.sha256(ip.encode("utf-8")).hexdigest(),
+                "delivered": delivered,
+                "error": None if delivered else "telegram_delivery_failed",
+            }
+            with self.storage_lock:
                 self.storage(self.log_path, record)
         except Exception as exc:
+            inflight["storage_failed"] = not delivered
             sys.stderr.write(f"tmvlabs-leads: storage error ({type(exc).__name__}) for lead {lead_id}\n")
             sys.stderr.flush()
-        if not delivered:
-            return 502, {"ok": False, "error": "delivery_failed"}
-        return 200, {"ok": True, "id": lead_id}
+        finally:
+            self.finish_delivery(key, inflight, delivered)
 
 
 def handler_for(service):

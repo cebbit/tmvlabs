@@ -139,27 +139,104 @@
   ]
 }
     </script>
-  <script>
+  <style>
+  .cookie-panel:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center;
+    padding:10px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
+  .cookie-panel p { margin:0; max-width:54ch }
+  .cookie-panel a { color:#c83e2b; font-weight:600; text-decoration:none }
+  .cookie-panel a:hover { color:#101917 }
+  .cookie-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+  .cookie-actions button { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
+    padding:8px 14px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
+  .cookie-actions [value="allow"] { background:#c83e2b; color:white }
+  .cookie-actions button:hover { background:#101917; color:white }
+  .cookie-actions button[aria-pressed="true"] { box-shadow:0 0 0 2px #fff,0 0 0 4px #101917 }
+  :is(a, button, input, textarea):focus-visible { outline:3px solid #c83e2b; outline-offset:3px; box-shadow:0 0 0 3px white }
+</style></head>
+  <body><section hidden id="cookie-panel" class="cookie-panel" role="region" aria-label="Cookie settings">
+    <p>We save your cookie choice. Allow analytics to help us improve the site? <a href="/en/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
+    <div class="cookie-actions">
+      <button type="button" value="essential">Essential only</button>
+      <button type="button" value="allow">Allow analytics</button>
+    </div>
+  </section>
+  <script id="cookie-controls">
+  (() => {
+    const key = 'tmvlabs_cookie_consent_v1';
+    const panel = document.getElementById('cookie-panel');
+    const buttons = panel.querySelectorAll('button');
+    let opener = null;
+    let enabled = false;
+    let loaded = false;
+    function load(src) {
+      if (loaded) return;
+      loaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    }
+
     window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
     ym.l = Date.now();
-    ym(115068171, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
-    window.reachGoal = name => ym(115068171, 'reachGoal', name);
-    </script>
-    <script async src="https://mc.yandex.ru/metrika/tag.js?id=115068171"></script>
-    <script>
+    function start() {
+      ym(115068171, 'init', { clickmap: true, accurateTrackBounce: true, trackLinks: true });
+      load('https://mc.yandex.ru/metrika/tag.js?id=115068171');
+    }
+    function stop() { ym(115068171, 'destruct'); }
+    window.reachGoal = name => { if (enabled) ym(115068171, 'reachGoal', name); };
+    function close() {
+      panel.hidden = true;
+      opener?.focus();
+      opener = null;
+    }
+    function apply(value) {
+      const prior = enabled;
+      enabled = value === 'allow';
+      if (prior !== enabled) {
+        if (enabled) start();
+        else stop();
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === value));
+      if (enabled || value === 'essential') close();
+      else panel.hidden = false;
+    }
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    apply(saved);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        try { localStorage.setItem(key, button.value); } catch {}
+        apply(button.value);
+      });
+    }
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue);
+    });
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape' && (opener || panel.contains(event.target))) close();
+    });
     document.addEventListener('click', event => {
       const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+      const settings = target?.closest?.('[data-cookie-settings]');
+      if (settings) {
+        opener = settings;
+        document.body.appendChild(panel);
+        panel.hidden = false;
+        buttons[0].focus();
+        panel.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (!enabled) return;
       const link = target?.closest?.('a[href]');
-      if (!link) return;
-      if (!['https:', 'http:'].includes(link.protocol)) return;
+      if (!link || !['https:', 'http:'].includes(link.protocol)) return;
       if (!['t.me', 'telegram.me'].includes(link.hostname)) return;
       const account = link.pathname.split('/')[1].toLowerCase();
       if (account === 'tmvlabs_demo_bot') window.reachGoal('demo_bot');
       else if (account) window.reachGoal('telegram');
     }, true);
-    </script>
-  </head>
-  <body>
+  })();
+  </script>
     <header class="site-header">
       <div class="telemetry-bar">
         <div class="wrap telemetry-inner">
@@ -295,7 +372,7 @@
             <p class="author-bio">21 years in consumer tech, running my own electronics retail and repair business (150+ verified reviews, 5.0 average rating on our shop and service). Every system in TMV Labs runs in daily production first.</p>
             <div class="author-links">
               <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">Telegram @cebbit</a>
-              <a href="../../#work">Live systems -&gt;</a>
+              <a href="../../#work">Live systems</a>
             </div>
           </section>
         </article>
@@ -315,7 +392,7 @@
           <div class="aside-card">
             <div class="aside-title">Need an estimate?</div>
             <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">Get a quick scope and architecture map in 30 seconds.</p>
-            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">30-sec demo audit -&gt;</a>
+            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">30-sec demo audit</a>
           </div>
         </aside>
       </div>
@@ -352,7 +429,7 @@
               </div>
               <div class="post-card-footer">
                 <time datetime="2026-12-29">Dec 29, 2026</time>
-                <span class="read-more">Read guide -&gt;</span>
+                <span class="read-more">Read guide</span>
               </div>
             </a>
           </article>
@@ -370,7 +447,7 @@
               </div>
               <div class="post-card-footer">
                 <time datetime="2026-12-29">Dec 29, 2026</time>
-                <span class="read-more">Read guide -&gt;</span>
+                <span class="read-more">Read guide</span>
               </div>
             </a>
           </article>
@@ -387,6 +464,11 @@
         <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
         <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
         <span>© 2026</span>
+        <div class="footer-legal">
+          <span>Sole Proprietor Maxim Viktorovich Tishchenko<br>INN 235621373087 · OGRNIP 308235626100026</span>
+          <a href="../../privacy/">Privacy and cookie policy</a>
+          <button type="button" data-cookie-settings>Cookie settings</button>
+        </div>
       </footer>
     </div>
     <script>

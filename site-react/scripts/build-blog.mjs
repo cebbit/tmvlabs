@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { CONTENT } from '../src/data/content.js';
+import { privacyCopy } from './privacy.mjs';
 import { withAnalytics } from './analytics.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -937,7 +939,6 @@ a {
 .tldr-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   border-radius: 14px;
   padding: 20px 22px;
   margin-bottom: 30px;
@@ -1030,13 +1031,11 @@ a {
   line-height: 1.4;
   color: var(--ink-soft);
   padding-left: 10px;
-  border-left: 2px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .toc-list a:hover {
   color: var(--accent);
-  border-left-color: var(--accent);
 }
 
 /* Prose */
@@ -1090,14 +1089,38 @@ a {
 
 .prose a {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: rgba(200, 62, 43, 0.35);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s ease;
+  font-weight: 600;
+  text-decoration: none;
 }
-
-.prose a:hover {
-  text-decoration-color: var(--accent);
+.prose a:hover, .footer-legal :is(a,button):hover { color: var(--ink); background: var(--accent-soft); }
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  text-transform: none;
+  letter-spacing: normal;
+  font: 13px/1.6 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.footer-legal :is(a,button) {
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  border: 0;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.policy { max-width: 810px; padding-block: clamp(28px,6vw,72px); overflow-wrap: anywhere; }
+.policy h1 { font: 400 clamp(34px,6vw,64px)/1.06 var(--font-display); letter-spacing: -0.03em; margin: 24px 0; }
+.policy-home { font: 13px/1.5 var(--font-mono); }
+@media (max-width: 440px) {
+  .privacy-page .header-inner { gap: 8px; flex-wrap: wrap; height: auto; padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 
 .prose code {
@@ -1127,7 +1150,6 @@ a {
 .prose blockquote {
   margin: 24px 0;
   padding: 14px 20px;
-  border-left: 3px solid var(--accent-2);
   background: var(--surface);
   border-radius: 0 12px 12px 0;
 }
@@ -1409,14 +1431,14 @@ function uiStrings(lang) {
       crumbHome: 'Home',
       crumbBlog: 'Blog',
       readMin: 'min read',
-      readArticle: 'Read guide ->',
+      readArticle: 'Read guide',
       tldrLabel: 'Answer first · TL;DR',
       tocTitle: 'Contents',
       faqTitle: 'Frequently asked questions',
       authorKicker: 'Written by the operator',
       authorBio: '21 years in consumer tech, running my own electronics retail and repair business (150+ verified reviews, 5.0 average rating on our shop and service). Every system in TMV Labs runs in daily production first.',
       authorTg: 'Telegram @cebbit',
-      authorAllWork: 'Live systems ->',
+      authorAllWork: 'Live systems',
       ctaEyebrow: '15-min workflow audit',
       ctaPrimary: 'Message @cebbit on Telegram',
       ctaSecondary: 'Try 30-sec Telegram bot',
@@ -1425,7 +1447,7 @@ function uiStrings(lang) {
       relatedTitle: 'Next in the TMV Labs blog',
       asideAuditTitle: 'Need an estimate?',
       asideAuditText: 'Get a quick scope and architecture map in 30 seconds.',
-      asideAuditBtn: '30-sec demo audit ->',
+      asideAuditBtn: '30-sec demo audit',
       footerName: 'LABS · MAXIM',
       demoBotUrl: DEMO_BOT_EN,
       rssTitle: 'TMV Labs Blog',
@@ -1451,14 +1473,14 @@ function uiStrings(lang) {
     crumbHome: 'Главная',
     crumbBlog: 'Блог',
     readMin: 'мин чтения',
-    readArticle: 'Читать разбор ->',
+    readArticle: 'Читать разбор',
     tldrLabel: 'Короткий ответ · TL;DR',
     tocTitle: 'Содержание',
     faqTitle: 'Частые вопросы',
     authorKicker: 'Автор и практик',
     authorBio: '21 год в технике, собственный магазин и сервис ПроГаджет в Усть-Лабинске (150+ отзывов на Яндекс Картах, рейтинг 5.0, 30+ отзывов на Авито). Каждую систему сначала проверяю в своём бизнесе.',
     authorTg: 'Telegram @cebbit',
-    authorAllWork: 'Живые кейсы ->',
+    authorAllWork: 'Живые кейсы',
     ctaEyebrow: 'Разбор задачи за 15 минут',
     ctaPrimary: 'Написать @cebbit в Telegram',
     ctaSecondary: 'Открыть демо-бота',
@@ -1467,7 +1489,7 @@ function uiStrings(lang) {
     relatedTitle: 'Другие разборы TMV Labs',
     asideAuditTitle: 'Прикинуть задачу?',
     asideAuditText: 'Соберите схему и оценку автоматизации за 30 секунд.',
-    asideAuditBtn: 'Демо-аудит 30 сек ->',
+    asideAuditBtn: 'Демо-аудит 30 сек',
     footerName: 'LABS · МАКСИМ',
     demoBotUrl: DEMO_BOT_RU,
     rssTitle: 'Блог TMV Labs',
@@ -1528,7 +1550,7 @@ ${jsonLdTags}
   </head>`;
 }
 
-function renderHeader({ lang, homeHref, blogHref, isIndex }) {
+function renderHeader({ lang, homeHref, blogHref, isIndex, privacy = false }) {
   const ui = uiStrings(lang);
   return `    <header class="site-header">
       <div class="telemetry-bar">
@@ -1553,7 +1575,7 @@ function renderHeader({ lang, homeHref, blogHref, isIndex }) {
           <a href="${homeHref}">${escapeHtml(ui.navHome)}</a>
           <a href="${homeHref}#work">${escapeHtml(ui.navWork)}</a>
           <a href="${homeHref}#demo-audit">${escapeHtml(ui.navAudit)}</a>
-          <a href="${blogHref}" class="is-active">${escapeHtml(ui.navBlog)}</a>
+          <a href="${blogHref}" class="${privacy ? '' : 'is-active'}">${escapeHtml(ui.navBlog)}</a>
         </nav>
         <div class="header-actions">
           ${isIndex ? '' : `<a href="${blogHref}" class="mobile-blog-link">${escapeHtml(ui.navBlog)}</a>`}
@@ -1576,6 +1598,11 @@ function renderFooter({ lang, homeHref, blogHref }) {
         <a href="${TG_URL}" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
         <a href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a>
         <span>© 2026</span>
+        <div class="footer-legal">
+          <span>${CONTENT[lang].operator}<br>${CONTENT[lang].registration}</span>
+          <a href="${homeHref}privacy/">${CONTENT[lang].privacy}</a>
+          <button type="button" data-cookie-settings>${CONTENT[lang].cookies}</button>
+        </div>
       </footer>
     </div>
     <script>
@@ -1961,6 +1988,46 @@ ${renderFooter({ lang, homeHref, blogHref })}
 `;
 }
 
+const privacyAlternates = [
+  { lang: 'ru', href: `${RU_ORIGIN}/privacy/` },
+  { lang: 'en', href: `${EN_ORIGIN}/privacy/` },
+  { lang: 'x-default', href: `${EN_ORIGIN}/privacy/` },
+];
+
+function emitPrivacy(targetDir, lang, standaloneEn = false) {
+  const en = lang === 'en';
+  const copy = CONTENT[lang];
+  const { title, intro, sections } = privacyCopy(lang, standaloneEn);
+  const origin = en ? EN_ORIGIN : RU_ORIGIN;
+  const canonical = `${origin}/privacy/`;
+  const homeHref = en && !standaloneEn ? '/en/' : '/';
+  const blogHref = homeHref + 'blog/';
+  const head = renderHead({
+    lang, title: title + ' | TMV Labs', description: intro, canonical, hreflangs: privacyAlternates,
+    ogType: 'website', ogImage: `${origin}/assets/shots/${en ? 'en/' : ''}tmvhub.jpg`,
+    rootPrefix: '', rssUrl: origin + '/rss.xml',
+    jsonLdScripts: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: canonical, inLanguage: lang }],
+  });
+  const html = withAnalytics(`${head}
+  <body class="privacy-page">
+${renderHeader({ lang, homeHref, blogHref, isIndex: true, privacy: true })}
+    <main class="wrap policy prose">
+      <a class="policy-home" href="${homeHref}">${en ? 'Back to TMV Labs' : 'На главную TMV Labs'}</a>
+      <h1>${title}</h1>
+      <p>${intro}</p>
+      <h2>${en ? 'Data controller' : 'Оператор персональных данных'}</h2>
+      <p>${copy.operator}, ${en ? 'TMV Labs studio' : 'студия TMV Labs'}.<br>${copy.registration}</p>
+      <p><a href="${RU_ORIGIN}/">tmvlabs.ru</a> · <a href="${EN_ORIGIN}/">labs.tmvshot.app</a></p>
+      ${sections.map(([heading, ...paragraphs]) => `<h2>${heading}</h2>
+      ${paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('\n      ')}`).join('\n      ')}
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${TG_URL}">@cebbit</a></p>
+    </main>
+${renderFooter({ lang, homeHref, blogHref })}
+  </body>
+</html>`, standaloneEn);
+  for (const file of ['privacy/index.html', 'privacy.html']) writeFileEnsure(path.join(targetDir, file), html);
+}
+
 function buildSitemapXml(lang, posts) {
   const origin = lang === 'ru' ? RU_ORIGIN : EN_ORIGIN;
   const latestDate = posts.map((p) => p.updatedAt).sort().slice(-1)[0] || '2026-12-07';
@@ -1973,6 +2040,11 @@ function buildSitemapXml(lang, posts) {
         { lang: 'en', href: `${EN_ORIGIN}/` },
         { lang: 'x-default', href: `${EN_ORIGIN}/` },
       ],
+    },
+    {
+      loc: `${origin}/privacy/`,
+      lastmod: '2026-12-29',
+      alternates: privacyAlternates,
     },
     {
       loc: canonicalBlogIndexUrl(lang),
@@ -2218,6 +2290,8 @@ async function runEmitDist(articles) {
   const google = 'googlee9a8409fe8cb08ff.html';
   writeFileEnsure(path.join(DIST_DIR, google), `google-site-verification: ${google}`);
 
+  emitPrivacy(DIST_DIR, 'ru');
+  emitPrivacy(path.join(DIST_DIR, 'en'), 'en');
   // 1. Emit into dist/ (tmvlabs.ru + /en/ mirror)
   writeFileEnsure(path.join(DIST_DIR, 'blog.css'), blogCss);
   emitBlogTree({
@@ -2268,6 +2342,7 @@ async function runEmitDist(articles) {
   fs.unlinkSync(enEntry);
   fs.rmdirSync(path.dirname(enEntry));
   writeFileEnsure(path.join(DIST_EN_DIR, 'index.html'), buildDistEnIndexHtml(enDistHtml));
+  emitPrivacy(DIST_EN_DIR, 'en', true);
   writeFileEnsure(path.join(DIST_EN_DIR, 'blog.css'), blogCss);
   emitBlogTree({
     targetDir: path.join(DIST_EN_DIR, 'blog'),

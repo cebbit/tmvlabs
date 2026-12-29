@@ -5,7 +5,9 @@ import tempfile
 import threading
 import unittest
 from contextlib import redirect_stderr
+from datetime import datetime, timezone
 from email.message import Message
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -51,7 +53,7 @@ class LeadReceiverTests(unittest.TestCase):
 
     def lead(self, **changes):
         return {"name": "Max", "contact": "@max", "task": "Build a site", "lang": "ru",
-                "page": "https://tmvlabs.ru/", **changes}
+                "page": "https://tmvlabs.ru/", "consent": True, **changes}
 
     def records(self):
         return [json.loads(line) for line in self.log_path.read_text().splitlines()] if self.log_path.exists() else []
@@ -101,10 +103,59 @@ class LeadReceiverTests(unittest.TestCase):
         self.assertEqual(len(self.messages), 1)
 
     def test_honeypot(self):
-        status, _, body = self.request(data=self.lead(website=" spam "))
-        self.assertEqual((status, body), (200, {"ok": True}))
-        self.assertEqual(self.messages, [])
-        self.assertEqual(self.records(), [])
+        for website in (" spam ", "https://tmvlabs.ru", " ", 1, ["url"], True):
+            status, _, body = self.request(data=self.lead(website=website))
+            self.assertEqual((status, body), (400, {"ok": False, "error": "form_blocked"}))
+        self.assert_no_attempt()
+        self.assertEqual(self.request(data=self.lead(website=""))[0], 200)
+
+    def assert_no_attempt(self):
+        self.assertFalse(self.messages)
+        self.assertFalse(self.log_path.exists())
+        self.assertFalse(self.service.consent_path.exists())
+        self.assertFalse(self.service.in_flight)
+        self.assertFalse(self.service.duplicates)
+        self.assertFalse(self.service.ip_requests)
+        self.assertFalse(self.service.global_requests)
+
+    def test_explicit_boolean_consent_only(self):
+        missing = self.lead()
+        del missing["consent"]
+        for data in [missing] + [self.lead(consent=v) for v in (False, "true", 1, None, [], {})]:
+            status, _, body = self.request(data=data)
+            self.assertEqual((status, body), (400, {"ok": False, "error": "consent_required"}))
+        self.assert_no_attempt()
+
+    def test_consent_recorded_in_utc(self):
+        before = datetime.now(timezone.utc)
+        self.assertEqual(self.request()[0], 200)
+        record, = self.records()
+        self.assertIs(record["consent"], True)
+        self.assertTrue(record["consent_version"])
+        self.assertLessEqual(before, datetime.fromisoformat(record["consent_at"]))
+        self.assertLessEqual(record["consent_at"], record["timestamp"])
+
+    def test_pending_delivery_keeps_slot_and_confirms_late_duplicate(self):
+        self.assertLess(server_module.TELEGRAM_TIMEOUT, server_module.DELIVERY_TIMEOUT)
+        release = threading.Event()
+
+        def delayed_sender(*args):
+            release.wait(timeout=5)
+            self.messages.append(args)
+
+        self.service.sender = delayed_sender
+        with patch.object(server_module, "DELIVERY_TIMEOUT", 0.02):
+            try:
+                for _ in range(2):
+                    status, _, body = self.request()
+                    self.assertEqual((status, body), (504, {"ok": False, "error": "delivery_pending"}))
+                slot, = self.service.in_flight.values()
+            finally:
+                release.set()
+        self.assertTrue(slot["event"].wait(timeout=2))
+        self.assertEqual(self.request()[2], {"ok": True, "duplicate": True})
+        self.assertEqual(len(self.messages), 1)
+        self.assertEqual(len(self.records()), 1)
 
     def test_validation_and_invalid_json(self):
         status, _, body = self.request(data=self.lead(name=" ", contact="x", task="no"))
@@ -166,9 +217,60 @@ class LeadReceiverTests(unittest.TestCase):
         err = io.StringIO()
         with redirect_stderr(err):
             status, _, body = self.request()
-        self.assertEqual(status, 200)
-        self.assertTrue(body["id"])
+        self.assertEqual((status, body), (503, {"ok": False, "error": "storage_failed"}))
+        self.assertFalse(self.messages)
+        self.assertFalse(self.service.duplicates)
         self.assertIn("storage error", err.getvalue())
+
+    def test_consent_survives_final_log_failure(self):
+        def fail_final(path, record):
+            if path == self.log_path:
+                raise OSError("disk full")
+            server_module.append_jsonl(path, record)
+
+        self.service.storage = fail_final
+        with redirect_stderr(io.StringIO()):
+            status, _, body = self.request()
+        self.assertEqual(status, 200)
+        receipt = json.loads(self.service.consent_path.read_text())
+        self.assertEqual(body["id"], receipt["lead_id"])
+        self.assertIn(body["id"], self.messages[0][2])
+        self.assertIs(receipt["consent"], True)
+        self.assertNotIn("contact", receipt)
+        self.assertNotIn("task", receipt)
+        self.assertTrue(self.request()[2]["duplicate"])
+        self.assertEqual(len(self.messages), 1)
+
+    def test_concurrent_success_is_delivered_and_logged_once(self):
+        started = threading.Event()
+        waiting = threading.Event()
+        original_wait = self.service.wait_for_delivery
+
+        def sender(*args):
+            started.set()
+            if not waiting.wait(timeout=3):
+                raise RuntimeError("duplicate never arrived")
+            self.messages.append(args)
+
+        def wait(slot, lead_id=None):
+            if lead_id is None:
+                waiting.set()
+            return original_wait(slot, lead_id)
+
+        self.service.sender = sender
+        self.service.wait_for_delivery = wait
+        results = []
+        first = threading.Thread(target=lambda: results.append(self.request()))
+        first.start()
+        self.assertTrue(started.wait(timeout=2))
+        status, _, body = self.request()
+        first.join(timeout=4)
+        self.assertEqual((status, body), (200, {"ok": True, "duplicate": True}))
+        self.assertEqual(results[0][0], 200)
+        self.assertEqual(len(self.messages), 1)
+        self.assertEqual(len(self.records()), 1)
+        self.assertEqual(len(self.service.global_requests), 1)
+        self.assertEqual(len(self.service.consent_path.read_text().splitlines()), 1)
 
     def test_concurrent_duplicate_reflects_real_outcome(self):
         started = threading.Event()

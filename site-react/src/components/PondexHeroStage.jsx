@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { assetUrl } from '../i18n';
 
 const GRID_COLS = 4;
@@ -16,43 +16,40 @@ const TILES = Array.from({ length: GRID_COLS * GRID_ROWS }, (_, index) => {
   };
 });
 
-export function PondexHeroStage({ slides, activeIndex }) {
+export function PondexHeroStage({ slides, activeIndex, active }) {
   const [leavingIndex, setLeavingIndex] = useState(null);
   const [hasSwitched, setHasSwitched] = useState(false);
   const [shutterDone, setShutterDone] = useState(false);
   const prevIndexRef = useRef(activeIndex);
 
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      setShutterDone(true);
-      return undefined;
-    }
+  useLayoutEffect(() => {
+    if (!active || shutterDone) return;
     // Remove shutter overlay after diagonal mosaic reveal fully finishes
     const doneTimer = window.setTimeout(() => {
       setShutterDone(true);
     }, 3000);
     return () => window.clearTimeout(doneTimer);
-  }, []);
+  }, [active, shutterDone]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setLeavingIndex(null);
     prevIndexRef.current = activeIndex;
   }, [slides]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const prev = prevIndexRef.current;
     if (prev !== activeIndex) {
       setHasSwitched(true);
       setLeavingIndex(prev);
       prevIndexRef.current = activeIndex;
-      const timer = window.setTimeout(() => {
-        setLeavingIndex((curr) => (curr === prev ? null : curr));
-      }, 1800);
-      return () => window.clearTimeout(timer);
     }
-    return undefined;
   }, [activeIndex]);
+
+  useLayoutEffect(() => {
+    if (!active || leavingIndex === null) return;
+    const timer = window.setTimeout(() => setLeavingIndex(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [active, leavingIndex]);
 
   return (
     <div className="pondex-stage min-w-0 w-full">
