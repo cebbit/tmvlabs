@@ -31,12 +31,13 @@ function init(html, url, saved) {
   const d = w.document;
   w.Element.prototype.scrollIntoView = () => {};
   if (saved) w.localStorage.setItem(key, saved);
+  const sim = simulateMedia(w);
   w.eval(d.querySelector('#cookie-controls').textContent);
-  return w;
+  return { w, sim };
 }
 
 function checkCookies(html, url, standalone) {
-  const w = init(html, url);
+  const { w, sim } = init(html, url);
   const d = w.document;
   const panel = d.querySelector('[role="region"][aria-label]#cookie-panel');
   const trackers = () => d.querySelectorAll('script[src^="https://"]');
@@ -69,9 +70,11 @@ function checkCookies(html, url, standalone) {
   w.reachGoal('form');
   w.gtag?.('event', 'form');
   assert.equal(events().length, after);
+  assertIdle(sim);
   w.close();
   for (const saved of ['essential', 'allow']) {
-    const next = init(html, url, saved);
+    const { w: next, sim: restored } = init(html, url, saved);
+    assertIdle(restored);
     assert(next.document.querySelector('#cookie-panel').hidden);
     assert.equal(next.document.querySelectorAll('script[src^="https://"]').length, Number(saved === 'allow'));
     next.close();
@@ -99,12 +102,10 @@ function simulateMedia(w) {
     return timerId;
   };
   w.clearTimeout = token => { if (!timers.delete(token)) clear(token); };
+  w.setInterval = (fn, ms) => { timers.set(--timerId, { fn, ms }); return timerId; };
+  w.clearInterval = w.clearTimeout;
   w.ResizeObserver = class { observe() {} disconnect() {} };
-  w.IntersectionObserver = class {
-    constructor(callback) { this.callback = callback; }
-    observe(el) { observers.set(el, this); }
-    disconnect() { for (const [el, observer] of observers) if (this === observer) observers.delete(el); }
-  };
+  installObservers(w, observers);
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} });
   const media = w.HTMLMediaElement.prototype;
   Object.defineProperty(media, 'paused', { get() { return !this.playing; } });
@@ -114,7 +115,7 @@ function simulateMedia(w) {
     frames, timers, observers,
     view(el, isIntersecting) {
       assert(observers.has(el), 'Missing observer for ' + el.className);
-      observers.get(el).callback([{ target: el, isIntersecting }]);
+      for (const observer of observers.get(el)) observer.callback([{ target: el, isIntersecting }]);
     },
     hide(value) { hidden = value; d.dispatchEvent(new w.Event('visibilitychange')); },
     reduce(value) { motion.matches = value; motion.dispatchEvent(new w.Event('change')); },
@@ -206,10 +207,8 @@ async function checkMotion(w, sim, copy) {
   assert.deepEqual([...timers.values()].map(t => t.ms).sort(), [3000, 6000]);
   card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true, clientX: 50 }));
   assert.equal(frames.size, 4, 'lens started');
-  view(card, false);
-  view(stat, false);
-  view(hero, false);
-  await until(() => player.paused && !timers.size && frames.size === 1, 'pause offscreen');
+  for (const el of sim.observers.keys()) view(el, false);
+  await until(() => player.paused && !timers.size && !frames.size, 'pause offscreen');
   view(card, true);
   view(hero, true);
   await until(() => !player.paused && timers.size === 2, 'resume in view');
@@ -226,12 +225,13 @@ async function checkMotion(w, sim, copy) {
   await until(() => player.paused && toggle.getAttribute('aria-label') === copy.resume, 'manual pause');
   assert(!d.querySelector('[role="dialog"]'));
   hide(true);
-  await until(() => !frames.size, 'stop Lenis');
+  await until(() => !frames.size && !timers.size, 'stop Lenis');
   hide(false);
   await until(() => frames.size === 2, 'restart Lenis');
   assert(player.paused);
   toggle.click();
   await until(() => !player.paused, 'manual play');
+  await checkInteractions(w, sim, card);
   card.click();
   await until(() => player.paused && d.querySelector('[role="dialog"] video'), 'suspend cards behind dialog');
   const modal = d.querySelector('[role="dialog"] video');
@@ -264,13 +264,13 @@ for (const [bundle, prefix, lang, origin] of sites) {
     'tmvlabs.ru', 'labs.tmvshot.app', 'SHA-256', 'localStorage', 'Telegram', '152-', 'TMV Labs']) assert(policy.includes(value), value);
   for (const page of ['privacy/', 'blog/']) checkCookies(read(root + page + 'index.html'), origin + prefix + page, bundle === 'dist-en');
   const html = read(root + 'index.html');
-  const w = init(html, origin + prefix);
-  const sim = simulateMedia(w);
+  const { w, sim } = init(html, origin + prefix);
   try {
     const script = w.document.querySelector('script[type="module"]').src;
     w.fetch = () => { throw Error('Unexpected request'); };
     w.eval(read(bundle + new URL(script).pathname));
     await until(() => w.document.querySelector('#contact form'), 'React mount');
+    sim.view(w.document.querySelector('#contact'), true);
     await until(() => sim.frames.size === 1, 'Lenis startup');
     assert.equal(w.document.querySelector('#cookie-panel a').pathname, prefix + 'privacy/');
     w.document.querySelector('#cookie-panel button').click();
@@ -327,27 +327,115 @@ async function checkAutoPause(w, sim, bundle) {
   const hasFeedback = () => copied() && timers.size === 1 && [...timers.values()][0].ms === 2500;
   copy().click();
   await until(hasFeedback, 'copy confirmation timer starts');
+  reduce(true);
+  assert.equal(timers.size, 0, 'reduced motion immediately cancels copy feedback');
+  await until(() => copy() && !frames.size && allPaused(), 'reduce after copying');
+  copy().click();
+  await until(copied, 'static confirmation when motion is already reduced');
+  assertIdle(sim);
+  reduce(false);
+  await until(() => copy() && frames.size === 1 && running(), 'resume after static confirmation');
+  copy().click();
+  await until(hasFeedback, 'timed confirmation restored');
   w.dispatchEvent(new w.Event('resize'));
   hide(true);
+  assert.equal(timers.size, 0, 'hide immediately cancels copy feedback');
   await until(() => copy() && !frames.size && allPaused(), 'hidden tab stops motion and resets copy');
   assert(d.hidden);
-  assert.deepEqual([...timers.values()], []);
+  copy().click();
+  await delay(10);
+  assertIdle(sim);
   hide(false);
   await until(() => frames.size === 1 && running(), 'return to tab');
   assert.equal(timers.size, 0);
   copy().click();
   await until(hasFeedback, 'copy again');
   view(audit, false);
-  await until(() => copy() && !timers.size, 'offscreen audit clears feedback');
+  assert.equal(timers.size, 0, 'leaving the audit immediately cancels copy feedback');
+  await until(() => copy() && !timers.size && !frames.size, 'offscreen audit clears feedback');
+  copy().click();
+  await delay(10);
+  assertIdle(sim);
 
   view(audit, true);
   let finish;
   w.navigator.clipboard.writeText = () => new Promise(resolve => { finish = resolve; });
-  copy().click();
-  hide(true);
-  finish();
-  await until(() => !frames.size && allPaused(), 'hide while copying');
-  hide(false);
-  await until(() => frames.size === 1 && running(), 'resume after pending copy');
-  assert(copy() && !timers.size, 'late clipboard completion must not restart feedback');
+  for (const pause of [hide, reduce, value => view(audit, !value)]) {
+    copy().click();
+    pause(true);
+    await until(() => !frames.size && !timers.size, 'pause during clipboard write');
+    pause(false);
+    finish();
+    await delay(10);
+    await until(() => frames.size === 1 && running(), 'resume after pending copy');
+    assert(copy() && !timers.size, 'late clipboard completion must not restart feedback');
+  }
+}
+
+function installObservers(w, observers) {
+  w.IntersectionObserver = class {
+    constructor(callback) { this.callback = callback; }
+    observe(el) {
+      if (!observers.has(el)) observers.set(el, new Set());
+      observers.get(el).add(this);
+    }
+    disconnect() {
+      for (const [el, group] of observers) if (group.delete(this) && !group.size) observers.delete(el);
+    }
+  };
+}
+
+function assertIdle({ frames, timers }) {
+  assert.deepEqual([...timers.values()].map(t => t.ms), []);
+  assert.deepEqual([...frames.keys()], []);
+}
+
+async function checkInteractions(w, sim, card) {
+  const { timers, frames, reduce, hide, view } = sim;
+  const d = w.document;
+  const hero = d.querySelector('#top');
+  const fire = ms => {
+    const [id, timer] = [...timers].find(([, t]) => t.ms === ms);
+    timers.delete(id);
+    timer.fn();
+  };
+  const step = time => {
+    for (const [id, fn] of [...frames]) if (frames.delete(id)) fn(time);
+  };
+  Object.defineProperty(d.documentElement, 'scrollHeight', { value: 4000 });
+  w.scrollTo = ({ top }) => { w.scrollY = top; };
+  const offscreen = paused => {
+    view(hero, !paused);
+    view(card, !paused);
+  };
+  for (const pause of [reduce, hide, offscreen]) {
+    // Finish a wheel gesture, then stop before Lenis can dispatch scrollend.
+    const start = w.scrollY;
+    w.dispatchEvent(new w.Event('resize'));
+    step(100);
+    const wheel = new w.WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120 });
+    d.body.dispatchEvent(wheel);
+    assert(wheel.defaultPrevented);
+    step(200);
+    step(2000);
+    assert(w.scrollY > start);
+    assert(frames.size >= 4, 'Lenis end-of-scroll callbacks pending');
+    card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true, clientX: 50 }));
+    w.dispatchEvent(new w.Event('scroll'));
+    w.scrollY += 10;
+    w.dispatchEvent(new w.Event('scroll'));
+    assert([...timers.values()].some(t => t.ms === 400), 'native scroll velocity timer started');
+    if ([...timers.values()].some(t => t.ms === 3000)) fire(3000);
+    fire(6000);
+    await until(() => [...timers.values()].some(t => t.ms === 1800), 'slide transition started');
+    assert([...timers.values()].some(t => t.ms === 5500));
+    pause(true);
+    await until(() => !timers.size && !frames.size, 'cancel all work after interaction');
+    w.dispatchEvent(new w.Event('resize'));
+    w.dispatchEvent(new w.Event('scroll'));
+    card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true }));
+    assertIdle(sim);
+    pause(false);
+    await until(() => frames.size === 2 && [...timers.values()].some(t => t.ms === 6000), 'resume motion');
+  }
 }

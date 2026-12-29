@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useMotion, watchModalVideo } from './motion';
+import { cancelLenisFrames, useMotion, watchModalVideo } from './motion';
 import Lenis from 'lenis';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { CONTACTS, CONTENT } from './data/content';
@@ -162,6 +162,7 @@ export default function App() {
       observer.disconnect();
       window.removeEventListener('resize', onResize);
       lenis.destroy();
+      cancelLenisFrames();
     };
   }, [pageMotion]);
 

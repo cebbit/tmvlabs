@@ -1,9 +1,9 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const canAnimate = () => !document.hidden && !reduced.matches;
+export const canAnimate = () => !document.hidden && !reduced.matches;
 
-function subscribe(notify) {
+export function subscribeMotion(notify) {
   document.addEventListener('visibilitychange', notify);
   reduced.addEventListener('change', notify);
   return () => {
@@ -12,19 +12,41 @@ function subscribe(notify) {
   };
 }
 
-// A fixed canvas shares the visibility of the hero, not its own viewport-sized box.
+// Without a target, page-wide scrolling runs while any content section is in view.
 export function useMotion(ref) {
-  const allowed = useSyncExternalStore(subscribe, canAnimate);
-  const [visible, setVisible] = useState(!ref);
+  const allowed = useSyncExternalStore(subscribeMotion, canAnimate);
+  const [visible, setVisible] = useState(!ref && !window.IntersectionObserver);
   useLayoutEffect(() => {
-    if (!ref?.current || !window.IntersectionObserver) return;
+    if (!window.IntersectionObserver) return;
+    const visibleTargets = new Set();
     const observer = new IntersectionObserver(entries => {
-      setVisible(entries[entries.length - 1].isIntersecting);
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visibleTargets.add(target);
+        else visibleTargets.delete(target);
+      }
+      setVisible(visibleTargets.size > 0);
     });
-    observer.observe(ref.current);
+    if (ref) observer.observe(ref.current);
+    else document.querySelectorAll('#root section').forEach(section => observer.observe(section));
     return () => observer.disconnect();
   }, [ref]);
   return allowed && visible;
+}
+
+// Lenis schedules two unowned frames at the end of smooth scrolling, even with autoRaf off.
+const lenisFrames = new Set();
+export function requestLenisFrame(callback) {
+  const id = window.requestAnimationFrame(time => {
+    lenisFrames.delete(id);
+    callback(time);
+  });
+  lenisFrames.add(id);
+  return id;
+}
+
+export function cancelLenisFrames() {
+  for (const id of lenisFrames) window.cancelAnimationFrame(id);
+  lenisFrames.clear();
 }
 
 export function watchModalVideo(video) {

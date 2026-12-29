@@ -1,5 +1,6 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Copy, Check, RotateCcw } from 'lucide-react';
+import { canAnimate, subscribeMotion } from '../motion';
 
 const NICHES = [
   { id: 'shop', label: 'Магазин / розница' },
@@ -185,6 +186,7 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   const inView = useRef(!window.IntersectionObserver);
   const copyTimer = useRef(null);
   const copyVersion = useRef(0);
+  const canTimeFeedback = useCallback(() => inView.current && canAnimate(), []);
 
   const cancelCopyFeedback = useCallback(() => {
     // Invalidate clipboard writes that may resolve after leaving the audit.
@@ -194,24 +196,22 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   }, []);
 
   useLayoutEffect(() => {
-    const sync = () => {
-      if (document.hidden || !inView.current) {
-        cancelCopyFeedback();
-        setCopied(false);
-      }
+    const resetFeedback = () => {
+      cancelCopyFeedback();
+      setCopied(false);
     };
     const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
       inView.current = entries[entries.length - 1].isIntersecting;
-      sync();
+      if (!canTimeFeedback()) resetFeedback();
     });
     observer?.observe(sectionRef.current);
-    document.addEventListener('visibilitychange', sync);
+    const unsubscribe = subscribeMotion(resetFeedback);
     return () => {
       observer?.disconnect();
-      document.removeEventListener('visibilitychange', sync);
+      unsubscribe();
       cancelCopyFeedback();
     };
-  }, [cancelCopyFeedback]);
+  }, [cancelCopyFeedback, canTimeFeedback]);
 
   const result = lang === 'en' ? computeEnAudit(niche, pain, volume) : computeAudit(niche, pain, volume);
   const step = !niche ? 1 : !pain ? 2 : !volume ? 3 : 4;
@@ -226,12 +226,14 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
 
   const copyBrief = async () => {
     if (!result) return;
+    const timed = canTimeFeedback();
     const version = ++copyVersion.current;
     try {
       await navigator.clipboard.writeText(result.brief);
       if (version !== copyVersion.current || document.hidden || !inView.current) return;
       window.clearTimeout(copyTimer.current);
       setCopied(true);
+      if (!timed || !canTimeFeedback()) return;
       copyTimer.current = window.setTimeout(() => {
         copyTimer.current = null;
         setCopied(false);
