@@ -18,17 +18,32 @@ export function useMotion(ref) {
   const [visible, setVisible] = useState(!ref && !window.IntersectionObserver);
   useLayoutEffect(() => {
     if (!window.IntersectionObserver) return;
+    const targets = ref ? [ref.current] : [...document.querySelectorAll('#root section')];
+    // Hero and audit own their motion state. Lenis still needs their visibility.
+    const sections = ref ? [] : targets.filter(el => !el.hasAttribute('data-motion'));
     const visibleTargets = new Set();
+    const syncSections = () => {
+      for (const section of sections) {
+        const motion = String(canAnimate() && visibleTargets.has(section));
+        if (section.dataset.motion !== motion) section.dataset.motion = motion;
+      }
+    };
+    syncSections();
+    const unsubscribe = sections.length ? subscribeMotion(syncSections) : null;
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) visibleTargets.add(target);
         else visibleTargets.delete(target);
       }
+      syncSections();
       setVisible(visibleTargets.size > 0);
     });
-    if (ref) observer.observe(ref.current);
-    else document.querySelectorAll('#root section').forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    targets.forEach(el => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      unsubscribe?.();
+      for (const section of sections) delete section.dataset.motion;
+    };
   }, [ref]);
   return allowed && visible;
 }
@@ -55,7 +70,9 @@ export function watchModalVideo(video) {
   let disposed = false;
   function sync() {
     if (disposed) return;
-    if (document.hidden || !visible || reduced.matches) {
+    const active = visible && canAnimate();
+    video.dataset.motion = String(active);
+    if (!active) {
       if (reduced.matches) resume = false;
       else if (!video.paused && !video.ended) resume = true;
       video.pause();
@@ -75,7 +92,7 @@ export function watchModalVideo(video) {
   observer?.observe(video);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  if (!observer) sync();
+  sync();
   return () => {
     disposed = true;
     observer?.disconnect();

@@ -207,7 +207,7 @@ export function EngineeringFieldCanvas({ onPointerCoord, active }) {
   }, [onPointerCoord, active]);
 
   return (
-    <div className="carto-topo-layer" aria-hidden="true">
+    <div data-motion={active} className="carto-topo-layer" aria-hidden="true">
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );

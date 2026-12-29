@@ -20,7 +20,7 @@ function LiveDot({ className }) {
   const ref = useRef(null);
   const active = useMotion(ref);
   return (
-    <span ref={ref} data-motion-paused={!active} aria-hidden="true"
+    <span ref={ref} data-motion={active} aria-hidden="true"
       className={`live-dot h-1.5 w-1.5 rounded-full ${className}`} />
   );
 }
@@ -48,7 +48,7 @@ function AnimatedStat({ value, decimals, suffix }) {
 
   const formatted = decimals ? display.toFixed(decimals) : Math.round(display);
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} data-motion={active} className="tabular-nums">
       {formatted}
       {suffix}
     </span>

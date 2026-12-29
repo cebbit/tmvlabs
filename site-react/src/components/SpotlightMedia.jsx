@@ -24,12 +24,12 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
 
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
-  const active = useMotion(frameRef) && !paused && !suspended;
+  const canAnimate = useMotion(frameRef) && !paused && !suspended;
 
   useLayoutEffect(() => {
     const player = videoRef.current;
     let cancelled = false;
-    if (active) {
+    if (canAnimate) {
       player?.play().catch(() => {
         if (!cancelled) setPaused(true);
       });
@@ -43,11 +43,11 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
       rafRef.current = 0;
     };
-  }, [active, video]);
+  }, [canAnimate, video]);
 
   const stepSpotlight = () => {
     const el = frameRef.current;
-    if (!el || !active) {
+    if (!el || !canAnimate) {
       rafRef.current = 0;
       return;
     }
@@ -67,7 +67,7 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
 
   const readCoords = (e) => {
     const el = frameRef.current;
-    if (!active || !el) return null;
+    if (!canAnimate || !el) return null;
     const rect = el.getBoundingClientRect();
     return {
       x: ((e.clientX - rect.left) / rect.width) * 100,
@@ -97,17 +97,18 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
     }
   };
 
-  const handleLeave = () => {
-    setLit(false);
+  const frameProps = {
+    ref: frameRef,
+    'data-motion': canAnimate ? 'true' : 'false',
+    onPointerEnter: handleEnter,
+    onPointerMove: handleMove,
+    onPointerLeave: () => setLit(false),
   };
 
   if (!shot && !video) {
     return (
       <div
-        ref={frameRef}
-        onPointerEnter={handleEnter}
-        onPointerMove={handleMove}
-        onPointerLeave={handleLeave}
+        {...frameProps}
         className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--dark-bg)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <div className="h-full w-full p-7 sm:p-9 text-[var(--dark-ink)] flex flex-col justify-between relative z-10">
@@ -136,10 +137,7 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
     const posterSrc = assetUrl(shot);
     return (
       <div
-        ref={frameRef}
-        onPointerEnter={handleEnter}
-        onPointerMove={handleMove}
-        onPointerLeave={handleLeave}
+        {...frameProps}
         className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[#14171a] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
       >
         <video
@@ -173,10 +171,7 @@ export function SpotlightMedia({ shot, video, alt, fallback, suspended, pauseLab
   const imgSrc = assetUrl(shot);
   return (
     <div
-      ref={frameRef}
-      onPointerEnter={handleEnter}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
+      {...frameProps}
       className={`spotlight-frame rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] aspect-[16/10] ${lit ? 'is-lit' : ''}`}
     >
       <img src={imgSrc} alt={alt} loading="lazy" className="spotlight-bw" />

@@ -212,49 +212,85 @@ async function checkMotion(w, sim, copy) {
   }
   assert(player.paused && !player.autoplay);
   assert.equal(frames.size, 1, 'Lenis only');
-  view(hero, true);
-  view(card, true);
-  view(stat, true);
+  const work = d.querySelector('#work');
+  for (const el of [hero, work, card, d.querySelector('#about'), stat]) view(el, true);
   await until(() => !player.paused && timers.size === 2 && frames.size === 3, 'start hero, stats and video');
   assert.deepEqual([...timers.values()].map(t => t.ms).sort(), [3000, 6000]);
   card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true, clientX: 50 }));
+  await until(() => card.matches('.is-lit'), 'hover lights the lens');
   assert.equal(frames.size, 4, 'lens started');
   for (const el of sim.observers.keys()) view(el, false);
   await until(() => player.paused && !timers.size && !frames.size, 'pause offscreen');
+  const lens = card.querySelector('.spotlight-lens');
+  assertStopped(w, [...sim.observers.keys(), d.querySelector('.carto-topo-layer'), d.querySelector('.pondex-stage')]);
+  assert.equal(w.getComputedStyle(lens).transitionDuration, '0s');
+  assert.equal(w.getComputedStyle(lens).opacity, '0');
+  view(work, true);
+  await until(() => work.dataset.motion === 'true', 'work visible without cards');
+  assertStopped(w, d.querySelectorAll('.spotlight-frame'));
   view(card, true);
   view(hero, true);
   await until(() => !player.paused && timers.size === 2, 'resume in view');
   hide(true);
   await until(() => player.paused && !frames.size && !timers.size, 'stop hidden');
   assert.equal(d.documentElement.dataset.docHidden, 'true');
+  assertStopped(w, [card]);
   hide(false);
   await until(() => !player.paused && frames.size === 2, 'resume visible');
   reduce(true);
   await until(() => player.paused && !frames.size && !timers.size, 'stop for reduced motion');
+  assertStopped(w, [card]);
   reduce(false);
   await until(() => !player.paused, 'resume after reduced motion');
   toggle.click();
   await until(() => player.paused && toggle.getAttribute('aria-label') === copy.resume, 'manual pause');
+  assertStopped(w, [card]);
   assert(!d.querySelector('[role="dialog"]'));
   hide(true);
   await until(() => !frames.size && !timers.size, 'stop Lenis');
   hide(false);
   await until(() => frames.size === 2, 'restart Lenis');
   assert(player.paused);
+  card.click();
+  await until(() => d.querySelector('[role="dialog"] video'), 'open while manually paused');
+  d.querySelector('[role="dialog"] button').click();
+  await until(() => !d.querySelector('[role="dialog"]'), 'close paused case');
+  assert(player.paused);
+  assertStopped(w, [card]);
   toggle.click();
   await until(() => !player.paused, 'manual play');
   await checkInteractions(w, sim, card);
+
+  // Exercise every observer from a visible state. A paused parent must not mask a missing child flag.
+  const targets = [...sim.observers.keys()];
+  for (const el of targets) view(el, true);
+  await until(() => targets.every(el => el.dataset.motion === 'true'), 'all observed nodes resume');
+  card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true, clientX: 50 }));
+  await until(() => w.getComputedStyle(lens).opacity === '1', 'lens visible before isolated exit');
+  view(card, false);
+  await until(() => player.paused && !card.matches('.is-lit'), 'card exits while work stays visible');
+  assert.equal(work.dataset.motion, 'true');
+  assertStopped(w, [card]);
+  for (const el of targets) view(el, false);
+  await until(() => targets.every(el => el.dataset.motion === 'false'), 'all observed nodes pause');
+  assertStopped(w, targets);
+  view(work, true);
+  view(card, true);
+  await until(() => !player.paused, 'card resumes before opening dialog');
   card.click();
   await until(() => player.paused && d.querySelector('[role="dialog"] video'), 'suspend cards behind dialog');
   const modal = d.querySelector('[role="dialog"] video');
+  assertStopped(w, [card, modal]);
   view(modal, true);
   assert(!modal.paused);
+  assert.equal(modal.dataset.motion, 'true');
   hide(true);
   assert(modal.paused);
   hide(false);
   assert(!modal.paused);
   view(modal, false);
   assert(modal.paused);
+  assertStopped(w, [modal]);
   view(modal, true);
   modal.pause();
   hide(true);
@@ -264,6 +300,14 @@ async function checkMotion(w, sim, copy) {
   reduce(true);
   assert(modal.paused);
   await until(() => !frames.size && !timers.size, 'no outstanding animation work');
+  reduce(false);
+  d.querySelector('[role="dialog"] button').click();
+  await until(() => !modal.isConnected && !player.paused, 'visible card resumes after close');
+  assert.equal(card.dataset.motion, 'true');
+  assert(!sim.observers.has(modal));
+  view(card, false);
+  view(work, false);
+  await until(() => player.paused && !frames.size && !timers.size, 'stop after closing case');
 }
 
 for (const [bundle, prefix, lang, origin] of sites) {
@@ -311,6 +355,21 @@ function loadMotionStyles(w, bundle, selector) {
   });
 }
 
+function assertStopped(w, roots) {
+  const nodes = new Set();
+  for (const root of roots) {
+    assert.equal(root.dataset.motion, 'false', root.id || root.className || root.tagName);
+    nodes.add(root);
+    for (const child of root.querySelectorAll('*')) nodes.add(child);
+  }
+  for (const el of nodes) {
+    const style = w.getComputedStyle(el);
+    const label = el.id || el.getAttribute('class') || el.tagName;
+    assert.equal(style.transitionDuration, '0s', label);
+    assert.equal(style.animationPlayState, 'paused', label);
+  }
+}
+
 function trackTransitions(w, selectors) {
   const styles = () => selectors.map(selector => {
     const el = w.document.querySelector(selector);
@@ -324,8 +383,8 @@ function trackTransitions(w, selectors) {
   }
   return paused => {
     if (!paused) return assert.deepEqual(styles(), active, 'restore transitions and delays');
-    for (const [i, [property, duration, delay]] of styles().entries()) {
-      assert(property === 'none' || duration === '0s', selectors[i] + ' should stop transitioning');
+    for (const [i, [, duration, delay]] of styles().entries()) {
+      assert.equal(duration, '0s', selectors[i] + ' should stop transitioning');
       assert.equal(delay, '0s', selectors[i]);
     }
   };
@@ -344,6 +403,7 @@ async function checkAutoPause(w, sim, bundle) {
   assert.equal(state(q('.studio-slot .live-dot')), 'paused');
   assert(dots.includes(q('header .live-dot')) && allPaused());
   view(q('#top'), false);
+  view(q('#work'), true);
   for (const dot of dots) {
     view(dot, true);
     await until(() => state(dot) === 'running', 'visible dot pulses');
@@ -396,6 +456,8 @@ async function checkAutoPause(w, sim, bundle) {
   copy().click();
   await until(hasFeedback, 'copy again');
   view(audit, false);
+  view(q('#work'), false);
+  const headerRunning = () => state(q('header .live-dot')) === 'running';
   assert.equal(timers.size, 0, 'leaving the audit immediately cancels copy feedback');
   await until(() => copy() && !timers.size && !frames.size, 'offscreen audit clears feedback');
   copy().click();
@@ -412,7 +474,7 @@ async function checkAutoPause(w, sim, bundle) {
     pause(false);
     finish();
     await delay(10);
-    await until(() => frames.size === 1 && running(), 'resume after pending copy');
+    await until(() => frames.size === 1 && headerRunning(), 'resume after pending copy');
     assert(copy() && !timers.size, 'late clipboard completion must not restart feedback');
   }
 }
@@ -449,9 +511,11 @@ async function checkInteractions(w, sim, card) {
   };
   Object.defineProperty(d.documentElement, 'scrollHeight', { value: 4000 });
   w.scrollTo = ({ top }) => { w.scrollY = top; };
+  const work = card.closest('section');
+  const image = d.querySelector('.spotlight-bw').closest('.spotlight-frame');
+  view(image, true);
   const offscreen = paused => {
-    view(hero, !paused);
-    view(card, !paused);
+    for (const el of [hero, work, card, image]) view(el, !paused);
   };
   for (const pause of [reduce, hide, offscreen]) {
     // Finish a wheel gesture, then stop before Lenis can dispatch scrollend.
@@ -475,12 +539,12 @@ async function checkInteractions(w, sim, card) {
     await until(() => [...timers.values()].some(t => t.ms === 1800), 'slide transition started');
     assert([...timers.values()].some(t => t.ms === 5500));
     const checkHero = trackTransitions(w, ['.is-crossfade .pondex-callout', '#top .hero-lead-active']);
-    const checkOutside = trackTransitions(w, ['.spotlight-bw']);
+    const checkCards = trackTransitions(w, ['.spotlight-bw', '.spotlight-frame:has(video) .spotlight-lens']);
     pause(true);
     await until(() => !timers.size && !frames.size, 'cancel all work after interaction');
     assert.equal(hero.dataset.motion, 'false');
     checkHero(true);
-    checkOutside(pause !== offscreen);
+    checkCards(true);
     w.dispatchEvent(new w.Event('resize'));
     w.dispatchEvent(new w.Event('scroll'));
     card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true }));
@@ -489,6 +553,6 @@ async function checkInteractions(w, sim, card) {
     await until(() => frames.size === 2 && [...timers.values()].some(t => t.ms === 6000), 'resume motion');
     assert.equal(hero.dataset.motion, 'true');
     checkHero(false);
-    checkOutside(false);
+    checkCards(false);
   }
 }

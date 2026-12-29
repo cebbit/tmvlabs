@@ -52,7 +52,7 @@ export function PondexHeroStage({ slides, activeIndex, active }) {
   }, [active, leavingIndex]);
 
   return (
-    <div className="pondex-stage min-w-0 w-full">
+    <div data-motion={active} className="pondex-stage min-w-0 w-full">
       <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[22px] overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] shadow-[0_28px_64px_-32px_rgba(var(--shadow-color),0.26)]">
         {slides.map((slide, idx) => {
           const isActive = idx === activeIndex;

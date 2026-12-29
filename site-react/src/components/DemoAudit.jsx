@@ -183,6 +183,7 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   const [volume, setVolume] = useState(null);
   const [copied, setCopied] = useState(false);
   const sectionRef = useRef(null);
+  const [active, setActive] = useState(false);
   const inView = useRef(!window.IntersectionObserver);
   const copyTimer = useRef(null);
   const copyVersion = useRef(0);
@@ -196,16 +197,21 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   }, []);
 
   useLayoutEffect(() => {
-    const resetFeedback = () => {
-      cancelCopyFeedback();
-      setCopied(false);
+    const syncMotion = (reset = false) => {
+      const enabled = canTimeFeedback();
+      setActive(enabled);
+      if (reset || !enabled) {
+        cancelCopyFeedback();
+        setCopied(false);
+      }
     };
     const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
       inView.current = entries[entries.length - 1].isIntersecting;
-      if (!canTimeFeedback()) resetFeedback();
+      syncMotion();
     });
     observer?.observe(sectionRef.current);
-    const unsubscribe = subscribeMotion(resetFeedback);
+    syncMotion();
+    const unsubscribe = subscribeMotion(() => syncMotion(true));
     return () => {
       observer?.disconnect();
       unsubscribe();
@@ -242,7 +248,7 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   };
 
   return (
-    <section ref={sectionRef} id="demo-audit" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+    <section ref={sectionRef} data-motion={active} id="demo-audit" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
       <div className="mx-auto w-full max-w-[1360px]">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
