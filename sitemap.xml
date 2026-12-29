@@ -2,17 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tmvlabs.ru/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+  </url>
+  <url>
+    <loc>https://tmvlabs.ru/blog/sravnenie-otchetov-wildberries-ozon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/sravnenie-otchetov-wildberries-ozon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/reconcile-wildberries-ozon-reports/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/reconcile-wildberries-ozon-reports/" />
   </url>
   <url>
     <loc>https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</loc>

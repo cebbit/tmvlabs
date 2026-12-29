@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d0c" />
+    <title>How to validate an Avito XML feed before upload</title>
+    <meta name="description" content="A direct guide to checking an Avito XML feed before import, catching duplicate listings early, understanding what the platform validator really checks, and where it will not help." />
+    <link rel="canonical" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/" />
+    <link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <link rel="alternate" type="application/rss+xml" title="TMV Labs Blog" href="https://labs.tmvshot.app/rss.xml" />
+    <meta property="og:title" content="How to validate an Avito XML feed before upload" />
+    <meta property="og:description" content="A direct guide to checking an Avito XML feed before import, catching duplicate listings early, understanding what the platform validator really checks, and where it will not help." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://labs.tmvshot.app/assets/shots/en/progadget-bot.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../../blog.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to validate an Avito XML feed and catch duplicate listings before upload",
+  "description": "A direct guide to checking an Avito XML feed before import, catching duplicate listings early, understanding what the platform validator really checks, and where it will not help.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "image": [
+    "https://labs.tmvshot.app/assets/shots/en/progadget-bot.jpg"
+  ],
+  "keywords": "avito xml feed, validate avito xml, duplicate listings avito, avito xml checker, avito bulk upload file",
+  "author": {
+    "@type": "Person",
+    "name": "Maxim Tishchenko",
+    "jobTitle": "Founder of TMV Labs",
+    "url": "https://labs.tmvshot.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TMV Labs",
+    "url": "https://labs.tmvshot.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://labs.tmvshot.app/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://labs.tmvshot.app/blog/avito-xml-feed-validation/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://labs.tmvshot.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://labs.tmvshot.app/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to validate an Avito XML feed and catch duplicate listings before upload",
+      "item": "https://labs.tmvshot.app/blog/avito-xml-feed-validation/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the official Avito XML check enough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it helps with file format issues, but it does not cover every duplicate or internal conflict."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can duplicates be found before upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you compare Ids, SKUs, URLs, photos, and key listing fields in advance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I upload one test listing first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it shows the platform report and lowers the risk of a full feed mistake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does valid XML guarantee moderation approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, a correct file still needs separate review against content and placement rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does a custom audit script become necessary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the feed updates regularly and manual review stops catching errors in time."
+      }
+    }
+  ]
+}
+    </script>
+  <script>
+    window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    ym(115068171, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    window.reachGoal = name => ym(115068171, 'reachGoal', name);
+    </script>
+    <script async src="https://mc.yandex.ru/metrika/tag.js?id=115068171"></script>
+    <script>
+    document.addEventListener('click', event => {
+      const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+      const link = target?.closest?.('a[href]');
+      if (!link) return;
+      if (!['https:', 'http:'].includes(link.protocol)) return;
+      if (!['t.me', 'telegram.me'].includes(link.hostname)) return;
+      const account = link.pathname.split('/')[1].toLowerCase();
+      if (account === 'tmvlabs_demo_bot') window.reachGoal('demo_bot');
+      else if (account) window.reachGoal('telegram');
+    }, true);
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="telemetry-bar">
+        <div class="wrap telemetry-inner">
+          <div class="telemetry-left">
+            <span><span class="telemetry-k">PROTOTYPE</span><strong class="telemetry-v">from 3 days</strong></span><span><span class="telemetry-k">PRICING</span><strong class="telemetry-v">fixed upfront</strong></span><span><span class="telemetry-k">OWNERSHIP</span><strong class="telemetry-v">100% yours</strong></span>
+          </div>
+          <div class="telemetry-right">
+            <span><span class="live-dot" aria-hidden="true"></span> OPERATOR-LED PRODUCT STUDIO</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a href="../../" class="brand-link" aria-label="TMV Labs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-labs">LABS</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="../../">Home</a>
+          <a href="../../#work">Work</a>
+          <a href="../../#demo-audit">30-sec audit</a>
+          <a href="../" class="is-active">Blog</a>
+        </nav>
+        <div class="header-actions">
+          <a href="../" class="mobile-blog-link">Blog</a>
+          <a href="../../#contact" class="pill-btn">Contact</a>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+    </header>
+    <main class="wrap article-shell">
+      <div class="article-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="../">Blog</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Automation</span>
+        </nav>
+        <div class="post-meta">
+          <span class="cat">Automation</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <time datetime="2026-12-29">Dec 29, 2026</time>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>7 min read</span>
+        </div>
+        <h1>How to validate an Avito XML feed and catch duplicate listings before upload</h1>
+        <div class="tags-row">
+          <span class="tag-chip">Avito</span><span class="tag-chip">XML</span><span class="tag-chip">Feed validation</span><span class="tag-chip">Classifieds</span><span class="tag-chip">Automation</span>
+        </div>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-main">
+          <section class="tldr-box" aria-label="TL;DR">
+            <div class="tldr-label">Answer first · TL;DR</div>
+            <p>Validate an Avito XML feed on three levels before upload: file structure, category-required fields, and duplicate detection inside your own catalog. The official checker is useful, but it will not catch every conflicting record or replace your uniqueness rules. The safer order is local audit first, one test upload second, full feed last.</p>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>Contents</summary>
+            <ul class="toc-list">
+              <li><a href="#short-answer-and-task-limits">Short answer and task limits</a></li>
+<li><a href="#how-the-solution-works">How the solution works</a></li>
+<li><a href="#comparison-of-options">Comparison of options</a></li>
+<li><a href="#what-to-check-before-upload-so-you-do-not-clean-up-later">What to check before upload so you do not clean up later</a></li>
+<li><a href="#how-to-choose-the-approach">How to choose the approach</a></li>
+<li><a href="#implementation-checklist">Implementation checklist</a></li>
+<li><a href="#real-case-and-limits">Real case and limits</a></li>
+<li><a href="#what-i-would-do-in-your-place">What I would do in your place</a></li>
+            </ul>
+          </details>
+
+          <div class="prose">
+<h2 id="short-answer-and-task-limits">Short answer and task limits</h2>
+<p>Check an Avito XML feed in three steps. First, validate the file structure. Second, check required fields and duplicates. Third, upload one test listing.</p>
+<p>That lowers the risk of a bulk mistake. It also saves you from debugging after import.</p>
+<p>Avito has a dedicated XML check form at <code>autoload.avito.ru/format/xmlcheck/</code>. It is a useful first layer. It does not replace your own uniqueness rules, and it does not prove that semantic duplicates are gone.</p>
+<h2 id="how-the-solution-works">How the solution works</h2>
+<p>I split this task into three levels.</p>
+<ol><li>The file must open without errors.</li><li>The fields must fit the target category.</li><li>The listings must not conflict with each other.</li></ol>
+<p>Miss one level and the issue shows up later. Sometimes after the whole catalog has already been updated.</p>
+<h3 id="what-data-and-rules-you-need">What data and rules you need</h3>
+<p>For a proper check, prepare:</p>
+<ul><li>the XML file or feed URL</li><li>the expected listing count</li><li>the identifier rule: <code>Id</code>, SKU, article number, or internal code</li><li>the uniqueness rule: what exactly counts as a duplicate for you</li><li>the list of critical category fields</li><li>a clear split between records that should update and records that should be created</li></ul>
+<p>This is where feed logic often breaks. The same item can sit in two internal sections. Export logic picks both rows. The XML stays valid, but the marketplace gets duplicates.</p>
+<p>If your issue is not only the feed, but also source data and price updates, look at <a href="../supplier-price-sheet-sync-automation/">supplier price sheet sync automation</a>. It shows why the error often starts before XML is generated.</p>
+<h2 id="comparison-of-options">Comparison of options</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>What it checks</th><th>Strengths</th><th>Limits</th><th>Best fit</th></tr></thead><tbody><tr><td>Official Avito check</td><td>XML syntax and basic format errors</td><td>Fast, simple, good first pass</td><td>Does not cover every category rule or semantic duplicate</td><td>Before any first upload</td></tr><tr><td>Manual review</td><td>Suspicious records, selected fields, listing count</td><td>Fine for a small feed or a one-off task</td><td>Slow, easy to miss repeated items</td><td>When the feed is small and updates are rare</td></tr><tr><td>Custom audit script</td><td>Structure, required fields, duplicate Ids, duplicate SKUs, URLs, photos, conflicting records</td><td>Repeatable, fast, useful before every export</td><td>Needs clear rules and setup</td><td>For regular uploads and changing catalogs</td></tr></tbody></table></div>
+<h2 id="what-to-check-before-upload-so-you-do-not-clean-up-later">What to check before upload so you do not clean up later</h2>
+<h3 id="1-xml-structure-if-the-file-does-not-parse-nothing-else-matters-yet">1. XML structure: if the file does not parse, nothing else matters yet</h3>
+<p>This is the base layer.</p>
+<p>Check:</p>
+<ul><li>whether the XML opens without errors</li><li>whether a root element exists</li><li>whether tags are properly closed</li><li>whether required nodes are empty</li><li>whether encoding matches parser expectations</li></ul>
+<p>If the file fails here, stop and fix that first.</p>
+<h3 id="2-category-required-fields-valid-xml-is-not-the-same-as-a-valid-listing">2. Category-required fields: valid XML is not the same as a valid listing</h3>
+<p>This is the implementation layer.</p>
+<p>Check:</p>
+<ul><li>whether required fields are filled</li><li>whether length limits are respected</li><li>whether the description contains phone numbers, links, or extra contacts</li><li>whether price, photos, category, and address are passed where needed</li></ul>
+<p>A universal validator will not always show this conflict. That is common when the issue is not XML itself, but the rules of a specific category.</p>
+<h3 id="3-duplicates-same-id-and-same-item-are-not-the-same-problem">3. Duplicates: same Id and same item are not the same problem</h3>
+<p>This is where most time gets lost.</p>
+<p>At minimum, check for:</p>
+<ul><li>identical <code>Id</code> values</li><li>the same item under different <code>Id</code> values</li><li>one SKU used in several listings</li><li>the same photos with nearly identical titles</li><li>one product URL reused across different cards</li><li>a manual listing that already exists in the feed</li></ul>
+<p>Technical duplicates are easier to catch. Semantic duplicates need rules from your own catalog.</p>
+<h3 id="4-record-count-extra-and-missing-listings-show-up-early">4. Record count: extra and missing listings show up early</h3>
+<p>Compare the actual listing count in the XML with the expected count.</p>
+<p>If you expected 120 and got 147, stop there. If you expected 120 and got 89, also stop there. This check is often more useful than a long review of individual fields.</p>
+<h3 id="5-one-test-upload-a-cheap-step-that-protects-the-whole-feed">5. One test upload: a cheap step that protects the whole feed</h3>
+<p>After the local audit, upload one item. Not the whole catalog.</p>
+<p>That gives you a real platform report. It also shows how the cabinet interprets your file.</p>
+<p>If the next problem is no longer XML, but lost leads and slow replies after publication, see how we break down <a href="../ai-sales-agent-classifieds-24-7/">an AI sales agent for classifieds 24/7</a>. That is the next risk zone.</p>
+<h2 id="how-to-choose-the-approach">How to choose the approach</h2>
+<p>You usually have three options.</p>
+<h3 id="option-1-review-manually">Option 1. Review manually</h3>
+<p>Good if the feed is small and changes rarely.</p>
+<p>What you get:</p>
+<ul><li>almost no setup</li><li>slow checking</li><li>strong dependence on human attention</li></ul>
+<h3 id="option-2-use-only-the-platform-check">Option 2. Use only the platform check</h3>
+<p>Good for a basic first pass.</p>
+<p>What you get:</p>
+<ul><li>fast start</li><li>structure validation and some field checks</li><li>blind spots around duplicates and internal conflicts</li></ul>
+<h3 id="option-3-add-a-pre-upload-audit">Option 3. Add a pre-upload audit</h3>
+<p>Good if exports run regularly or data comes from several sources.</p>
+<p>What you get:</p>
+<ul><li>repeatable checks before every upload</li><li>a list of duplicates and conflicts</li><li>less manual root-cause hunting after a failure</li></ul>
+<p>The work here is not about fancy AI. The work is in mapping rules and drawing the line between similar items and the same item.</p>
+<h2 id="implementation-checklist">Implementation checklist</h2>
+<ul><li>Save the source XML before each check</li><li>Record date, account, category, and expected listing count</li><li>Run the file through the Avito XML check form</li><li>Verify required fields for the target category</li><li>Compare uniqueness of <code>Id</code>, SKU, URL, and photos</li><li>Find records with the same meaning but different identifiers</li><li>Separate updates from new listings</li><li>Upload 1 test listing</li><li>Review the platform report</li><li>Only then send the full feed</li></ul>
+<h2 id="real-case-and-limits">Real case and limits</h2>
+<p>I do not have a confirmed public case I can safely add to this article. So I will not invent one.</p>
+<p>What matters up front:</p>
+<ul><li>the official check is useful, but it does not replace your business logic</li><li>valid XML does not guarantee content moderation approval</li><li>without a uniqueness rule, semantic duplicate detection stays weak</li><li>if several source systems are involved, the error often starts before XML</li></ul>
+<p>If you want to see where the chain breaks in your setup, start with a <a href="../../#demo-audit">process audit</a>. If the task is already clear and you need an implementation review, use the <a href="../../#work">work page</a>. For a quick first contact, message @cebbit or send a short brief to @tmvlabs_demo_bot.</p>
+<h2 id="what-i-would-do-in-your-place">What I would do in your place</h2>
+<p>I would start small.</p>
+<ol><li>Take the current XML.</li><li>Validate the structure.</li><li>Compare expected and actual record count.</li><li>Add duplicate rules.</li><li>Upload one test item.</li><li>Only then send the full feed.</li></ol>
+<p>That gets you to the source of the issue faster. In the data, in the export logic, or on the platform side.</p>
+          </div>
+
+          <section class="faq-section" id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is the official Avito XML check enough?</summary>
+            <p class="faq-answer">No, it helps with file format issues, but it does not cover every duplicate or internal conflict.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can duplicates be found before upload?</summary>
+            <p class="faq-answer">Yes, if you compare Ids, SKUs, URLs, photos, and key listing fields in advance.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Should I upload one test listing first?</summary>
+            <p class="faq-answer">Yes, it shows the platform report and lowers the risk of a full feed mistake.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does valid XML guarantee moderation approval?</summary>
+            <p class="faq-answer">No, a correct file still needs separate review against content and placement rules.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When does a custom audit script become necessary?</summary>
+            <p class="faq-answer">When the feed updates regularly and manual review stops catching errors in time.</p>
+          </details>
+            </div>
+          </section>
+
+          <section class="author-card" aria-label="Author">
+            <div class="author-kicker">Written by the operator</div>
+            <h2 class="author-name">Maxim Tishchenko</h2>
+            <p class="author-role">Founder of TMV Labs</p>
+            <p class="author-bio">21 years in consumer tech, running my own electronics retail and repair business (150+ verified reviews, 5.0 average rating on our shop and service). Every system in TMV Labs runs in daily production first.</p>
+            <div class="author-links">
+              <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">Telegram @cebbit</a>
+              <a href="../../#work">Live systems -&gt;</a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="article-aside">
+          <div class="aside-card">
+            <div class="aside-title">Contents</div>
+            <ul class="toc-list">
+              <li><a href="#short-answer-and-task-limits">Short answer and task limits</a></li>
+<li><a href="#how-the-solution-works">How the solution works</a></li>
+<li><a href="#comparison-of-options">Comparison of options</a></li>
+<li><a href="#what-to-check-before-upload-so-you-do-not-clean-up-later">What to check before upload so you do not clean up later</a></li>
+<li><a href="#how-to-choose-the-approach">How to choose the approach</a></li>
+<li><a href="#implementation-checklist">Implementation checklist</a></li>
+<li><a href="#real-case-and-limits">Real case and limits</a></li>
+<li><a href="#what-i-would-do-in-your-place">What I would do in your place</a></li>
+            </ul>
+          </div>
+          <div class="aside-card">
+            <div class="aside-title">Need an estimate?</div>
+            <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">Get a quick scope and architecture map in 30 seconds.</p>
+            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">30-sec demo audit -&gt;</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="cta-panel">
+        <p class="eyebrow" style="color: var(--accent-on-dark);"><span class="eyebrow-dot" style="background: var(--accent-on-dark);" aria-hidden="true"></span><span>15-min workflow audit</span></p>
+        <h2>Need to check an XML feed before upload without manual digging?</h2>
+        <p>Share the file or feed URL and I can show which checks are worth automating first. Start with an audit at ../../#demo-audit. If a quick message is easier, contact @cebbit.</p>
+        <div class="cta-actions">
+          <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light">Message @cebbit on Telegram</a>
+          <a href="https://t.me/tmvlabs_demo_bot?start=en" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-accent">Try 30-sec Telegram bot</a>
+          <a href="../../#demo-audit" class="pill-btn pill-btn-outline-dark">Run audit on site</a>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Keep reading</span></p>
+        <h2>Next in the TMV Labs blog</h2>
+        <div class="studio-board studio-board-2">
+          <span class="cross cross-tr" aria-hidden="true">+</span>
+          <span class="cross cross-bl" aria-hidden="true">+</span>
+          <span class="cross cross-br" aria-hidden="true">+</span>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">News</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>4 min read</span>
+                </div>
+                <h3 class="post-card-title">Analysis: An AI agent was put inside a home OpenWrt router and now talks in Telegram</h3>
+                <p class="post-card-desc">An OpenWrt router was configured to talk in Telegram and report its own state in plain language. The real takeaway is not novelty but interface design: this can be a practical control layer for infrastructure, as long as you do not confuse a neat experiment with a secure production setup.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">Dec 29, 2026</time>
+                <span class="read-more">Read guide -&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../reconcile-wildberries-ozon-reports/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Analytics</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>8 min read</span>
+                </div>
+                <h3 class="post-card-title">How to reconcile Wildberries and Ozon payouts when return dates differ</h3>
+                <p class="post-card-desc">If a return lands in a different period, do not compare payout and revenue by one date filter. Split three timelines: sale or redemption, return, and actual payout. Match rows by order or operation, and keep payout periods for cash control, not for judging profit.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">Dec 29, 2026</time>
+                <span class="read-more">Read guide -&gt;</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div class="wrap">
+      <footer class="site-footer">
+        <a href="../../" class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span>LABS · MAXIM</span>
+        </a>
+        <a href="../">BLOG</a>
+        <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
+        <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
+        <span>© 2026</span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('read-progress');
+        if (!bar) return;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+        }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

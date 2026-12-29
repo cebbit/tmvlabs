@@ -7,6 +7,30 @@
     <language>ru-ru</language>
     <atom:link href="https://tmvlabs.ru/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Как проверить XML для Авито и найти дубли объявлений до загрузки</title>
+      <link>https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Проверяйте XML для Авито в три слоя: структура файла, обязательные поля категории и дубли внутри каталога. Официальная форма проверки полезна, но не ловит все конфликтующие записи и не заменяет ваши правила уникальности. Безопасный порядок простой: локальная проверка, одна тестовая загрузка, потом весь фид.</description>
+      <category>Автоматизация</category>
+    </item>
+    <item>
+      <title>Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram</title>
+      <link>https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>На OpenWrt-роутере собрали агента, который общается в Telegram и отдает статус устройства обычным человеческим ответом. Для читателя смысл простой: это не игрушка, а удобный слой управления и мониторинга, но только если не путать домашний эксперимент с безопасной продакшн-схемой.</description>
+      <category>Новости</category>
+    </item>
+    <item>
+      <title>Как сверить выплаты Wildberries и Ozon при разных датах возврата</title>
+      <link>https://tmvlabs.ru/blog/sravnenie-otchetov-wildberries-ozon/</link>
+      <guid isPermaLink="true">https://tmvlabs.ru/blog/sravnenie-otchetov-wildberries-ozon/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Если возврат попадает в другой период, не сверяйте выплату с выручкой по одной дате. Разведите три оси: продажа или выкуп, возврат и фактическая выплата. Сводите строки по заказу или операции, а период выплаты оставьте для контроля денег, а не для оценки прибыли.</description>
+      <category>Аналитика</category>
+    </item>
+    <item>
       <title>Разбор: Все, что вы хотели знать о MCP</title>
       <link>https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</link>
       <guid isPermaLink="true">https://tmvlabs.ru/blog/news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp/</guid>
