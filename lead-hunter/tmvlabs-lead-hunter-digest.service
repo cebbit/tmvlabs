@@ -1,0 +1,18 @@
+[Unit]
+Description=TMV Labs Lead Hunter - Pulse digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pulse
+Group=pulse
+WorkingDirectory=/opt/tmvlabs-lead-hunter
+EnvironmentFile=/opt/pulse-bot/.env
+ExecStart=/opt/tmvlabs-lead-hunter/.venv/bin/python /opt/tmvlabs-lead-hunter/cli.py pulse-run --send --limit 7
+ProtectSystem=strict
+ReadWritePaths=/opt/tmvlabs-lead-hunter/data /opt/tmvlabs-lead-hunter/reports
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+UMask=0077

@@ -1,0 +1,10 @@
+[Unit]
+Description=TMV Labs Lead Hunter - daily at 09:30 Moscow
+
+[Timer]
+OnCalendar=*-*-* 09:30:00 Europe/Moscow
+Persistent=true
+Unit=tmvlabs-lead-hunter-digest.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,24 @@
+[Unit]
+Description=TMV Labs Lead Hunter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pulse
+Group=pulse
+WorkingDirectory=/opt/tmvlabs-lead-hunter
+EnvironmentFile=/opt/tmvlabs-lead-hunter/.env
+ExecStart=/opt/tmvlabs-lead-hunter/.venv/bin/python -B /opt/tmvlabs-lead-hunter/cli.py bot
+Restart=on-failure
+RestartSec=5
+MemoryMax=320M
+ProtectSystem=strict
+ReadWritePaths=/opt/tmvlabs-lead-hunter/data /opt/tmvlabs-lead-hunter/reports
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
