@@ -1118,9 +1118,25 @@ a {
 @media (max-width: 440px) {
   .privacy-page .header-inner { gap: 8px; flex-wrap: wrap; height: auto; padding-block: 10px; }
 }
+html[data-doc-hidden="true"],
+html[data-doc-hidden="true"]::before,
+html[data-doc-hidden="true"]::after,
+html[data-doc-hidden="true"] *,
+html[data-doc-hidden="true"] *::before,
+html[data-doc-hidden="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after {
+    animation-play-state: paused !important;
+    transition: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
 }
 
 .prose code {
@@ -1605,8 +1621,13 @@ function renderFooter({ lang, homeHref, blogHref }) {
         </div>
       </footer>
     </div>
-    <script>
+    <script id="blog-motion">
       (function () {
+        function syncVisibility() {
+          document.documentElement.dataset.docHidden = String(document.hidden);
+        }
+        syncVisibility();
+        document.addEventListener('visibilitychange', syncVisibility);
         var bar = document.getElementById('read-progress');
         if (!bar) return;
         function update() {

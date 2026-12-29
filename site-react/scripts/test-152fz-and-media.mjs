@@ -36,9 +36,21 @@ function init(html, url, saved) {
   return { w, sim };
 }
 
-function checkCookies(html, url, standalone) {
+function checkCookies(html, url, bundle) {
   const { w, sim } = init(html, url);
   const d = w.document;
+  const standalone = bundle === 'dist-en';
+  if (url.endsWith('/blog/')) {
+    w.eval(d.querySelector('#blog-motion').textContent);
+    loadMotionStyles(w, bundle, 'link[href$="blog.css"]');
+    const checkBlog = trackTransitions(w, ['.pill-btn', '.post-card-title']);
+    for (const pause of [sim.hide, sim.reduce]) {
+      pause(true);
+      checkBlog(true);
+      pause(false);
+      checkBlog(false);
+    }
+  }
   const panel = d.querySelector('[role="region"][aria-label]#cookie-panel');
   const trackers = () => d.querySelectorAll('script[src^="https://"]');
   const events = () => w.dataLayer || w.ym?.a || [];
@@ -262,7 +274,7 @@ for (const [bundle, prefix, lang, origin] of sites) {
   assert.doesNotMatch(policy, /TODO|\[ИНН\]|УТОЧНИТЬ|example\.com|\u2014|underline|border-bottom|->|→|↗|…|\.\.\.|\b0[123]\b/i);
   for (const value of [copy.operator, '235621373087', '308235626100026', 'cebbittmv@gmail.com', '@cebbit',
     'tmvlabs.ru', 'labs.tmvshot.app', 'SHA-256', 'localStorage', 'Telegram', '152-', 'TMV Labs']) assert(policy.includes(value), value);
-  for (const page of ['privacy/', 'blog/']) checkCookies(read(root + page + 'index.html'), origin + prefix + page, bundle === 'dist-en');
+  for (const page of ['privacy/', 'blog/']) checkCookies(read(root + page + 'index.html'), origin + prefix + page, bundle);
   const html = read(root + 'index.html');
   const { w, sim } = init(html, origin + prefix);
   try {
@@ -284,12 +296,45 @@ const css = read('src/index.css');
 assert.match(css, /html\[data-doc-hidden="true"\][^{]*\{\s*animation-play-state: paused/);
 assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important/);
 
+function loadMotionStyles(w, bundle, selector) {
+  const d = w.document;
+  const style = d.createElement('style');
+  style.textContent = read(bundle + new URL(d.querySelector(selector).href).pathname);
+  d.head.append(style);
+  // jsdom doesn't connect a simulated matchMedia change to CSS media queries.
+  const query = '(prefers-reduced-motion: reduce)';
+  const media = w.matchMedia(query);
+  const rules = [...style.sheet.cssRules].filter(rule => rule.conditionText === query);
+  assert(rules.length, 'missing reduced-motion CSS');
+  media.addEventListener('change', () => {
+    for (const rule of rules) rule.media.mediaText = media.matches ? 'screen' : query;
+  });
+}
+
+function trackTransitions(w, selectors) {
+  const styles = () => selectors.map(selector => {
+    const el = w.document.querySelector(selector);
+    assert(el, selector);
+    const { transitionProperty, transitionDuration, transitionDelay } = w.getComputedStyle(el);
+    return [transitionProperty, transitionDuration, transitionDelay];
+  });
+  const active = styles();
+  for (const [i, [property, duration]] of active.entries()) {
+    assert(property !== 'none' && parseFloat(duration) > 0, selectors[i] + ' should transition');
+  }
+  return paused => {
+    if (!paused) return assert.deepEqual(styles(), active, 'restore transitions and delays');
+    for (const [i, [property, duration, delay]] of styles().entries()) {
+      assert(property === 'none' || duration === '0s', selectors[i] + ' should stop transitioning');
+      assert.equal(delay, '0s', selectors[i]);
+    }
+  };
+}
+
 async function checkAutoPause(w, sim, bundle) {
   const d = w.document;
   const q = selector => d.querySelector(selector);
-  const style = d.createElement('style');
-  style.textContent = read(bundle + new URL(q('link[href*=assets][rel=stylesheet]').href).pathname);
-  d.head.append(style);
+  loadMotionStyles(w, bundle, 'link[href*=assets][rel=stylesheet]');
   const { observers, view, hide, reduce, timers, frames } = sim;
   const dots = [...d.querySelectorAll('.live-dot')];
   const state = dot => w.getComputedStyle(dot).animationPlayState;
@@ -429,13 +474,21 @@ async function checkInteractions(w, sim, card) {
     fire(6000);
     await until(() => [...timers.values()].some(t => t.ms === 1800), 'slide transition started');
     assert([...timers.values()].some(t => t.ms === 5500));
+    const checkHero = trackTransitions(w, ['.is-crossfade .pondex-callout', '#top .hero-lead-active']);
+    const checkOutside = trackTransitions(w, ['.spotlight-bw']);
     pause(true);
     await until(() => !timers.size && !frames.size, 'cancel all work after interaction');
+    assert.equal(hero.dataset.motion, 'false');
+    checkHero(true);
+    checkOutside(pause !== offscreen);
     w.dispatchEvent(new w.Event('resize'));
     w.dispatchEvent(new w.Event('scroll'));
     card.dispatchEvent(new w.MouseEvent('pointermove', { bubbles: true }));
     assertIdle(sim);
     pause(false);
     await until(() => frames.size === 2 && [...timers.values()].some(t => t.ms === 6000), 'resume motion');
+    assert.equal(hero.dataset.motion, 'true');
+    checkHero(false);
+    checkOutside(false);
   }
 }

@@ -622,18 +622,32 @@
   animation: modalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+html[data-doc-hidden="true"],
+html[data-doc-hidden="true"]::before,
+html[data-doc-hidden="true"]::after,
 html[data-doc-hidden="true"] *,
 html[data-doc-hidden="true"] *::before,
 html[data-doc-hidden="true"] *::after,
 .live-dot[data-motion-paused="true"],
-#top[data-motion="false"] * {
+[data-motion="false"],
+[data-motion="false"]::before,
+[data-motion="false"]::after,
+[data-motion="false"] *,
+[data-motion="false"] *::before,
+[data-motion="false"] *::after {
   animation-play-state: paused !important;
+  transition: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
+    animation-play-state: paused !important;
     transition: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
   .spotlight-shade, .spotlight-toggle { display: none; }
@@ -663,7 +677,6 @@ html[data-doc-hidden="true"] *::after,
     mask-image: none;
   }
   .pondex-slide .pondex-callout {
-    transition: none;
     opacity: 1;
     transform: none;
   }

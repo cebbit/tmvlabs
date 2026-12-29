@@ -477,8 +477,13 @@
         </div>
       </footer>
     </div>
-    <script>
+    <script id="blog-motion">
       (function () {
+        function syncVisibility() {
+          document.documentElement.dataset.docHidden = String(document.hidden);
+        }
+        syncVisibility();
+        document.addEventListener('visibilitychange', syncVisibility);
         var bar = document.getElementById('read-progress');
         if (!bar) return;
         function update() {
