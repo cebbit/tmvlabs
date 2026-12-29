@@ -4,9 +4,12 @@ import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { JSDOM } from 'jsdom';
 import { CONTENT } from '../src/data/content.js';
+import { PRIVACY_VERSION } from './privacy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const server = read('../lead-receiver/server.py');
+const serverConsentVersion = server.match(/"consent_version":\s*"([^"]+)"/)[1];
+assert.equal(PRIVACY_VERSION, serverConsentVersion);
 const telegram = Number(server.match(/TELEGRAM_TIMEOUT = (\d+)/)[1]);
 const receiver = Number(server.match(/DELIVERY_TIMEOUT = (\d+)/)[1]);
 const proxy = Number(read('../lead-receiver/labs-tmvshot.caddy').match(/response_header_timeout (\d+)s/)[1]);
@@ -54,25 +57,58 @@ function checkCookies(html, url, bundle) {
   const panel = d.querySelector('[role="region"][aria-label]#cookie-panel');
   const trackers = () => d.querySelectorAll('script[src^="https://"]');
   const events = () => w.dataLayer || w.ym?.a || [];
+  const settingsList = d.querySelector('#cookie-settings-list');
+  const customize = panel.querySelector('[data-cookie-customize]');
+  const essentialToggle = panel.querySelector('[data-cookie-essential]');
+  const analyticsToggle = panel.querySelector('[data-cookie-analytics]');
+  const save = panel.querySelector('[value="save"]');
   assert(!panel.hidden);
+  assert(settingsList.hidden);
+  assert.equal(customize.getAttribute('aria-expanded'), 'false');
+  assert(essentialToggle.checked && essentialToggle.disabled);
+  assert(!analyticsToggle.checked && !analyticsToggle.disabled);
+  assert.equal(panel.querySelectorAll('input[type="checkbox"]').length, 2, 'only essential and analytics toggles');
   w.reachGoal('form');
   assert.equal(events().length, 0);
   assert.equal(trackers().length, 0);
+  customize.click();
+  assert(!settingsList.hidden);
+  assert.equal(customize.getAttribute('aria-expanded'), 'true');
+  assert.equal(d.activeElement, analyticsToggle);
+  analyticsToggle.checked = true;
+  save.click();
+  assert(panel.hidden && settingsList.hidden);
+  assert.equal(w.localStorage.getItem(key), 'allow');
+  assert.equal(trackers().length, 1);
+  assert(trackers()[0].src.includes(standalone ? 'G-1N39KVF7VY' : '115068171'));
+  const savedCount = events().length;
+  w.reachGoal('form');
+  assert.equal(events().length, savedCount + 1);
+  const settings = d.querySelector('footer [data-cookie-settings]');
+  settings.click();
+  assert(!panel.hidden && !settingsList.hidden);
+  assert(analyticsToggle.checked);
+  assert.equal(d.activeElement, panel.querySelector('button'));
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+  assert(panel.hidden && settingsList.hidden);
+  assert.equal(d.activeElement, settings);
+  settings.click();
+  analyticsToggle.checked = false;
+  save.click();
+  assert(panel.hidden);
+  assert.equal(w.localStorage.getItem(key), 'essential');
+  const stoppedCount = events().length;
+  w.reachGoal('form');
+  w.gtag?.('event', 'form');
+  assert.equal(events().length, stoppedCount);
+  settings.click();
   panel.querySelector('[value="essential"]').click();
   assert(panel.hidden);
   assert.equal(w.localStorage.getItem(key), 'essential');
-  assert.equal(trackers().length, 0);
-  const settings = d.querySelector('footer [data-cookie-settings]');
-  settings.click();
-  assert.equal(d.activeElement, panel.querySelector('button'));
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
-  assert(panel.hidden);
-  assert.equal(d.activeElement, settings);
   settings.click();
   panel.querySelector('[value="allow"]').click();
   assert.equal(w.localStorage.getItem(key), 'allow');
   assert.equal(trackers().length, 1);
-  assert(trackers()[0].src.includes(standalone ? 'G-1N39KVF7VY' : '115068171'));
   const count = events().length;
   w.reachGoal('form');
   assert.equal(events().length, count + 1);
@@ -317,7 +353,15 @@ for (const [bundle, prefix, lang, origin] of sites) {
   assert.equal(policy, read(root + 'privacy.html'));
   assert.doesNotMatch(policy, /TODO|\[ИНН\]|УТОЧНИТЬ|example\.com|\u2014|underline|border-bottom|->|→|↗|…|\.\.\.|\b0[123]\b/i);
   for (const value of [copy.operator, '235621373087', '308235626100026', 'cebbittmv@gmail.com', '@cebbit',
-    'tmvlabs.ru', 'labs.tmvshot.app', 'SHA-256', 'localStorage', 'Telegram', '152-', 'TMV Labs']) assert(policy.includes(value), value);
+    'tmvlabs.ru', 'labs.tmvshot.app', 'api.telegram.org', 'GitHub Pages', 'SHA-256', 'localStorage', 'Telegram', '152-', 'TMV Labs',
+    PRIVACY_VERSION, lang === 'ru' ? 'Усть-Лабинск' : 'Ust-Labinsk',
+    lang === 'ru' ? 'трансграничной передаче' : 'cross-border transfer',
+    lang === 'ru' ? 'локализации' : 'localization',
+    lang === 'ru' ? 'территории РФ' : 'Russian Federation',
+    lang === 'ru' ? '30 дней' : '30 days',
+    lang === 'ru' ? '10 рабочих дней' : '10 business days',
+    lang === 'ru' ? '7 рабочих дней' : '7 business days',
+    lang === 'ru' ? '3 рабочих дня' : '3 business days']) assert(policy.includes(value), value);
   for (const page of ['privacy/', 'blog/']) checkCookies(read(root + page + 'index.html'), origin + prefix + page, bundle);
   const html = read(root + 'index.html');
   const { w, sim } = init(html, origin + prefix);

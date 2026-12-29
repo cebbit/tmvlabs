@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { CONTENT } from '../src/data/content.js';
-import { privacyCopy } from './privacy.mjs';
+import { PRIVACY_VERSION, privacyCopy } from './privacy.mjs';
 import { withAnalytics } from './analytics.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1115,6 +1115,7 @@ a {
 .policy { max-width: 810px; padding-block: clamp(28px,6vw,72px); overflow-wrap: anywhere; }
 .policy h1 { font: 400 clamp(34px,6vw,64px)/1.06 var(--font-display); letter-spacing: -0.03em; margin: 24px 0; }
 .policy-home { font: 13px/1.5 var(--font-mono); }
+.policy-meta { font: 13px/1.5 var(--font-mono); color: var(--ink-soft); margin: -12px 0 20px; }
 @media (max-width: 440px) {
   .privacy-page .header-inner { gap: 8px; flex-wrap: wrap; height: auto; padding-block: 10px; }
 }
@@ -2018,7 +2019,7 @@ const privacyAlternates = [
 function emitPrivacy(targetDir, lang, standaloneEn = false) {
   const en = lang === 'en';
   const copy = CONTENT[lang];
-  const { title, intro, sections } = privacyCopy(lang, standaloneEn);
+  const { title, effective, region, intro, sections } = privacyCopy(lang, standaloneEn);
   const origin = en ? EN_ORIGIN : RU_ORIGIN;
   const canonical = `${origin}/privacy/`;
   const homeHref = en && !standaloneEn ? '/en/' : '/';
@@ -2035,9 +2036,10 @@ ${renderHeader({ lang, homeHref, blogHref, isIndex: true, privacy: true })}
     <main class="wrap policy prose">
       <a class="policy-home" href="${homeHref}">${en ? 'Back to TMV Labs' : 'На главную TMV Labs'}</a>
       <h1>${title}</h1>
+      <p class="policy-meta">${escapeHtml(effective)}</p>
       <p>${intro}</p>
       <h2>${en ? 'Data controller' : 'Оператор персональных данных'}</h2>
-      <p>${copy.operator}, ${en ? 'TMV Labs studio' : 'студия TMV Labs'}.<br>${copy.registration}</p>
+      <p>${copy.operator}, ${en ? 'TMV Labs studio' : 'студия TMV Labs'}.<br>${copy.registration}<br>${en ? 'Location' : 'Регион'}: ${escapeHtml(region)}.</p>
       <p><a href="${RU_ORIGIN}/">tmvlabs.ru</a> · <a href="${EN_ORIGIN}/">labs.tmvshot.app</a></p>
       ${sections.map(([heading, ...paragraphs]) => `<h2>${heading}</h2>
       ${paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('\n      ')}`).join('\n      ')}
@@ -2064,7 +2066,7 @@ function buildSitemapXml(lang, posts) {
     },
     {
       loc: `${origin}/privacy/`,
-      lastmod: '2026-12-29',
+      lastmod: PRIVACY_VERSION,
       alternates: privacyAlternates,
     },
     {

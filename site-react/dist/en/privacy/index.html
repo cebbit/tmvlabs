@@ -41,31 +41,69 @@
 }
     </script>
   <style>
-  .cookie-panel:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center;
-    padding:10px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
-  .cookie-panel p { margin:0; max-width:54ch }
+  .cookie-panel:not([hidden]) { display:flex; flex-direction:column; gap:12px; align-items:center;
+    padding:12px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
+  .cookie-summary { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:center; width:100%; max-width:980px }
+  .cookie-panel p { margin:0; max-width:56ch }
   .cookie-panel a { color:#c83e2b; font-weight:600; text-decoration:none }
   .cookie-panel a:hover { color:#101917 }
   .cookie-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
-  .cookie-actions button { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
-    padding:8px 14px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
-  .cookie-actions [value="allow"] { background:#c83e2b; color:white }
-  .cookie-actions button:hover { background:#101917; color:white }
+  .cookie-actions button, .cookie-save { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
+    padding:8px 16px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
+  .cookie-actions [value="allow"] { background:#c83e2b; color:#fff }
+  .cookie-save { background:#101917; color:#fff; align-self:flex-start }
+  .cookie-actions button:hover, .cookie-save:hover { background:#101917; color:#fff }
+  .cookie-save:hover { background:#c83e2b }
   .cookie-actions button[aria-pressed="true"] { box-shadow:0 0 0 2px #fff,0 0 0 4px #101917 }
+  .cookie-settings:not([hidden]) { display:flex; flex-direction:column; gap:10px; width:100%; max-width:680px;
+    padding:12px 14px; background:#f2f5f3; border:1px solid rgba(16,25,23,.14); border-radius:14px }
+  .cookie-option { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:13px; line-height:1.4 }
+  .cookie-option.is-fixed { cursor:default }
+  .cookie-option input { width:18px; height:18px; margin:2px 0 0; flex:0 0 auto; accent-color:#c83e2b; cursor:pointer }
+  .cookie-option.is-fixed input { cursor:not-allowed }
+  .cookie-option-title { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-weight:600; color:#101917 }
+  .cookie-badge { font:600 11px/1.2 Inter,sans-serif; padding:2px 8px; border-radius:999px; background:#e5ece8; color:#101917 }
+  .cookie-option-desc { display:block; color:#3c4b47; margin-top:2px }
+  .cookie-note { font-size:12px; line-height:1.4; color:#3c4b47 }
   :is(a, button, input, textarea):focus-visible { outline:3px solid #c83e2b; outline-offset:3px; box-shadow:0 0 0 3px white }
 </style></head>
   <body class="privacy-page"><section hidden id="cookie-panel" class="cookie-panel" role="region" aria-label="Cookie settings">
-    <p>We save your cookie choice. Allow analytics to help us improve the site? <a href="/en/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
-    <div class="cookie-actions">
-      <button type="button" value="essential">Essential only</button>
-      <button type="button" value="allow">Allow analytics</button>
+    <div class="cookie-summary">
+      <p>We save your cookie choice. Essential cookies stay on; analytics loads only with your consent. <a href="/en/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
+      <div class="cookie-actions">
+        <button type="button" value="essential">Essential only</button>
+        <button type="button" value="allow">Accept all</button>
+        <button type="button" data-cookie-customize aria-expanded="false" aria-controls="cookie-settings-list">Customize</button>
+      </div>
+    </div>
+    <div hidden id="cookie-settings-list" class="cookie-settings">
+      <label class="cookie-option is-fixed">
+        <input type="checkbox" checked disabled data-cookie-essential />
+        <span>
+          <span class="cookie-option-title">Essential cookies <span class="cookie-badge">Always on</span></span>
+          <span class="cookie-option-desc">Remember your cookie choice and keep the inquiry form working.</span>
+        </span>
+      </label>
+      <label class="cookie-option">
+        <input type="checkbox" id="cookie-analytics" data-cookie-analytics />
+        <span>
+          <span class="cookie-option-title">Analytics</span>
+          <span class="cookie-option-desc">Yandex Metrica (115068171) to measure site usage and actions.</span>
+        </span>
+      </label>
+      <p class="cookie-note">Marketing cookies and advertising trackers are not used on this site.</p>
+      <button type="button" class="cookie-save" value="save">Save preferences</button>
     </div>
   </section>
   <script id="cookie-controls">
   (() => {
     const key = 'tmvlabs_cookie_consent_v1';
     const panel = document.getElementById('cookie-panel');
-    const buttons = panel.querySelectorAll('button');
+    const buttons = panel.querySelectorAll('button[value="essential"], button[value="allow"]');
+    const customize = panel.querySelector('[data-cookie-customize]');
+    const settingsList = document.getElementById('cookie-settings-list');
+    const toggle = panel.querySelector('[data-cookie-analytics]');
+    const save = panel.querySelector('[value="save"]');
     let opener = null;
     let enabled = false;
     let loaded = false;
@@ -86,14 +124,20 @@
     }
     function stop() { ym(115068171, 'destruct'); }
     window.reachGoal = name => { if (enabled) ym(115068171, 'reachGoal', name); };
+    function setExpanded(open) {
+      settingsList.hidden = !open;
+      customize.setAttribute('aria-expanded', String(open));
+    }
     function close() {
       panel.hidden = true;
+      setExpanded(false);
       opener?.focus();
       opener = null;
     }
     function apply(value) {
       const prior = enabled;
       enabled = value === 'allow';
+      toggle.checked = enabled;
       if (prior !== enabled) {
         if (enabled) start();
         else stop();
@@ -111,6 +155,17 @@
         apply(button.value);
       });
     }
+    customize.addEventListener('click', () => {
+      const open = settingsList.hidden;
+      toggle.checked = enabled;
+      setExpanded(open);
+      if (open) toggle.focus();
+    });
+    save.addEventListener('click', () => {
+      const next = toggle.checked ? 'allow' : 'essential';
+      try { localStorage.setItem(key, next); } catch {}
+      apply(next);
+    });
     window.addEventListener('storage', event => {
       if (event.key === key || event.key === null) apply(event.newValue);
     });
@@ -124,6 +179,8 @@
         opener = settings;
         document.body.appendChild(panel);
         panel.hidden = false;
+        toggle.checked = enabled;
+        setExpanded(true);
         buttons[0].focus();
         panel.scrollIntoView({ block: 'nearest' });
         return;
@@ -171,24 +228,28 @@
     <main class="wrap policy prose">
       <a class="policy-home" href="/en/">Back to TMV Labs</a>
       <h1>Privacy and cookie policy</h1>
+      <p class="policy-meta">Effective date: December 29, 2026, version 2026-12-29</p>
       <p>We use your inquiry to reply and estimate the cost of your project. You can send it without accepting analytics cookies.</p>
       <h2>Data controller</h2>
-      <p>Sole Proprietor Maxim Viktorovich Tishchenko, TMV Labs studio.<br>INN 235621373087 · OGRNIP 308235626100026</p>
+      <p>Sole Proprietor Maxim Viktorovich Tishchenko, TMV Labs studio.<br>INN 235621373087 · OGRNIP 308235626100026<br>Location: Ust-Labinsk, Krasnodar Krai, Russia.</p>
       <p><a href="https://tmvlabs.ru/">tmvlabs.ru</a> · <a href="https://labs.tmvshot.app/">labs.tmvshot.app</a></p>
       <h2>What the form collects</h2>
       <p>You provide your name, contact details and a description of the project. Please leave out passwords, identity documents and other people’s personal data.</p>
-      <p>The form includes the interface language and page address. The server records the inquiry ID, submission time, consent status, consent timestamp and wording version. To prevent spam, it limits requests by IP address and logs a SHA-256 hash of the IP address.</p>
+      <p>The form includes the interface language and page address. The server records the inquiry ID, submission time, consent status, consent timestamp and wording version (2026-12-29). To prevent spam, it limits requests by IP address and logs a SHA-256 hash of the IP address.</p>
       <h2>How we use and store inquiries</h2>
       <p>We process inquiries on the basis of your consent under Russian Federal Law No. 152-FZ on Personal Data. You give consent separately by ticking the box and submitting the form.</p>
-      <p>Before sending a notification, the server saves a separate consent record with the inquiry ID, language, consent status, timestamp and wording version. It then records each inquiry in a log with its delivery status and any error code. We use Telegram to send your name, contact details, project description, language and page address to the studio’s private work chat.</p>
-      <p>We need this information until we finish the discussion and estimate or you withdraw consent. Once there is no legal basis to keep processing it, the operator stops processing and deletes the data from the log and work chat within the time limits set by law.</p>
+      <p>Before sending a notification, the server saves a separate consent record with the inquiry ID, language, consent status, timestamp and wording version. It then records each inquiry in a log with its delivery status and any error code. We use Telegram (api.telegram.org) to send your name, contact details, project description, language and page address to the studio’s private work chat.</p>
+      <p>We keep this information until we finish the discussion and estimate or you withdraw consent. When the purpose is achieved or consent is withdrawn, the operator stops processing and deletes the data from the log and work chat within 30 days (Art. 21(4) and 21(5) of Federal Law No. 152-FZ), unless another legal basis requires retention. Access requests receive a response within 10 business days (extendable by up to 5 business days with notice). Verified corrections or deletion of unlawfully obtained data take up to 7 business days (Art. 20(3)); unlawful processing is halted within 3 business days and deleted within 10 business days (Art. 21(3)).</p>
+      <h2>Hosting location and cross-border transfers</h2>
+      <p>Static pages for tmvlabs.ru (including /en/) are hosted on GitHub Pages (GitHub, Inc., outside Russia) and do not store form submissions. The POST /api/lead receiver used by both tmvlabs.ru and labs.tmvshot.app runs on the labs.tmvshot.app server outside Russia, where inquiry and consent logs are stored. Inquiry notifications are delivered to the studio’s work chat via Telegram (api.telegram.org, outside Russia).</p>
+      <p>Sending your name, contact details, project description, language and page address to labs.tmvshot.app and through api.telegram.org, as well as loading Google Analytics 4 on labs.tmvshot.app (only with your consent), involves cross-border transfer of personal data under Art. 12 of Federal Law No. 152-FZ. Art. 18(5) of Federal Law No. 152-FZ sets localization requirements for primary databases of Russian citizens’ personal data inside the Russian Federation. On tmvlabs.ru, Yandex Metrica (115068171) processes analytics data in Russia and loads only after your consent. If you prefer not to send data through Telegram or foreign infrastructure, please do not submit the form.</p>
       <h2>Cookies and analytics</h2>
-      <p>Essential storage remains available regardless of your analytics choice. Each domain saves your preference separately in this browser’s localStorage. Clearing site data resets the choice.</p>
-      <p>With your permission, tmvlabs.ru and its English pages use Yandex Metrica (115068171). The site at labs.tmvshot.app uses Google Analytics 4. These services may use cookies, device details, page views and actions such as Telegram clicks and form submissions to help us understand how people use the site.</p>
-      <p>Use Cookie settings at the bottom of any page to change your choice. Opting out stops further analytics collection. You can clear existing cookies in your browser settings.</p>
+      <p>Essential browser storage (localStorage) is always active to remember your cookie choice and keep the inquiry form working. Each domain saves your preference separately. Clearing site data resets the choice.</p>
+      <p>Only with your consent, tmvlabs.ru and its English pages load Yandex Metrica (115068171), and labs.tmvshot.app loads Google Analytics 4. These services may use cookies, device details, page views and actions such as Telegram clicks and form submissions to help us understand how people use the site. Marketing cookies and advertising trackers are not used on this site.</p>
+      <p>Use Cookie settings at the bottom of any page to change your choice. Turning analytics off stops further collection. You can clear existing cookies in your browser settings.</p>
       <h2>Your rights and how to withdraw consent</h2>
       <p>Under Federal Law No. 152-FZ you can ask what information we process, access it and request correction, blocking or deletion where the law provides. You can file a complaint with Roskomnadzor or take the matter to court.</p>
-      <p>To withdraw consent or request deletion, contact the operator below. Include the inquiry date and the contact you used. We may need to confirm your identity. After withdrawal we can continue processing only if another legal basis applies.</p>
+      <p>To withdraw consent or request deletion, contact the operator below. Include the inquiry date and the contact you used. We may need to confirm your identity. Deletion after withdrawal takes up to 30 days unless another legal basis applies.</p>
       <p><a href="mailto:cebbittmv@gmail.com">cebbittmv@gmail.com</a> · <a href="https://t.me/cebbit">@cebbit</a></p>
     </main>
     <div class="wrap">

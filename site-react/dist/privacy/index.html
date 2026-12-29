@@ -41,31 +41,69 @@
 }
     </script>
   <style>
-  .cookie-panel:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center;
-    padding:10px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
-  .cookie-panel p { margin:0; max-width:54ch }
+  .cookie-panel:not([hidden]) { display:flex; flex-direction:column; gap:12px; align-items:center;
+    padding:12px 16px; color:#101917; background:#fff; font:14px/1.45 Inter, sans-serif; overflow-wrap:anywhere }
+  .cookie-summary { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:center; width:100%; max-width:980px }
+  .cookie-panel p { margin:0; max-width:56ch }
   .cookie-panel a { color:#c83e2b; font-weight:600; text-decoration:none }
   .cookie-panel a:hover { color:#101917 }
   .cookie-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
-  .cookie-actions button { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
-    padding:8px 14px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
-  .cookie-actions [value="allow"] { background:#c83e2b; color:white }
-  .cookie-actions button:hover { background:#101917; color:white }
+  .cookie-actions button, .cookie-save { font:600 13px/1.25 Inter,sans-serif; min-height:44px; cursor:pointer;
+    padding:8px 16px; background:#e5ece8; color:#101917; border:0; border-radius:24px }
+  .cookie-actions [value="allow"] { background:#c83e2b; color:#fff }
+  .cookie-save { background:#101917; color:#fff; align-self:flex-start }
+  .cookie-actions button:hover, .cookie-save:hover { background:#101917; color:#fff }
+  .cookie-save:hover { background:#c83e2b }
   .cookie-actions button[aria-pressed="true"] { box-shadow:0 0 0 2px #fff,0 0 0 4px #101917 }
+  .cookie-settings:not([hidden]) { display:flex; flex-direction:column; gap:10px; width:100%; max-width:680px;
+    padding:12px 14px; background:#f2f5f3; border:1px solid rgba(16,25,23,.14); border-radius:14px }
+  .cookie-option { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:13px; line-height:1.4 }
+  .cookie-option.is-fixed { cursor:default }
+  .cookie-option input { width:18px; height:18px; margin:2px 0 0; flex:0 0 auto; accent-color:#c83e2b; cursor:pointer }
+  .cookie-option.is-fixed input { cursor:not-allowed }
+  .cookie-option-title { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-weight:600; color:#101917 }
+  .cookie-badge { font:600 11px/1.2 Inter,sans-serif; padding:2px 8px; border-radius:999px; background:#e5ece8; color:#101917 }
+  .cookie-option-desc { display:block; color:#3c4b47; margin-top:2px }
+  .cookie-note { font-size:12px; line-height:1.4; color:#3c4b47 }
   :is(a, button, input, textarea):focus-visible { outline:3px solid #c83e2b; outline-offset:3px; box-shadow:0 0 0 3px white }
 </style></head>
   <body class="privacy-page"><section hidden id="cookie-panel" class="cookie-panel" role="region" aria-label="Настройки cookies">
-    <p>Сохраним выбор cookies. Разрешить аналитику, чтобы улучшать сайт? <a href="/privacy/" target="_blank" rel="noopener noreferrer">Политика</a></p>
-    <div class="cookie-actions">
-      <button type="button" value="essential">Только нужные</button>
-      <button type="button" value="allow">С аналитикой</button>
+    <div class="cookie-summary">
+      <p>Сохраним выбор cookies. Технические включены всегда, аналитика работает только с вашего согласия. <a href="/privacy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p>
+      <div class="cookie-actions">
+        <button type="button" value="essential">Только нужные</button>
+        <button type="button" value="allow">Принять все</button>
+        <button type="button" data-cookie-customize aria-expanded="false" aria-controls="cookie-settings-list">Настроить</button>
+      </div>
+    </div>
+    <div hidden id="cookie-settings-list" class="cookie-settings">
+      <label class="cookie-option is-fixed">
+        <input type="checkbox" checked disabled data-cookie-essential />
+        <span>
+          <span class="cookie-option-title">Технические cookies <span class="cookie-badge">Всегда включены</span></span>
+          <span class="cookie-option-desc">Нужны, чтобы запомнить ваш выбор cookies и обеспечить работу формы.</span>
+        </span>
+      </label>
+      <label class="cookie-option">
+        <input type="checkbox" id="cookie-analytics" data-cookie-analytics />
+        <span>
+          <span class="cookie-option-title">Аналитика</span>
+          <span class="cookie-option-desc">Яндекс.Метрика (115068171) для оценки работы сайта и переходов.</span>
+        </span>
+      </label>
+      <p class="cookie-note">Маркетинговые cookies и рекламные трекеры на сайте не используются.</p>
+      <button type="button" class="cookie-save" value="save">Сохранить выбор</button>
     </div>
   </section>
   <script id="cookie-controls">
   (() => {
     const key = 'tmvlabs_cookie_consent_v1';
     const panel = document.getElementById('cookie-panel');
-    const buttons = panel.querySelectorAll('button');
+    const buttons = panel.querySelectorAll('button[value="essential"], button[value="allow"]');
+    const customize = panel.querySelector('[data-cookie-customize]');
+    const settingsList = document.getElementById('cookie-settings-list');
+    const toggle = panel.querySelector('[data-cookie-analytics]');
+    const save = panel.querySelector('[value="save"]');
     let opener = null;
     let enabled = false;
     let loaded = false;
@@ -86,14 +124,20 @@
     }
     function stop() { ym(115068171, 'destruct'); }
     window.reachGoal = name => { if (enabled) ym(115068171, 'reachGoal', name); };
+    function setExpanded(open) {
+      settingsList.hidden = !open;
+      customize.setAttribute('aria-expanded', String(open));
+    }
     function close() {
       panel.hidden = true;
+      setExpanded(false);
       opener?.focus();
       opener = null;
     }
     function apply(value) {
       const prior = enabled;
       enabled = value === 'allow';
+      toggle.checked = enabled;
       if (prior !== enabled) {
         if (enabled) start();
         else stop();
@@ -111,6 +155,17 @@
         apply(button.value);
       });
     }
+    customize.addEventListener('click', () => {
+      const open = settingsList.hidden;
+      toggle.checked = enabled;
+      setExpanded(open);
+      if (open) toggle.focus();
+    });
+    save.addEventListener('click', () => {
+      const next = toggle.checked ? 'allow' : 'essential';
+      try { localStorage.setItem(key, next); } catch {}
+      apply(next);
+    });
     window.addEventListener('storage', event => {
       if (event.key === key || event.key === null) apply(event.newValue);
     });
@@ -124,6 +179,8 @@
         opener = settings;
         document.body.appendChild(panel);
         panel.hidden = false;
+        toggle.checked = enabled;
+        setExpanded(true);
         buttons[0].focus();
         panel.scrollIntoView({ block: 'nearest' });
         return;
@@ -171,24 +228,28 @@
     <main class="wrap policy prose">
       <a class="policy-home" href="/">На главную TMV Labs</a>
       <h1>Персональные данные и cookies</h1>
+      <p class="policy-meta">Редакция от 29.12.2026, версия 2026-12-29</p>
       <p>Данные из формы нужны, чтобы ответить на обращение и рассчитать стоимость проекта. Отправить заявку можно и без аналитических cookies.</p>
       <h2>Оператор персональных данных</h2>
-      <p>Индивидуальный предприниматель Тищенко Максим Викторович, студия TMV Labs.<br>ИНН 235621373087 · ОГРНИП 308235626100026</p>
+      <p>Индивидуальный предприниматель Тищенко Максим Викторович, студия TMV Labs.<br>ИНН 235621373087 · ОГРНИП 308235626100026<br>Регион: Российская Федерация, Краснодарский край, г. Усть-Лабинск.</p>
       <p><a href="https://tmvlabs.ru/">tmvlabs.ru</a> · <a href="https://labs.tmvshot.app/">labs.tmvshot.app</a></p>
       <h2>Что попадает в заявку</h2>
       <p>Вы указываете имя, контакт для ответа и описание задачи. Не присылайте пароли, документы или данные других людей.</p>
-      <p>При отправке сайт добавляет язык интерфейса и адрес страницы. Сервер фиксирует дату и время заявки, её номер, отметку о согласии, время получения согласия и версию текста. Для защиты от спама сервер ограничивает частоту запросов по IP и записывает в журнал хеш IP-адреса по алгоритму SHA-256.</p>
+      <p>При отправке сайт добавляет язык интерфейса и адрес страницы. Сервер фиксирует дату и время заявки, её номер, отметку о согласии, время получения согласия и версию текста (2026-12-29). Для защиты от спама сервер ограничивает частоту запросов по IP и записывает в журнал хеш IP-адреса по алгоритму SHA-256.</p>
       <h2>Как обрабатываем и храним данные</h2>
       <p>Основание для работы с заявкой по Федеральному закону № 152-ФЗ «О персональных данных» составляет ваше согласие. Вы даёте его отдельно, когда ставите отметку в форме и отправляете заявку.</p>
-      <p>До отправки уведомления сервер отдельно сохраняет номер заявки, язык, отметку о согласии, её время и версию текста. Затем он сохраняет заявку в журнале вместе со статусом доставки и кодом ошибки при сбое. Уведомление с именем, контактом, задачей, языком и адресом страницы поступает в закрытый рабочий чат студии в Telegram. Для доставки этих сведений используется сервис Telegram.</p>
-      <p>Данные нужны до завершения переписки и расчёта или до отзыва согласия. Когда оснований для обработки больше нет, оператор прекращает её и удаляет данные из журнала и рабочего чата в сроки, предусмотренные законом.</p>
+      <p>До отправки уведомления сервер отдельно сохраняет номер заявки, язык, отметку о согласии, её время и версию текста. Затем он сохраняет заявку в журнале вместе со статусом доставки и кодом ошибки при сбое. Уведомление с именем, контактом, задачей, языком и адресом страницы поступает в закрытый рабочий чат студии в Telegram через интерфейс api.telegram.org.</p>
+      <p>Данные хранятся до завершения переписки и расчёта стоимости проекта или до отзыва согласия. По достижении цели обработки или при отзыве согласия оператор прекращает обработку и уничтожает данные из журнала и рабочего чата в срок до 30 дней (ч. 4 и ч. 5 ст. 21 152-ФЗ), если иное не требуется по закону. По запросу о сведениях и доступе оператор отвечает в течение 10 рабочих дней (с возможным продлением до 5 рабочих дней с мотивированным уведомлением). Уточнение недостоверных данных или уничтожение незаконно полученных сведений по подтверждению заявителя выполняется до 7 рабочих дней (ч. 3 ст. 20 152-ФЗ), а при подтверждении неправомерной обработки она прекращается за 3 рабочих дня с уничтожением до 10 рабочих дней (ч. 3 ст. 21 152-ФЗ).</p>
+      <h2>Локализация и трансграничная передача данных</h2>
+      <p>Статические страницы tmvlabs.ru (включая версию /en/) размещены на GitHub Pages (GitHub, Inc., за пределами РФ) и не хранят содержимое заявок. Приёмник заявок POST /api/lead для обоих доменов (tmvlabs.ru и labs.tmvshot.app) работает на сервере labs.tmvshot.app, расположенном за пределами РФ: там записываются журналы заявок и подтверждений согласия. Уведомления по заявкам передаются в рабочий чат студии через сервис Telegram (api.telegram.org, за пределами РФ).</p>
+      <p>Передача имени, контакта, задачи, языка и адреса страницы на сервер labs.tmvshot.app и через api.telegram.org, а также работа Google Analytics 4 на labs.tmvshot.app (только с вашего согласия) относятся к трансграничной передаче персональных данных в смысле ст. 12 152-ФЗ. Требование о локализации первичной базы данных персональных данных граждан РФ на территории РФ установлено ч. 5 ст. 18 152-ФЗ. На tmvlabs.ru аналитика Яндекс.Метрика (115068171) обрабатывает данные на территории РФ и подключается только с вашего согласия. Если вы не готовы передавать заявку через зарубежную инфраструктуру и Telegram, не отправляйте форму на сайте.</p>
       <h2>Как работают cookies</h2>
-      <p>Техническое хранилище доступно независимо от согласия на аналитику. Сайт запоминает выбор в localStorage этого браузера отдельно для каждого домена. Если очистить данные сайта, он спросит снова.</p>
-      <p>Только с вашего разрешения на tmvlabs.ru, включая английскую версию, подключается Яндекс.Метрика (115068171). На labs.tmvshot.app используется Google Analytics 4. Сервисы могут использовать cookies, сведения об устройстве, посещённых страницах и действиях, включая переходы в Telegram и отправку формы, чтобы оценить, как посетители пользуются сайтом.</p>
-      <p>Изменить выбор можно в разделе «Настройки cookies» внизу любой страницы. Отказ отключает дальнейший сбор аналитики. Уже сохранённые cookies можно удалить в настройках браузера.</p>
+      <p>Технические данные в браузере (localStorage) работают всегда и нужны, чтобы запомнить ваш выбор cookies и обеспечить работу формы. Выбор сохраняется отдельно для каждого домена. Если очистить данные сайта, баннер появится снова.</p>
+      <p>Только с вашего согласия на tmvlabs.ru, включая английскую версию, подключается Яндекс.Метрика (115068171), а на labs.tmvshot.app подключается Google Analytics 4. Сервисы могут использовать cookies, сведения об устройстве, посещённых страницах и действиях, включая переходы в Telegram и отправку формы, чтобы оценить, как посетители пользуются сайтом. Маркетинговые cookies и рекламные трекеры на сайте не используются.</p>
+      <p>Изменить выбор можно в разделе «Настройки cookies» внизу любой страницы. Отключение аналитики останавливает дальнейший сбор событий. Уже сохранённые cookies можно удалить в настройках браузера.</p>
       <h2>Ваши права и отзыв согласия</h2>
       <p>Вы вправе узнать, какие данные обрабатывает оператор, получить к ним доступ, потребовать уточнения, блокирования или уничтожения данных по основаниям, предусмотренным 152-ФЗ. Действия оператора можно обжаловать в Роскомнадзоре или в суде.</p>
-      <p>Чтобы отозвать согласие или запросить удаление, напишите оператору по одному из контактов ниже. Укажите дату заявки и оставленный контакт. При необходимости оператор уточнит, как подтвердить вашу личность. После отзыва обработка может продолжаться только при наличии другого законного основания.</p>
+      <p>Чтобы отозвать согласие или запросить удаление, напишите оператору по одному из контактов ниже. Укажите дату заявки и оставленный контакт. При необходимости оператор уточнит, как подтвердить вашу личность. При отзыве удаление выполняется в срок до 30 дней, если нет другого законного основания для хранения.</p>
       <p><a href="mailto:cebbittmv@gmail.com">cebbittmv@gmail.com</a> · <a href="https://t.me/cebbit">@cebbit</a></p>
     </main>
     <div class="wrap">
