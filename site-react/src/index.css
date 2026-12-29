@@ -625,6 +625,7 @@
 html[data-doc-hidden="true"] *,
 html[data-doc-hidden="true"] *::before,
 html[data-doc-hidden="true"] *::after,
+.live-dot[data-motion-paused="true"],
 #top[data-motion="false"] * {
   animation-play-state: paused !important;
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Copy, Check, RotateCcw } from 'lucide-react';
 
 const NICHES = [
@@ -181,11 +181,43 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
   const [pain, setPain] = useState(null);
   const [volume, setVolume] = useState(null);
   const [copied, setCopied] = useState(false);
+  const sectionRef = useRef(null);
+  const inView = useRef(!window.IntersectionObserver);
+  const copyTimer = useRef(null);
+  const copyVersion = useRef(0);
+
+  const cancelCopyFeedback = useCallback(() => {
+    // Invalidate clipboard writes that may resolve after leaving the audit.
+    copyVersion.current++;
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+  }, []);
+
+  useLayoutEffect(() => {
+    const sync = () => {
+      if (document.hidden || !inView.current) {
+        cancelCopyFeedback();
+        setCopied(false);
+      }
+    };
+    const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
+      inView.current = entries[entries.length - 1].isIntersecting;
+      sync();
+    });
+    observer?.observe(sectionRef.current);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      cancelCopyFeedback();
+    };
+  }, [cancelCopyFeedback]);
 
   const result = lang === 'en' ? computeEnAudit(niche, pain, volume) : computeAudit(niche, pain, volume);
   const step = !niche ? 1 : !pain ? 2 : !volume ? 3 : 4;
 
   const reset = () => {
+    cancelCopyFeedback();
     setNiche(null);
     setPain(null);
     setVolume(null);
@@ -194,15 +226,21 @@ export function DemoAudit({ lang: pageLang = 'ru' }) {
 
   const copyBrief = async () => {
     if (!result) return;
+    const version = ++copyVersion.current;
     try {
       await navigator.clipboard.writeText(result.brief);
+      if (version !== copyVersion.current || document.hidden || !inView.current) return;
+      window.clearTimeout(copyTimer.current);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      copyTimer.current = window.setTimeout(() => {
+        copyTimer.current = null;
+        setCopied(false);
+      }, 2500);
     } catch {}
   };
 
   return (
-    <section id="demo-audit" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
+    <section ref={sectionRef} id="demo-audit" className="px-5 sm:px-10 py-16 sm:py-24 scroll-mt-24">
       <div className="mx-auto w-full max-w-[1360px]">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>

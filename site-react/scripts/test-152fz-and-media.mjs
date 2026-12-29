@@ -94,7 +94,7 @@ function simulateMedia(w) {
   const schedule = w.setTimeout.bind(w);
   const clear = w.clearTimeout.bind(w);
   w.setTimeout = (fn, ms, ...args) => {
-    if (!(ms >= 1000)) return schedule(fn, ms, ...args);
+    if (!(ms > 0)) return schedule(fn, ms, ...args); // Let React's zero-delay tasks run.
     timers.set(--timerId, { fn, ms });
     return timerId;
   };
@@ -111,7 +111,7 @@ function simulateMedia(w) {
   media.play = async function () { this.playing = true; };
   media.pause = function () { this.playing = false; };
   return {
-    frames, timers,
+    frames, timers, observers,
     view(el, isIntersecting) {
       assert(observers.has(el), 'Missing observer for ' + el.className);
       observers.get(el).callback([{ target: el, isIntersecting }]);
@@ -275,10 +275,79 @@ for (const [bundle, prefix, lang, origin] of sites) {
     assert.equal(w.document.querySelector('#cookie-panel a').pathname, prefix + 'privacy/');
     w.document.querySelector('#cookie-panel button').click();
     await checkForm(w, sim, copy, prefix);
+    await checkAutoPause(w, sim, bundle);
     await checkMotion(w, sim, copy);
-    console.log('PASS', root, 'policy, cookies, React form, motion');
+    console.log('PASS', root, 'policy, cookies, React form, live dots, audit copy, motion');
   } finally { w.close(); }
 }
 const css = read('src/index.css');
 assert.match(css, /html\[data-doc-hidden="true"\][^{]*\{\s*animation-play-state: paused/);
 assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important/);
+
+async function checkAutoPause(w, sim, bundle) {
+  const d = w.document;
+  const q = selector => d.querySelector(selector);
+  const style = d.createElement('style');
+  style.textContent = read(bundle + new URL(q('link[href*=assets][rel=stylesheet]').href).pathname);
+  d.head.append(style);
+  const { observers, view, hide, reduce, timers, frames } = sim;
+  const dots = [...d.querySelectorAll('.live-dot')];
+  const state = dot => w.getComputedStyle(dot).animationPlayState;
+  const allPaused = () => dots.every(dot => state(dot) === 'paused');
+  for (const el of observers.keys()) view(el, el.id === 'top');
+  await until(() => timers.size === 2, 'first screen visible');
+  assert.equal(state(q('.studio-slot .live-dot')), 'paused');
+  assert(dots.includes(q('header .live-dot')) && allPaused());
+  view(q('#top'), false);
+  for (const dot of dots) {
+    view(dot, true);
+    await until(() => state(dot) === 'running', 'visible dot pulses');
+    assert(dots.every(other => other === dot || state(other) === 'paused'));
+    view(dot, false);
+    await until(allPaused, 'offscreen dot stops');
+  }
+  for (const dot of dots) view(dot, true);
+  const running = () => dots.every(dot => state(dot) === 'running');
+  await until(running, 'dots resume');
+  reduce(true);
+  await until(allPaused, 'reduced motion stops dots');
+  reduce(false);
+  await until(running, 'motion enabled again');
+
+  const audit = q('#demo-audit');
+  const copy = () => q('#demo-audit button:has(.lucide-copy)');
+  const copied = () => q('#demo-audit button:has(.lucide-check)');
+  w.navigator.clipboard = { writeText: async text => assert(text.length > 0) };
+  view(audit, true);
+  for (let i = 0; i < 3; i++) {
+    const answer = q('#demo-audit button.text-left');
+    answer.click();
+    await until(() => !answer.isConnected, 'audit answer accepted');
+  }
+  const hasFeedback = () => copied() && timers.size === 1 && [...timers.values()][0].ms === 2500;
+  copy().click();
+  await until(hasFeedback, 'copy confirmation timer starts');
+  w.dispatchEvent(new w.Event('resize'));
+  hide(true);
+  await until(() => copy() && !frames.size && allPaused(), 'hidden tab stops motion and resets copy');
+  assert(d.hidden);
+  assert.deepEqual([...timers.values()], []);
+  hide(false);
+  await until(() => frames.size === 1 && running(), 'return to tab');
+  assert.equal(timers.size, 0);
+  copy().click();
+  await until(hasFeedback, 'copy again');
+  view(audit, false);
+  await until(() => copy() && !timers.size, 'offscreen audit clears feedback');
+
+  view(audit, true);
+  let finish;
+  w.navigator.clipboard.writeText = () => new Promise(resolve => { finish = resolve; });
+  copy().click();
+  hide(true);
+  finish();
+  await until(() => !frames.size && allPaused(), 'hide while copying');
+  hide(false);
+  await until(() => frames.size === 1 && running(), 'resume after pending copy');
+  assert(copy() && !timers.size, 'late clipboard completion must not restart feedback');
+}

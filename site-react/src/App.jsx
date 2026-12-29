@@ -16,6 +16,15 @@ const BOT_IDS = ['all', 'sales', 'ops', 'content'];
 const SOCIAL_LABELS = { linkedin: 'LinkedIn', upwork: 'Upwork', x: 'X' };
 const LEAD_ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || 'https://labs.tmvshot.app/api/lead';
 
+function LiveDot({ className }) {
+  const ref = useRef(null);
+  const active = useMotion(ref);
+  return (
+    <span ref={ref} data-motion-paused={!active} aria-hidden="true"
+      className={`live-dot h-1.5 w-1.5 rounded-full ${className}`} />
+  );
+}
+
 function AnimatedStat({ value, decimals, suffix }) {
   const ref = useRef(null);
   const [display, setDisplay] = useState(value);
@@ -131,15 +140,27 @@ export default function App() {
   // Smooth Lenis scroll
   useLayoutEffect(() => {
     if (!pageMotion) return;
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    // Lenis' built-in resize debounce survives destroy(). Use our cancellable frame instead.
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, autoResize: false });
+    let needsResize = false;
+    const onResize = () => { needsResize = true; };
+    const observer = new ResizeObserver(onResize);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', onResize);
     let rafId;
     const raf = (time) => {
+      if (needsResize) {
+        needsResize = false;
+        lenis.resize();
+      }
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     };
     rafId = requestAnimationFrame(raf);
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
       lenis.destroy();
     };
   }, [pageMotion]);
@@ -304,7 +325,7 @@ export default function App() {
                 <span ref={coordReadoutRef} className="text-[var(--telemetry-ink)]">0000 × 0000</span>
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)]" aria-hidden="true" />
+                <LiveDot className="bg-[var(--accent-on-dark)]" />
                 <span>{copy.telemetryRight}</span>
               </span>
             </div>
@@ -599,7 +620,7 @@ export default function App() {
               <span className="board-cross -top-[6px] -left-[4px]" aria-hidden="true">+</span>
               <div className="p-5 sm:p-6">
                 <div className="inline-flex items-center gap-2 font-telemetry text-[11px] uppercase tracking-[0.1em] text-[var(--accent)]">
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <LiveDot className="bg-[var(--accent)]" />
                   <span>{copy.pondexLabel}</span>
                 </div>
                 <div className="mt-2 font-editorial text-[24px] font-normal text-[var(--ink)]">PONDEX</div>
