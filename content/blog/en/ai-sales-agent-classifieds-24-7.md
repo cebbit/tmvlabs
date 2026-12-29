@@ -100,3 +100,5 @@ You do not need months of enterprise discovery to launch a reliable agent. Prepa
 4. **Lead destination.** The Telegram chat, group, or CRM pipeline where qualified leads should land.
 
 Want to test what automation setup fits your workflow? Run the [30-second interactive demo audit](../../#demo-audit) on the homepage or try it directly in the [TMV Labs Telegram demo bot](https://t.me/tmvlabs_demo_bot?start=en).
+
+Before you move to the next step: [Analysis: An AI agent was put inside a home OpenWrt router and now talks in Telegram](../news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/)

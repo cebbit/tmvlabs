@@ -118,3 +118,5 @@ If you also sell on marketplaces and need to see true margin after commissions, 
 If clerks spend longer checking stock than editing prices, compare both jobs with this [small business automation plan](../small-business-automation-where-to-start/) before choosing a pilot.
 
 If supplier sheets are changing faster than your team can keep listings accurate, start with a short 15-minute review: scope and price are fixed before development starts. Message [@cebbit on Telegram](https://t.me/cebbit), run the [demo audit on our homepage](../../#demo-audit), or try [@tmvlabs_demo_bot](https://t.me/tmvlabs_demo_bot) (it asks 3 quick questions about your niche, bottleneck, and inquiry volume). Under public TMV Labs terms, an AI agent with price sync and API integrations starts from $1,800 (optional support from $300/mo), a working prototype ships from 3 days, and all domains, servers, and credentials stay under client ownership.
+
+Before you move to the next step: [How to validate an Avito XML feed and catch duplicate listings before upload](../avito-xml-feed-validation/)

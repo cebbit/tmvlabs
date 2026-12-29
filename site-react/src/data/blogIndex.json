@@ -1,6 +1,60 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "ru": [
+    {
+      "slug": "fajl-avtozagruzki-avito-oshibki-xml",
+      "altSlug": "avito-xml-feed-validation",
+      "title": "Как проверить XML для Авито и найти дубли объявлений до загрузки",
+      "tldr": "Проверяйте XML для Авито в три слоя: структура файла, обязательные поля категории и дубли внутри каталога. Официальная форма проверки полезна, но не ловит все конфликтующие записи и не заменяет ваши правила уникальности. Безопасный порядок простой: локальная проверка, одна тестовая загрузка, потом весь фид.",
+      "description": "Коротко и по делу: как проверить XML-файл автозагрузки Авито до импорта, где искать дубли объявлений, что реально проверяет валидатор площадки и где он не поможет.",
+      "category": "Автоматизация",
+      "tags": [
+        "Авито",
+        "XML",
+        "Автозагрузка",
+        "Валидация",
+        "Автоматизация"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 7,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open",
+      "altSlug": "news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open",
+      "title": "Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram",
+      "tldr": "На OpenWrt-роутере собрали агента, который общается в Telegram и отдает статус устройства обычным человеческим ответом. Для читателя смысл простой: это не игрушка, а удобный слой управления и мониторинга, но только если не путать домашний эксперимент с безопасной продакшн-схемой.",
+      "description": "Роутер на OpenWrt научили отвечать в Telegram о своем состоянии и работать как площадка для ИИ-агента. Объясняем, где тут реальная польза, какие риски и что проверить у себя.",
+      "category": "Новости",
+      "tags": [
+        "OpenWrt",
+        "Telegram",
+        "AI agents",
+        "домашняя сеть",
+        "автоматизация"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 4,
+      "author": "Максим Тищенко"
+    },
+    {
+      "slug": "sravnenie-otchetov-wildberries-ozon",
+      "altSlug": "reconcile-wildberries-ozon-reports",
+      "title": "Как сверить выплаты Wildberries и Ozon при разных датах возврата",
+      "tldr": "Если возврат попадает в другой период, не сверяйте выплату с выручкой по одной дате. Разведите три оси: продажа или выкуп, возврат и фактическая выплата. Сводите строки по заказу или операции, а период выплаты оставьте для контроля денег, а не для оценки прибыли.",
+      "description": "Прямой подход к сверке выплат Wildberries и Ozon, когда возвраты попадают в другой период. Какие даты разделять, по какому ключу сводить и где заканчивается польза такой сверки.",
+      "category": "Аналитика",
+      "tags": [
+        "аналитика",
+        "маркетплейсы",
+        "wildberries",
+        "ozon",
+        "сверка выплат"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 8,
+      "author": "Максим Тищенко"
+    },
     {
       "slug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
       "altSlug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
@@ -213,6 +267,60 @@
     }
   ],
   "en": [
+    {
+      "slug": "avito-xml-feed-validation",
+      "altSlug": "fajl-avtozagruzki-avito-oshibki-xml",
+      "title": "How to validate an Avito XML feed and catch duplicate listings before upload",
+      "tldr": "Validate an Avito XML feed on three levels before upload: file structure, category-required fields, and duplicate detection inside your own catalog. The official checker is useful, but it will not catch every conflicting record or replace your uniqueness rules. The safer order is local audit first, one test upload second, full feed last.",
+      "description": "A direct guide to checking an Avito XML feed before import, catching duplicate listings early, understanding what the platform validator really checks, and where it will not help.",
+      "category": "Automation",
+      "tags": [
+        "Avito",
+        "XML",
+        "Feed validation",
+        "Classifieds",
+        "Automation"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 7,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open",
+      "altSlug": "news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open",
+      "title": "Analysis: An AI agent was put inside a home OpenWrt router and now talks in Telegram",
+      "tldr": "An OpenWrt router was configured to talk in Telegram and report its own state in plain language. The real takeaway is not novelty but interface design: this can be a practical control layer for infrastructure, as long as you do not confuse a neat experiment with a secure production setup.",
+      "description": "An OpenWrt router was turned into a Telegram-accessible AI agent that can report health and status. Here is the practical value, the risk, and what to check before copying the idea.",
+      "category": "News",
+      "tags": [
+        "OpenWrt",
+        "Telegram",
+        "AI agents",
+        "home network",
+        "automation"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 4,
+      "author": "Maxim Tishchenko"
+    },
+    {
+      "slug": "reconcile-wildberries-ozon-reports",
+      "altSlug": "sravnenie-otchetov-wildberries-ozon",
+      "title": "How to reconcile Wildberries and Ozon payouts when return dates differ",
+      "tldr": "If a return lands in a different period, do not compare payout and revenue by one date filter. Split three timelines: sale or redemption, return, and actual payout. Match rows by order or operation, and keep payout periods for cash control, not for judging profit.",
+      "description": "A practical way to reconcile Wildberries and Ozon payouts when returns land in different periods. Which dates to separate, what key to match on, and where this method stops helping.",
+      "category": "Analytics",
+      "tags": [
+        "analytics",
+        "marketplaces",
+        "wildberries",
+        "ozon",
+        "payout reconciliation"
+      ],
+      "publishedAt": "2026-12-29",
+      "readingTime": 8,
+      "author": "Maxim Tishchenko"
+    },
     {
       "slug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",
       "altSlug": "news-2026-12-28-vse-chto-vy-hoteli-znat-o-mcp",

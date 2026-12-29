@@ -117,3 +117,5 @@ You do not need custom analytics software for a handful of products. The practic
 The clearest trigger to switch is simple: you stop trusting your own spreadsheet and start deciding by gut feel. In marketplace unit economics, guessing almost always costs more than building reliable reporting.
 
 If you want a straight look at whether your store needs a cleaner spreadsheet, a bookkeeping tweak, or an API-driven analytics tool like Valyx, message [@cebbit on Telegram](https://t.me/cebbit) or run the demo bot [@tmvlabs_demo_bot](https://t.me/tmvlabs_demo_bot) (it asks 3 quick questions about your niche, bottleneck, and inquiry volume). The initial review takes 15 minutes, a working prototype ships from 3 days, and Custom CRM or SaaS MVPs start from $2,500 (2-4 weeks) with fixed scope and full client ownership of domains, servers, and credentials.
+
+Before you move to the next step: [How to reconcile Wildberries and Ozon payouts when return dates differ](../reconcile-wildberries-ozon-reports/)

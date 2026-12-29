@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d0c" />
+    <title>Как проверить XML для Авито и найти дубли до загрузки</title>
+    <meta name="description" content="Коротко и по делу: как проверить XML-файл автозагрузки Авито до импорта, где искать дубли объявлений, что реально проверяет валидатор площадки и где он не поможет." />
+    <link rel="canonical" href="https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/" />
+    <link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/" />
+    <link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/avito-xml-feed-validation/" />
+    <link rel="alternate" type="application/rss+xml" title="Блог TMV Labs" href="https://tmvlabs.ru/rss.xml" />
+    <meta property="og:title" content="Как проверить XML для Авито и найти дубли до загрузки" />
+    <meta property="og:description" content="Коротко и по делу: как проверить XML-файл автозагрузки Авито до импорта, где искать дубли объявлений, что реально проверяет валидатор площадки и где он не поможет." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://tmvlabs.ru/assets/shots/progadget-bot.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../blog.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Как проверить XML для Авито и найти дубли объявлений до загрузки",
+  "description": "Коротко и по делу: как проверить XML-файл автозагрузки Авито до импорта, где искать дубли объявлений, что реально проверяет валидатор площадки и где он не поможет.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "ru",
+  "image": [
+    "https://tmvlabs.ru/assets/shots/progadget-bot.jpg"
+  ],
+  "keywords": "файл автозагрузки авито, проверить xml avito, дубли объявлений авито, валидатор xml avito, автозагрузка avito xml",
+  "author": {
+    "@type": "Person",
+    "name": "Максим Тищенко",
+    "jobTitle": "Основатель TMV Labs",
+    "url": "https://tmvlabs.ru/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TMV Labs",
+    "url": "https://tmvlabs.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tmvlabs.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://tmvlabs.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://tmvlabs.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Как проверить XML для Авито и найти дубли объявлений до загрузки",
+      "item": "https://tmvlabs.ru/blog/fajl-avtozagruzki-avito-oshibki-xml/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Хватает ли официальной проверки Авито?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, она полезна для формата файла, но не закрывает все дубли и внутренние конфликты."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли найти дубли до загрузки?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, если заранее сверять Id, артикулы, URL, фото и главные поля карточки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли загружать одну тестовую позицию?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, так вы видите отчёт площадки и не рискуете всем фидом сразу."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Гарантирует ли валидный XML прохождение модерации?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, корректный файл не отменяет отдельную проверку контента и правил размещения."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Когда без своего скрипта уже тяжело?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Когда фид обновляется регулярно, а ручная проверка перестаёт ловить ошибки вовремя."
+      }
+    }
+  ]
+}
+    </script>
+  <script>
+    window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    ym(115068171, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    window.reachGoal = name => ym(115068171, 'reachGoal', name);
+    </script>
+    <script async src="https://mc.yandex.ru/metrika/tag.js?id=115068171"></script>
+    <script>
+    document.addEventListener('click', event => {
+      const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+      const link = target?.closest?.('a[href]');
+      if (!link) return;
+      if (!['https:', 'http:'].includes(link.protocol)) return;
+      if (!['t.me', 'telegram.me'].includes(link.hostname)) return;
+      const account = link.pathname.split('/')[1].toLowerCase();
+      if (account === 'tmvlabs_demo_bot') window.reachGoal('demo_bot');
+      else if (account) window.reachGoal('telegram');
+    }, true);
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="telemetry-bar">
+        <div class="wrap telemetry-inner">
+          <div class="telemetry-left">
+            <span><span class="telemetry-k">ЗАПУСК</span><strong class="telemetry-v">от 3 дней</strong></span><span><span class="telemetry-k">ЦЕНА</span><strong class="telemetry-v">фикс до старта</strong></span><span><span class="telemetry-k">ДОСТУПЫ</span><strong class="telemetry-v">оформлены на тебя</strong></span>
+          </div>
+          <div class="telemetry-right">
+            <span><span class="live-dot" aria-hidden="true"></span> ПРОДУКТОВАЯ СТУДИЯ · ПРОГАДЖЕТ</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a href="../../" class="brand-link" aria-label="TMV Labs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-labs">LABS</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="../../">Главная</a>
+          <a href="../../#work">Кейсы</a>
+          <a href="../../#demo-audit">Демо-аудит</a>
+          <a href="../" class="is-active">Блог</a>
+        </nav>
+        <div class="header-actions">
+          <a href="../" class="mobile-blog-link">Блог</a>
+          <a href="../../#contact" class="pill-btn">Связаться</a>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+    </header>
+    <main class="wrap article-shell">
+      <div class="article-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Главная</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="../">Блог</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Автоматизация</span>
+        </nav>
+        <div class="post-meta">
+          <span class="cat">Автоматизация</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <time datetime="2026-12-29">29.12.2026</time>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>7 мин чтения</span>
+        </div>
+        <h1>Как проверить XML для Авито и найти дубли объявлений до загрузки</h1>
+        <div class="tags-row">
+          <span class="tag-chip">Авито</span><span class="tag-chip">XML</span><span class="tag-chip">Автозагрузка</span><span class="tag-chip">Валидация</span><span class="tag-chip">Автоматизация</span>
+        </div>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-main">
+          <section class="tldr-box" aria-label="TL;DR">
+            <div class="tldr-label">Короткий ответ · TL;DR</div>
+            <p>Проверяйте XML для Авито в три слоя: структура файла, обязательные поля категории и дубли внутри каталога. Официальная форма проверки полезна, но не ловит все конфликтующие записи и не заменяет ваши правила уникальности. Безопасный порядок простой: локальная проверка, одна тестовая загрузка, потом весь фид.</p>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>Содержание</summary>
+            <ul class="toc-list">
+              <li><a href="#korotkiy-otvet-i-granitsy-zadachi">Короткий ответ и границы задачи</a></li>
+<li><a href="#kak-rabotaet-reshenie">Как работает решение</a></li>
+<li><a href="#sravnenie-variantov">Сравнение вариантов</a></li>
+<li><a href="#chto-proveryat-do-zagruzki-chtoby-ne-lovit-oshibki-potom">Что проверять до загрузки, чтобы не ловить ошибки потом</a></li>
+<li><a href="#kak-vybrat-podhod">Как выбрать подход</a></li>
+<li><a href="#cheklist-vnedreniya">Чеклист внедрения</a></li>
+<li><a href="#realnyy-keys-i-ogranicheniya">Реальный кейс и ограничения</a></li>
+<li><a href="#chto-ya-by-sdelal-na-vashem-meste">Что я бы сделал на вашем месте</a></li>
+            </ul>
+          </details>
+
+          <div class="prose">
+<h2 id="korotkiy-otvet-i-granitsy-zadachi">Короткий ответ и границы задачи</h2>
+<p>Проверяйте XML для Авито в три шага. Сначала структура файла. Потом обязательные поля и дубли. Затем одна тестовая загрузка.</p>
+<p>Это снижает риск массовой ошибки. И помогает не разбирать последствия уже после импорта.</p>
+<p>У Авито есть отдельная форма проверки XML по адресу <code>autoload.avito.ru/format/xmlcheck/</code>. Это полезный первый слой. Но он не заменяет проверку ваших правил уникальности и не доказывает, что в фиде нет смысловых дублей.</p>
+<h2 id="kak-rabotaet-reshenie">Как работает решение</h2>
+<p>Я делю такую проверку на три уровня.</p>
+<ol><li>Файл должен открываться без ошибок.</li><li>Поля должны подходить под нужную категорию.</li><li>Объявления не должны спорить друг с другом.</li></ol>
+<p>Если выпадает любой слой, проблема всплывает позже. Иногда уже после обновления всего каталога.</p>
+<h3 id="kakie-dannye-i-pravila-nuzhny">Какие данные и правила нужны</h3>
+<p>Для нормальной проверки подготовьте:</p>
+<ul><li>XML-файл или ссылку на него</li><li>ожидаемое число объявлений</li><li>правило для идентификаторов: <code>Id</code>, артикул, SKU или внутренний код</li><li>правило уникальности: что именно у вас считается дублем</li><li>список критичных полей по категории</li><li>понимание, какие записи должны обновляться, а какие создаваться заново</li></ul>
+<p>Здесь и бывает основная путаница. Один товар может лежать в двух внутренних разделах. Выгрузка берёт обе строки. XML формально корректен, а на площадку уходят повторы.</p>
+<p>Если у вас вопрос уже не только про фид, а про источник данных и обновление цен, посмотрите разбор <a href="../avtoobnovlenie-cen-iz-prajsa-postavshchika/">автообновления цен из прайса поставщика</a>. Там видно, почему ошибка часто начинается ещё до XML.</p>
+<h2 id="sravnenie-variantov">Сравнение вариантов</h2>
+<div class="table-wrap"><table><thead><tr><th>Вариант</th><th>Что проверяет</th><th>Плюсы</th><th>Ограничения</th><th>Когда выбирать</th></tr></thead><tbody><tr><td>Официальная проверка Авито</td><td>Синтаксис XML и базовые ошибки формата</td><td>Быстро, просто, подходит для первого прогона</td><td>Не закрывает все правила категории и смысловые дубли</td><td>Перед любой первой загрузкой</td></tr><tr><td>Ручная проверка</td><td>Подозрительные записи, отдельные поля, количество объявлений</td><td>Подходит для маленького фида и разовой задачи</td><td>Медленно, легко пропустить повторы</td><td>Когда позиций мало и обновления редкие</td></tr><tr><td>Свой скрипт аудита</td><td>Структуру, обязательные поля, дубли Id, артикулов, URL, фото, конфликтующие записи</td><td>Повторяемо, быстро, удобно перед каждой выгрузкой</td><td>Нужны чёткие правила и настройка</td><td>При регулярной автозагрузке и меняющемся каталоге</td></tr></tbody></table></div>
+<h2 id="chto-proveryat-do-zagruzki-chtoby-ne-lovit-oshibki-potom">Что проверять до загрузки, чтобы не ловить ошибки потом</h2>
+<h3 id="1-struktura-xml-esli-fayl-ne-chitaetsya-dalshe-smysla-net">1. Структура XML: если файл не читается, дальше смысла нет</h3>
+<p>Это базовый уровень.</p>
+<p>Проверьте:</p>
+<ul><li>открывается ли XML без ошибки</li><li>есть ли корневой элемент</li><li>закрыты ли теги</li><li>нет ли пустых обязательных узлов</li><li>соответствует ли кодировка ожиданиям обработчика</li></ul>
+<p>Если файл ломается здесь, остальное пока неважно.</p>
+<h3 id="2-obyazatelnye-polya-kategorii-validnyy-xml-esche-ne-znachit-validnoe-obyavlenie">2. Обязательные поля категории: валидный XML ещё не значит валидное объявление</h3>
+<p>Это уже прикладная проверка.</p>
+<p>Смотрите:</p>
+<ul><li>заполнены ли обязательные поля</li><li>не превышены ли ограничения по длине</li><li>нет ли телефона, ссылок или лишних контактов в описании</li><li>передаются ли цена, фото, категория и адрес там, где это требуется</li></ul>
+<p>Универсальный валидатор не всегда покажет этот конфликт. Особенно если ошибка связана не с XML как таковым, а с логикой конкретной категории.</p>
+<h3 id="3-dubli-odinakovyy-id-i-odinakovyy-tovar-eto-ne-odno-i-to-zhe">3. Дубли: одинаковый Id и одинаковый товар это не одно и то же</h3>
+<p>Вот здесь обычно теряется больше всего времени.</p>
+<p>Проверяйте как минимум такие случаи:</p>
+<ul><li>одинаковые <code>Id</code></li><li>один и тот же товар с разными <code>Id</code></li><li>один артикул в нескольких объявлениях</li><li>одинаковые фото и почти одинаковые заголовки</li><li>один URL товара в разных карточках</li><li>ручное объявление, которое уже есть в фиде</li></ul>
+<p>Технический дубль найти проще. Смысловой дубль без ваших правил почти не ловится.</p>
+<h3 id="4-kolichestvo-zapisey-lishnie-i-propavshie-pozitsii-vidno-ranshe-vseh">4. Количество записей: лишние и пропавшие позиции видно раньше всех</h3>
+<p>Сравните фактическое число объявлений в XML с ожидаемым.</p>
+<p>Если вы ждали 120, а получили 147, это уже повод остановиться. Если ждали 120, а выгрузилось 89, тоже стоп-сигнал. Часто такая проверка полезнее, чем долгий просмотр отдельных полей.</p>
+<h3 id="5-odna-testovaya-zagruzka-deshevyy-shag-kotoryy-spasaet-ves-fid">5. Одна тестовая загрузка: дешёвый шаг, который спасает весь фид</h3>
+<p>После локальной проверки загрузите одну позицию. Не весь каталог.</p>
+<p>Это даёт реальный отчёт площадки. И показывает, как кабинет интерпретирует ваш файл.</p>
+<p>Если после публикации проблема уже не в XML, а в потере диалогов и скорости ответа, посмотрите, как мы разбираем <a href="../ai-bot-dlya-avito-24-7/">ИИ-бота для Авито 24/7</a>. Это уже следующий участок риска.</p>
+<h2 id="kak-vybrat-podhod">Как выбрать подход</h2>
+<p>Обычно вариантов три.</p>
+<h3 id="variant-1-proveryat-vruchnuyu">Вариант 1. Проверять вручную</h3>
+<p>Подходит, если фид маленький и меняется редко.</p>
+<p>Что получаете:</p>
+<ul><li>почти нулевая подготовка</li><li>медленная проверка</li><li>сильная зависимость от внимательности человека</li></ul>
+<h3 id="variant-2-ispolzovat-tolko-proverku-ploschadki">Вариант 2. Использовать только проверку площадки</h3>
+<p>Подходит для первого базового прогона.</p>
+<p>Что получаете:</p>
+<ul><li>быстрый старт</li><li>проверку структуры и части полей</li><li>слепые зоны по дублям и внутренним конфликтам</li></ul>
+<h3 id="variant-3-dobavit-svoy-audit-do-otpravki">Вариант 3. Добавить свой аудит до отправки</h3>
+<p>Подходит, если выгрузка идёт регулярно или источников данных несколько.</p>
+<p>Что получаете:</p>
+<ul><li>повторяемую проверку перед каждой загрузкой</li><li>список дублей и конфликтов</li><li>меньше ручного поиска причин после сбоя</li></ul>
+<p>Здесь работа не в &quot;умном ИИ&quot;. Работа в правилах сопоставления и в границе между похожими и одинаковыми товарами.</p>
+<h2 id="cheklist-vnedreniya">Чеклист внедрения</h2>
+<ul><li>Сохраните исходный XML перед каждой проверкой</li><li>Запишите дату, аккаунт, категорию и ожидаемое число объявлений</li><li>Прогоните файл через форму проверки XML Авито</li><li>Проверьте обязательные поля под нужную категорию</li><li>Сверьте уникальность <code>Id</code>, артикулов, URL и фото</li><li>Найдите записи с одинаковым смыслом, но разными идентификаторами</li><li>Отделите обновления от новых объявлений</li><li>Загрузите 1 тестовую позицию</li><li>Посмотрите отчёт площадки</li><li>Только потом отправляйте весь фид</li></ul>
+<h2 id="realnyy-keys-i-ogranicheniya">Реальный кейс и ограничения</h2>
+<p>Подтверждённого публичного кейса для этой статьи у меня нет. Значит, придумывать пример не буду.</p>
+<p>Что важно понимать заранее:</p>
+<ul><li>официальная проверка полезна, но не заменяет вашу бизнес-логику</li><li>корректный XML не гарантирует прохождение модерации по содержанию</li><li>без правила уникальности нельзя надёжно ловить смысловые дубли</li><li>если источников данных несколько, ошибка часто живёт раньше XML</li></ul>
+<p>Если хотите понять, где именно у вас ломается цепочка, начните с <a href="../../#demo-audit">аудита процесса</a>. Если задача уже понятна и нужен разбор внедрения, есть страница <a href="../../#work">с примерами работ</a>. Для первого контакта можно написать @cebbit или отправить краткое описание через @tmvlabs_demo_bot.</p>
+<h2 id="chto-ya-by-sdelal-na-vashem-meste">Что я бы сделал на вашем месте</h2>
+<p>Я бы начал с малого.</p>
+<ol><li>Взял текущий XML.</li><li>Проверил структуру.</li><li>Сверил ожидаемое и фактическое количество записей.</li><li>Добавил правила поиска дублей.</li><li>Загрузил одну тестовую позицию.</li><li>И только потом отправил весь фид.</li></ol>
+<p>Так вы быстрее находите источник ошибки. В данных, в выгрузке или уже на стороне площадки.</p>
+          </div>
+
+          <section class="faq-section" id="faq">
+            <h2>Частые вопросы</h2>
+            <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Хватает ли официальной проверки Авито?</summary>
+            <p class="faq-answer">Нет, она полезна для формата файла, но не закрывает все дубли и внутренние конфликты.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли найти дубли до загрузки?</summary>
+            <p class="faq-answer">Да, если заранее сверять Id, артикулы, URL, фото и главные поля карточки.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли загружать одну тестовую позицию?</summary>
+            <p class="faq-answer">Да, так вы видите отчёт площадки и не рискуете всем фидом сразу.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Гарантирует ли валидный XML прохождение модерации?</summary>
+            <p class="faq-answer">Нет, корректный файл не отменяет отдельную проверку контента и правил размещения.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Когда без своего скрипта уже тяжело?</summary>
+            <p class="faq-answer">Когда фид обновляется регулярно, а ручная проверка перестаёт ловить ошибки вовремя.</p>
+          </details>
+            </div>
+          </section>
+
+          <section class="author-card" aria-label="Author">
+            <div class="author-kicker">Автор и практик</div>
+            <h2 class="author-name">Максим Тищенко</h2>
+            <p class="author-role">Основатель TMV Labs</p>
+            <p class="author-bio">21 год в технике, собственный магазин и сервис ПроГаджет в Усть-Лабинске (150+ отзывов на Яндекс Картах, рейтинг 5.0, 30+ отзывов на Авито). Каждую систему сначала проверяю в своём бизнесе.</p>
+            <div class="author-links">
+              <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">Telegram @cebbit</a>
+              <a href="../../#work">Живые кейсы -&gt;</a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="article-aside">
+          <div class="aside-card">
+            <div class="aside-title">Содержание</div>
+            <ul class="toc-list">
+              <li><a href="#korotkiy-otvet-i-granitsy-zadachi">Короткий ответ и границы задачи</a></li>
+<li><a href="#kak-rabotaet-reshenie">Как работает решение</a></li>
+<li><a href="#sravnenie-variantov">Сравнение вариантов</a></li>
+<li><a href="#chto-proveryat-do-zagruzki-chtoby-ne-lovit-oshibki-potom">Что проверять до загрузки, чтобы не ловить ошибки потом</a></li>
+<li><a href="#kak-vybrat-podhod">Как выбрать подход</a></li>
+<li><a href="#cheklist-vnedreniya">Чеклист внедрения</a></li>
+<li><a href="#realnyy-keys-i-ogranicheniya">Реальный кейс и ограничения</a></li>
+<li><a href="#chto-ya-by-sdelal-na-vashem-meste">Что я бы сделал на вашем месте</a></li>
+            </ul>
+          </div>
+          <div class="aside-card">
+            <div class="aside-title">Прикинуть задачу?</div>
+            <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">Соберите схему и оценку автоматизации за 30 секунд.</p>
+            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">Демо-аудит 30 сек -&gt;</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="cta-panel">
+        <p class="eyebrow" style="color: var(--accent-on-dark);"><span class="eyebrow-dot" style="background: var(--accent-on-dark);" aria-hidden="true"></span><span>Разбор задачи за 15 минут</span></p>
+        <h2>Нужно проверить XML до загрузки без ручного перебора?</h2>
+        <p>Покажите файл или ссылку на фид, и я подскажу, какие проверки лучше автоматизировать в первую очередь. Начать можно с аудита: ../../#demo-audit. Если удобнее написать коротко, свяжитесь с @cebbit.</p>
+        <div class="cta-actions">
+          <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light">Написать @cebbit в Telegram</a>
+          <a href="https://t.me/tmvlabs_demo_bot?start=ru" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-accent">Открыть демо-бота</a>
+          <a href="../../#demo-audit" class="pill-btn pill-btn-outline-dark">Пройти аудит на сайте</a>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Читайте дальше</span></p>
+        <h2>Другие разборы TMV Labs</h2>
+        <div class="studio-board studio-board-2">
+          <span class="cross cross-tr" aria-hidden="true">+</span>
+          <span class="cross cross-bl" aria-hidden="true">+</span>
+          <span class="cross cross-br" aria-hidden="true">+</span>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Новости</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>4 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram</h3>
+                <p class="post-card-desc">На OpenWrt-роутере собрали агента, который общается в Telegram и отдает статус устройства обычным человеческим ответом. Для читателя смысл простой: это не игрушка, а удобный слой управления и мониторинга, но только если не путать домашний эксперимент с безопасной продакшн-схемой.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">29.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../sravnenie-otchetov-wildberries-ozon/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Аналитика</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>8 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">Как сверить выплаты Wildberries и Ozon при разных датах возврата</h3>
+                <p class="post-card-desc">Если возврат попадает в другой период, не сверяйте выплату с выручкой по одной дате. Разведите три оси: продажа или выкуп, возврат и фактическая выплата. Сводите строки по заказу или операции, а период выплаты оставьте для контроля денег, а не для оценки прибыли.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">29.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div class="wrap">
+      <footer class="site-footer">
+        <a href="../../" class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span>LABS · МАКСИМ</span>
+        </a>
+        <a href="../">БЛОГ</a>
+        <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
+        <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
+        <span>© 2026</span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('read-progress');
+        if (!bar) return;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+        }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

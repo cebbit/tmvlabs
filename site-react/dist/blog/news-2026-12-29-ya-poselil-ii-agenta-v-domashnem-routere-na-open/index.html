@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d0c" />
+    <title>ИИ-агент в роутере на OpenWrt: что это меняет на практике</title>
+    <meta name="description" content="Роутер на OpenWrt научили отвечать в Telegram о своем состоянии и работать как площадка для ИИ-агента. Объясняем, где тут реальная польза, какие риски и что проверить у себя." />
+    <link rel="canonical" href="https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <link rel="alternate" hreflang="ru" href="https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <link rel="alternate" hreflang="en" href="https://labs.tmvshot.app/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <link rel="alternate" hreflang="x-default" href="https://labs.tmvshot.app/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <link rel="alternate" type="application/rss+xml" title="Блог TMV Labs" href="https://tmvlabs.ru/rss.xml" />
+    <meta property="og:title" content="ИИ-агент в роутере на OpenWrt: что это меняет на практике" />
+    <meta property="og:description" content="Роутер на OpenWrt научили отвечать в Telegram о своем состоянии и работать как площадка для ИИ-агента. Объясняем, где тут реальная польза, какие риски и что проверить у себя." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://tmvlabs.ru/assets/shots/content-hub.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../blog.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram",
+  "description": "Роутер на OpenWrt научили отвечать в Telegram о своем состоянии и работать как площадка для ИИ-агента. Объясняем, где тут реальная польза, какие риски и что проверить у себя.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "ru",
+  "image": [
+    "https://tmvlabs.ru/assets/shots/content-hub.jpg"
+  ],
+  "keywords": "OpenWrt роутер Telegram, ИИ агент в роутере, мониторинг роутера через Telegram, локальная автоматизация, edge AI",
+  "author": {
+    "@type": "Person",
+    "name": "Максим Тищенко",
+    "jobTitle": "Основатель TMV Labs",
+    "url": "https://tmvlabs.ru/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TMV Labs",
+    "url": "https://tmvlabs.ru/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tmvlabs.ru/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://tmvlabs.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://tmvlabs.ru/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram",
+      "item": "https://tmvlabs.ru/blog/news-2026-12-29-ya-poselil-ii-agenta-v-domashnem-routere-na-open/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Это значит, что ИИ можно запускать прямо в роутере?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Иногда да, но чаще роутер удобнее использовать как точку управления, мониторинга и простых автоматизаций, а не как место для тяжелой модели."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Зачем вообще писать роутеру в Telegram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Чтобы быстро получать состояние сети, проверять, не отвалились ли сервисы, и запускать простые действия без входа в админку."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Главный риск какой?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Безопасность. Если открыть лишний доступ или хранить токены как попало, удобство быстро превращается в дыру в инфраструктуре."
+      }
+    }
+  ]
+}
+    </script>
+  <script>
+    window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); };
+    ym.l = Date.now();
+    ym(115068171, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    window.reachGoal = name => ym(115068171, 'reachGoal', name);
+    </script>
+    <script async src="https://mc.yandex.ru/metrika/tag.js?id=115068171"></script>
+    <script>
+    document.addEventListener('click', event => {
+      const target = event.target?.nodeType === 3 ? event.target.parentElement : event.target;
+      const link = target?.closest?.('a[href]');
+      if (!link) return;
+      if (!['https:', 'http:'].includes(link.protocol)) return;
+      if (!['t.me', 'telegram.me'].includes(link.hostname)) return;
+      const account = link.pathname.split('/')[1].toLowerCase();
+      if (account === 'tmvlabs_demo_bot') window.reachGoal('demo_bot');
+      else if (account) window.reachGoal('telegram');
+    }, true);
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="telemetry-bar">
+        <div class="wrap telemetry-inner">
+          <div class="telemetry-left">
+            <span><span class="telemetry-k">ЗАПУСК</span><strong class="telemetry-v">от 3 дней</strong></span><span><span class="telemetry-k">ЦЕНА</span><strong class="telemetry-v">фикс до старта</strong></span><span><span class="telemetry-k">ДОСТУПЫ</span><strong class="telemetry-v">оформлены на тебя</strong></span>
+          </div>
+          <div class="telemetry-right">
+            <span><span class="live-dot" aria-hidden="true"></span> ПРОДУКТОВАЯ СТУДИЯ · ПРОГАДЖЕТ</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-inner">
+        <a href="../../" class="brand-link" aria-label="TMV Labs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-labs">LABS</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="../../">Главная</a>
+          <a href="../../#work">Кейсы</a>
+          <a href="../../#demo-audit">Демо-аудит</a>
+          <a href="../" class="is-active">Блог</a>
+        </nav>
+        <div class="header-actions">
+          <a href="../" class="mobile-blog-link">Блог</a>
+          <a href="../../#contact" class="pill-btn">Связаться</a>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+    </header>
+    <main class="wrap article-shell">
+      <div class="article-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Главная</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="../">Блог</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Новости</span>
+        </nav>
+        <div class="post-meta">
+          <span class="cat">Новости</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <time datetime="2026-12-29">29.12.2026</time>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>4 мин чтения</span>
+        </div>
+        <h1>Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram</h1>
+        <div class="tags-row">
+          <span class="tag-chip">OpenWrt</span><span class="tag-chip">Telegram</span><span class="tag-chip">AI agents</span><span class="tag-chip">домашняя сеть</span><span class="tag-chip">автоматизация</span>
+        </div>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-main">
+          <section class="tldr-box" aria-label="TL;DR">
+            <div class="tldr-label">Короткий ответ · TL;DR</div>
+            <p>На OpenWrt-роутере собрали агента, который общается в Telegram и отдает статус устройства обычным человеческим ответом. Для читателя смысл простой: это не игрушка, а удобный слой управления и мониторинга, но только если не путать домашний эксперимент с безопасной продакшн-схемой.</p>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>Содержание</summary>
+            <ul class="toc-list">
+              <li><a href="#eto-ne-pro-magiyu-a-pro-interfeys">Это не про магию, а про интерфейс</a></li>
+<li><a href="#gde-zdes-realnaya-polza">Где здесь реальная польза</a></li>
+<li><a href="#chto-delat-seychas-esli-ideya-vam-ponravilas">Что делать сейчас, если идея вам понравилась</a></li>
+<li><a href="#voprosy-i-otvety">Вопросы и ответы</a></li>
+            </ul>
+          </details>
+
+          <div class="prose">
+<p># Разбор: Я поселил ИИ-агента в домашнем роутере на OpenWrt. Теперь мы общаемся в Telegram</p>
+<p>История простая: энтузиаст посадил агента на роутер с OpenWrt и вывел общение с ним в Telegram. По данным <a href="https://habr.com/ru/articles/1126350/?utm_campaign=1126350&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener noreferrer">Habr</a>, такой роутер может отвечать не только на бытовое &quot;как дела?&quot;, но и сообщать о памяти, температуре процессора и последних сбоях. Для бизнеса и для дома смысл один: интерфейс к инфраструктуре становится человеческим.</p>
+<h2 id="eto-ne-pro-magiyu-a-pro-interfeys">Это не про магию, а про интерфейс</h2>
+<p>Самый важный момент тут не в слове &quot;нейросеть&quot;. Сильнее другое: привычное сетевое устройство перестает быть немой коробкой. Оно начинает разговаривать в том канале, где вы и так живете каждый день.</p>
+<p>Это полезно сразу в трех сценариях. Первый - домашняя сеть и лаборатория. Второй - маленький офис без выделенного администратора. Третий - быстрые эксперименты с локальной автоматизацией, когда не хочется поднимать отдельную панель.</p>
+<p>Но есть граница. Роутер не должен становиться свалкой задач. Если на него навешать все подряд, вы потеряете стабильность, а не получите умный edge. Поэтому такие кейсы лучше воспринимать как удобную прослойку: мониторинг, команды, уведомления, простая логика. Не как универсальный сервер.</p>
+<p>Если вам близка сама идея агента в Telegram, посмотрите, как это переносится в прикладной формат для бизнеса: <a href="../chat-bot-dlya-biznesa-telegram-max/">бот для бизнеса в Telegram</a>. Там следующий логичный вопрос возникает быстро: что должен делать агент, кроме разговоров.</p>
+<h2 id="gde-zdes-realnaya-polza">Где здесь реальная польза</h2>
+<p>Польза появляется, когда агент экономит действие. Не когда впечатляет.</p>
+<div class="table-wrap"><table><thead><tr><th>Сценарий</th><th>Что проверить</th></tr></thead><tbody><tr><td>Роутер пишет в Telegram о статусе</td><td>Какие метрики реально нужны каждый день</td></tr><tr><td>Агент отвечает на вопросы о сети</td><td>Есть ли безопасная аутентификация и ограничение команд</td></tr><tr><td>Роутер запускает автоматизации</td><td>Не влияет ли это на стабильность основного трафика</td></tr></tbody></table></div>
+<p>Для обычного пользователя вывод такой: Telegram-диалог с роутером удобнее, чем каждый раз заходить в админку. Для команды вывод другой: это неплохой интерфейс для дежурных проверок и простых действий.</p>
+<p>Для владельца бизнеса вопрос еще практичнее. Если вы уже автоматизируете процессы, то подобная схема хорошо показывает, с чего начинать: маленькие команды, понятные статусы, минимум лишних экранов. На этом принципе строится и <a href="../avtomatizaciya-malogo-biznesa-s-chego-nachat/">автоматизация малого бизнеса</a>, просто вместо роутера там уже живут реальные операционные задачи.</p>
+<h2 id="chto-delat-seychas-esli-ideya-vam-ponravilas">Что делать сейчас, если идея вам понравилась</h2>
+<p>Первое. Не повторяйте это вслепую на основном роутере. Домашний эксперимент и рабочая сеть - разные вещи.</p>
+<p>Второе. Отделите мониторинг от &quot;умного&quot; слоя. Если Telegram или внешний сервис отвалится, роутер должен продолжать нормально работать.</p>
+<p>Третье. Сразу продумайте доступы. Токены, команды, список разрешенных пользователей, журнал действий. Здесь ломается половина красивых идей.</p>
+<ul><li>Проверьте, поддерживает ли ваш роутер OpenWrt и хватает ли ему ресурсов хотя бы для скриптов и мониторинга.</li><li>Решите, что именно вы хотите получать в Telegram: статус сети, температуру, перезапуск сервиса, уведомления о сбоях.</li><li>Не размещайте на роутере тяжелые модели без крайней необходимости.</li><li>Разведите критичные сетевые функции и экспериментальный код.</li><li>Если хотите превратить такой прототип в рабочий инструмент, начните с <a href="../../#demo-audit">аудита сценария</a>.</li></ul>
+<p>По факту, новость хорошая. Она не про &quot;ИИ в роутере изменил все&quot;. Она про нормальную инженерную мысль: дать инфраструктуре человеческий интерфейс и не сломать базу.</p>
+<h2 id="voprosy-i-otvety">Вопросы и ответы</h2>
+<h3 id="eto-tolko-dlya-gikov">Это только для гиков?</h3>
+<p>Нет. Сама сборка ближе к энтузиастам, но идея понятна любому: писать устройству в Telegram проще, чем лазить по меню.</p>
+<h3 id="mozhno-li-tak-sdelat-v-kompanii">Можно ли так сделать в компании?</h3>
+<p>Да, но аккуратно. Для офиса это уже не хобби, а вопрос доступа, логирования и отказоустойчивости.</p>
+<h3 id="stoit-li-srazu-stroit-na-routere-polnotsennogo-agenta">Стоит ли сразу строить на роутере полноценного агента?</h3>
+<p>Обычно нет. Начните с команд, статусов и уведомлений. Если логика разрастается, переносите ее в отдельный сервис.</p>
+          </div>
+
+          <section class="faq-section" id="faq">
+            <h2>Частые вопросы</h2>
+            <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Это значит, что ИИ можно запускать прямо в роутере?</summary>
+            <p class="faq-answer">Иногда да, но чаще роутер удобнее использовать как точку управления, мониторинга и простых автоматизаций, а не как место для тяжелой модели.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Зачем вообще писать роутеру в Telegram?</summary>
+            <p class="faq-answer">Чтобы быстро получать состояние сети, проверять, не отвалились ли сервисы, и запускать простые действия без входа в админку.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Главный риск какой?</summary>
+            <p class="faq-answer">Безопасность. Если открыть лишний доступ или хранить токены как попало, удобство быстро превращается в дыру в инфраструктуре.</p>
+          </details>
+            </div>
+          </section>
+
+          <section class="author-card" aria-label="Author">
+            <div class="author-kicker">Автор и практик</div>
+            <h2 class="author-name">Максим Тищенко</h2>
+            <p class="author-role">Основатель TMV Labs</p>
+            <p class="author-bio">21 год в технике, собственный магазин и сервис ПроГаджет в Усть-Лабинске (150+ отзывов на Яндекс Картах, рейтинг 5.0, 30+ отзывов на Авито). Каждую систему сначала проверяю в своём бизнесе.</p>
+            <div class="author-links">
+              <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">Telegram @cebbit</a>
+              <a href="../../#work">Живые кейсы -&gt;</a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="article-aside">
+          <div class="aside-card">
+            <div class="aside-title">Содержание</div>
+            <ul class="toc-list">
+              <li><a href="#eto-ne-pro-magiyu-a-pro-interfeys">Это не про магию, а про интерфейс</a></li>
+<li><a href="#gde-zdes-realnaya-polza">Где здесь реальная польза</a></li>
+<li><a href="#chto-delat-seychas-esli-ideya-vam-ponravilas">Что делать сейчас, если идея вам понравилась</a></li>
+<li><a href="#voprosy-i-otvety">Вопросы и ответы</a></li>
+            </ul>
+          </div>
+          <div class="aside-card">
+            <div class="aside-title">Прикинуть задачу?</div>
+            <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;">Соберите схему и оценку автоматизации за 30 секунд.</p>
+            <a href="../../#demo-audit" class="pill-btn pill-btn-accent" style="width: 100%;">Демо-аудит 30 сек -&gt;</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="cta-panel">
+        <p class="eyebrow" style="color: var(--accent-on-dark);"><span class="eyebrow-dot" style="background: var(--accent-on-dark);" aria-hidden="true"></span><span>Разбор задачи за 15 минут</span></p>
+        <h2>Хотите понять, где агент реально полезен?</h2>
+        <p>Покажем, какие задачи лучше запускать у вас локально, а какие отдать в Telegram, CRM или отдельному сервису.</p>
+        <div class="cta-actions">
+          <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-light">Написать @cebbit в Telegram</a>
+          <a href="https://t.me/tmvlabs_demo_bot?start=ru" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-accent">Открыть демо-бота</a>
+          <a href="../../#demo-audit" class="pill-btn pill-btn-outline-dark">Пройти аудит на сайте</a>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Читайте дальше</span></p>
+        <h2>Другие разборы TMV Labs</h2>
+        <div class="studio-board studio-board-2">
+          <span class="cross cross-tr" aria-hidden="true">+</span>
+          <span class="cross cross-bl" aria-hidden="true">+</span>
+          <span class="cross cross-br" aria-hidden="true">+</span>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../fajl-avtozagruzki-avito-oshibki-xml/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Автоматизация</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>7 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">Как проверить XML для Авито и найти дубли объявлений до загрузки</h3>
+                <p class="post-card-desc">Проверяйте XML для Авито в три слоя: структура файла, обязательные поля категории и дубли внутри каталога. Официальная форма проверки полезна, но не ловит все конфликтующие записи и не заменяет ваши правила уникальности. Безопасный порядок простой: локальная проверка, одна тестовая загрузка, потом весь фид.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">29.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+          <article class="studio-slot">
+            <span class="cross cross-tl" aria-hidden="true">+</span>
+            <a href="../sravnenie-otchetov-wildberries-ozon/" class="post-card">
+              <div>
+                <div class="post-meta">
+                  <span class="cat">Аналитика</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>8 мин чтения</span>
+                </div>
+                <h3 class="post-card-title">Как сверить выплаты Wildberries и Ozon при разных датах возврата</h3>
+                <p class="post-card-desc">Если возврат попадает в другой период, не сверяйте выплату с выручкой по одной дате. Разведите три оси: продажа или выкуп, возврат и фактическая выплата. Сводите строки по заказу или операции, а период выплаты оставьте для контроля денег, а не для оценки прибыли.</p>
+              </div>
+              <div class="post-card-footer">
+                <time datetime="2026-12-29">29.12.2026</time>
+                <span class="read-more">Читать разбор -&gt;</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div class="wrap">
+      <footer class="site-footer">
+        <a href="../../" class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 188" class="brand-svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 0 0 L 170 0 L 170 35 L 105 35 L 105 188 L 65 188 L 65 35 L 0 35 Z"/><path fill="currentColor" d="M 189 0 L 239 0 L 296.5 132.69 L 354 0 L 379 0 L 452 188 L 410 188 L 363.94 69.37 L 312.53 188 L 280.47 188 L 229 69.23 L 229 188 L 189 188 Z"/><path fill="currentColor" d="M 400 0 L 442 0 L 494.5 135.21 L 547 0 L 589 0 L 516 188 L 473 188 Z"/><rect x="607" y="0" width="21" height="21" fill="#D93829"/></svg>
+          <span>LABS · МАКСИМ</span>
+        </a>
+        <a href="../">БЛОГ</a>
+        <a href="https://t.me/cebbit" target="_blank" rel="noopener noreferrer">TELEGRAM @CEBBIT</a>
+        <a href="mailto:cebbittmv@gmail.com">CEBBITTMV@GMAIL.COM</a>
+        <span>© 2026</span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('read-progress');
+        if (!bar) return;
+        function update() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+        }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

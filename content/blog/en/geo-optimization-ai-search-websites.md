@@ -105,3 +105,5 @@ It helps to stay realistic about what GEO can and cannot deliver. Nobody can gua
 That is why we treat GEO as clean dual-search architecture rather than a separate gimmick: build fast static pages with crisp structure, valid schema, and automated checks so both classic search engines and AI assistants can read your work reliably. See live examples in [our work section](../../#work), or reach out on Telegram at [@cebbit](https://t.me/cebbit) or via [@tmvlabs_demo_bot](https://t.me/tmvlabs_demo_bot) for a 15-minute review with scope and price fixed upfront.
 
 Before you move to the next step: [How to accept UGC from a creator and track publishing rights](../ugc-creator-rights-review/)
+
+Before you move to the next step: [How to reconcile Wildberries and Ozon payouts when return dates differ](../reconcile-wildberries-ozon-reports/)
