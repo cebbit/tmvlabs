@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cancelLenisFrames, useMotion, watchModalVideo } from './motion';
 import Lenis from 'lenis';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
@@ -192,7 +192,7 @@ export default function App() {
     };
   }, [pageMotion]);
 
-  // Calm automatic dissolve cycle for Hero stage (first switch at 6.0s after mosaic reveal, then every 5.5s)
+  // Switch after 6s of active motion, then every 5.5s.
   useLayoutEffect(() => {
     if (!heroMotion || copy.heroSlides.length < 2) return undefined;
     let timerId = 0;
@@ -449,36 +449,18 @@ export default function App() {
         )}
       </header>
 
-      {/* 1. HERO - SLOW DIAGONAL PIECE-BY-PIECE ENTRANCE */}
+      {/* Keep hero content visible before the first motion observer callback. */}
       <section ref={heroRef} id="top" data-motion={heroMotion} className="overflow-x-clip px-4 sm:px-10 pt-8 pb-14 sm:pt-14 sm:pb-24">
         <div className="mx-auto w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
           <div className="min-w-0">
-            <p
-              className="hero-mosaic-piece inline-flex items-center gap-2 font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--accent)]"
-              style={{ '--hx-off': '-16px', '--hy-off': '-8px', '--m-delay': '140ms', '--h-dur': '1100ms' }}
-            >
+            <p className="inline-flex items-center gap-2 font-telemetry text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--accent)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <span>{copy.heroKicker}</span>
             </p>
             <h1 className="mt-3 sm:mt-4 font-editorial text-[36px] sm:text-[58px] lg:text-[64px] font-normal leading-[1.05] tracking-[-0.03em] text-[var(--ink)]">
-              {copy.hero.split(' ').map((word, wIdx, arr) => (
-                <React.Fragment key={`${lang}-${wIdx}`}>
-                  <span className="hero-word-mask">
-                    <span
-                      className="hero-word-inner"
-                      style={{ '--w-delay': `${340 + wIdx * 145}ms` }}
-                    >
-                      {word}
-                    </span>
-                  </span>
-                  {wIdx < arr.length - 1 ? ' ' : ''}
-                </React.Fragment>
-              ))}
+              {copy.hero}
             </h1>
-            <div
-              className="hero-mosaic-piece mt-5 sm:mt-6 grid grid-cols-1 grid-rows-1 max-w-[520px]"
-              style={{ '--hx-off': '-14px', '--hy-off': '18px', '--m-delay': '1120ms', '--h-dur': '1250ms' }}
-            >
+            <div className="mt-5 sm:mt-6 grid grid-cols-1 grid-rows-1 max-w-[520px]">
               {copy.heroSlides.map((slide, idx) => {
                 const isActive = idx === heroIdx % copy.heroSlides.length;
                 return (
@@ -500,10 +482,7 @@ export default function App() {
                 );
               })}
             </div>
-            <div
-              className="hero-mosaic-piece mt-8 flex flex-wrap items-center gap-5"
-              style={{ '--hx-off': '-10px', '--hy-off': '20px', '--m-delay': '1620ms', '--h-dur': '1150ms' }}
-            >
+            <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
                 href="#work"
                 onPointerMove={handleMagneticMove}

@@ -149,68 +149,7 @@
   font-weight: 500;
 }
 
-/* Slow, unmistakable corner-to-corner Hero entrance (~3.0s choreography) */
-@keyframes heroGlideIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--hx-off, -18px), var(--hy-off, 16px), 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.hero-mosaic-piece {
-  animation: heroGlideIn var(--h-dur, 1150ms) cubic-bezier(0.25, 0.8, 0.25, 1) var(--m-delay, 0ms) both;
-  will-change: opacity, transform;
-}
-
-.hero-word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.hero-word-inner {
-  display: inline-block;
-  animation: heroWordRise 1050ms cubic-bezier(0.22, 0.82, 0.28, 1) var(--w-delay, 320ms) both;
-  will-change: transform, opacity;
-}
-
-@keyframes heroWordRise {
-  0% {
-    opacity: 0;
-    transform: translate3d(-8px, 108%, 0);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.pondex-stage {
-  animation: stageFrameEnter 950ms cubic-bezier(0.25, 0.8, 0.25, 1) 140ms both;
-  will-change: opacity, transform;
-}
-
-@keyframes stageFrameEnter {
-  0% {
-    opacity: 0;
-    transform: translate3d(16px, 14px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Diagonal 4x3 mosaic tile shutter unveiling stage from top-left to bottom-right */
+/* Only the grid lines fade out. The first slide stays visible even when motion is paused. */
 .hero-shutter-grid {
   position: absolute;
   inset: 0;
@@ -223,7 +162,6 @@
 
 .hero-shutter-tile {
   position: relative;
-  background-color: var(--bg);
   border-right: 1px solid rgba(16, 25, 23, 0.11);
   border-bottom: 1px solid rgba(16, 25, 23, 0.11);
   transform-origin: bottom right;
@@ -254,17 +192,14 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    background-color: var(--bg);
   }
   32% {
     opacity: 0.92;
-    background-color: #e6efec;
     transform: translate3d(2px, 2px, 0) scale(0.985);
   }
   100% {
     opacity: 0;
     transform: translate3d(8px, 8px, 0) scale(0.94);
-    background-color: #e6efec;
   }
 }
 
@@ -651,19 +586,11 @@ html[data-doc-hidden="true"] *::after,
   }
   .spotlight-shade, .spotlight-toggle { display: none; }
   .group:hover .spotlight-bw, .index-row:hover .index-row-inner { transform: none; }
-  .hero-mosaic-piece,
-  .hero-word-inner,
   .hero-shutter-tile,
-  .pondex-stage,
   .pondex-slide.is-active,
   .pondex-slide.is-leaving,
   .live-dot,
   .case-modal-panel { animation: none; }
-  .hero-mosaic-piece,
-  .hero-word-inner {
-    opacity: 1;
-    transform: none;
-  }
   .hero-shutter-grid {
     display: none;
   }
